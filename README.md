@@ -1,6 +1,6 @@
 # Portal Họ Lê Văn - Phái 4 - Chi 2
 
-Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị
+Cổng thông tin \& Gia phả số cho bà con chi 2 - phái 4 - họ Lê Văn, thôn An Lợi - xã Triệu Bình - tỉnh Quảng Trị.
 
 > **Website chính thức:** [https://portal-holevan-phai4-chi2.vercel.app/](https://portal-holevan-phai4-chi2.vercel.app)  
 > **Backend API:** [https://portal-holevan-phai4-chi2.onrender.com](https://portal-holevan-phai4-chi2.onrender.com)
