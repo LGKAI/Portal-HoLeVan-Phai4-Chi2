@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Menu, X, LogOut, Home, BookOpen, Calendar, Newspaper, MapPin } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
@@ -15,6 +15,7 @@ const Navbar: React.FC = () => {
   const { user, token, isAuthenticated, logout, setUser } = useAuthStore();
   const navigate = useNavigate();
   const location = useLocation();
+  const hasSyncedMeRef = useRef(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -24,18 +25,23 @@ const Navbar: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (isAuthenticated && token) {
-      // Luôn tự động cập nhật lại thông tin mới nhất từ database (đảm bảo họ tên luôn đủ)
-      authService.getMe()
-        .then((userData) => {
-          if (userData && (userData.full_name || userData.role)) {
-            setUser(userData);
-          }
-        })
-        .catch(() => {
-          // Xử lý bởi axios interceptor nếu token hết hạn
-        });
+    if (!isAuthenticated || !token) {
+      hasSyncedMeRef.current = false;
+      return;
     }
+    if (hasSyncedMeRef.current) return;
+    hasSyncedMeRef.current = true;
+
+    // Tự động đồng bộ thông tin mới nhất và gia hạn phiên đăng nhập (sliding session)
+    authService.getMe()
+      .then((userData) => {
+        if (userData && (userData.full_name || userData.role)) {
+          setUser(userData);
+        }
+      })
+      .catch(() => {
+        // Xử lý bởi axios interceptor nếu token hết hạn
+      });
   }, [isAuthenticated, token, setUser]);
 
   const displayName = user?.full_name?.trim() || (user?.role === 'admin' ? 'Quản trị viên' : 'Thành viên');
@@ -106,12 +112,12 @@ const Navbar: React.FC = () => {
                           <span>{user.full_name ? user.full_name.trim().charAt(0).toUpperCase() : 'U'}</span>
                         )}
                       </div>
-                      <span className="text-sm font-medium">{displayName}</span>
+                      <span className="text-sm font-medium max-w-[115px] xl:max-w-[165px] truncate">{displayName}</span>
                     </div>
                     {/* Logout button */}
                     <button 
                       onClick={handleLogout}
-                      className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-white/90 hover:text-white transition-colors text-xs font-semibold border border-white/15"
+                      className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-white/90 hover:text-white transition-colors text-xs font-semibold border border-white/15 shrink-0 whitespace-nowrap"
                       title="Đăng xuất"
                     >
                       <LogOut size={15} />
@@ -135,7 +141,8 @@ const Navbar: React.FC = () => {
             <div className="flex items-center lg:hidden">
               <button
                 onClick={toggleMenu}
-                className="inline-flex items-center justify-center p-2 rounded-md hover:bg-primary-dark transition-colors"
+                aria-label={isMenuOpen ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+                className="inline-flex items-center justify-center p-2.5 rounded-md hover:bg-primary-dark transition-colors"
               >
                 {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
               </button>

@@ -58,7 +58,7 @@ const ChatbotPanel: React.FC = () => {
 
       {/* Chat Panel */}
       <div 
-        className={`fixed inset-y-0 right-0 w-full sm:w-96 bg-white shadow-2xl transform transition-transform duration-300 ease-in-out z-50 flex flex-col ${
+        className={`fixed top-0 right-0 h-[100dvh] w-full sm:w-[400px] md:w-[420px] bg-white shadow-2xl transform transition-transform duration-300 ease-in-out z-50 flex flex-col ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
@@ -105,7 +105,7 @@ const ChatbotPanel: React.FC = () => {
               
               <div className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                 <div 
-                  className={`px-4 py-2.5 rounded-2xl shadow-sm text-sm leading-relaxed ${
+                  className={`px-4 py-2.5 rounded-2xl shadow-sm text-sm leading-relaxed break-words ${
                     msg.role === 'user' 
                       ? 'bg-primary text-white rounded-tr-sm' 
                       : 'bg-[#FEF9C3] border border-[#FDE047]/80 text-[#2C3E50] rounded-tl-sm shadow-sm'
@@ -143,7 +143,7 @@ const ChatbotPanel: React.FC = () => {
         </div>
 
         {/* Input */}
-        <div className="p-3 bg-white border-t border-gray-200">
+        <div className="p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-white border-t border-gray-200">
           <form onSubmit={handleSend} className="flex items-end gap-2">
             <textarea
               value={inputValue}
@@ -172,10 +172,10 @@ const ChatbotPanel: React.FC = () => {
         </div>
       </div>
       
-      {/* Backdrop for mobile */}
+      {/* Backdrop for mobile & tablet */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-black/20 z-40 sm:hidden"
+          className="fixed inset-0 bg-black/25 backdrop-blur-[1px] z-40 lg:hidden"
           onClick={() => setIsOpen(false)}
         />
       )}

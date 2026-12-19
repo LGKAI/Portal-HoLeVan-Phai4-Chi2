@@ -41,7 +41,7 @@ const HomePage: React.FC = () => {
   return (
     <div className="bg-cream min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[calc(100vh-4rem)] min-h-[600px] flex flex-col justify-end overflow-hidden">
+      <section className="relative h-[calc(100dvh-4rem)] min-h-[540px] sm:min-h-[600px] flex flex-col justify-end overflow-hidden">
         {/* Background: nhích lên cao hơn để cắt bầu trời, nhưng không để mái nhà chạm đỉnh */}
         <div
           className="absolute inset-0 bg-cover z-0 bg-no-repeat transition-all duration-500 origin-top
@@ -58,8 +58,8 @@ const HomePage: React.FC = () => {
         {/* Gradient overlay: tối dần xuống phía dưới để làm nổi bật các dòng chữ và nút bấm */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 via-40% to-black/80 z-10 pointer-events-none" />
 
-        {/* Khối chữ và nút bấm - cân đối và nhích lên trên một chút theo yêu cầu */}
-        <div className="relative z-20 text-center text-white px-3 sm:px-4 max-w-4xl mx-auto pb-44 sm:pb-24 md:pb-28">
+        {/* Khối chữ và nút bấm - cân đối trên mọi kích thước màn hình */}
+        <div className="relative z-20 text-center text-white px-3 sm:px-6 max-w-4xl mx-auto pb-24 sm:pb-24 md:pb-28">
 
           <h1 className="mb-2 tracking-wide leading-tight">
             <span
@@ -86,7 +86,7 @@ const HomePage: React.FC = () => {
 
           {/* 2 câu đối thơ nghệ thuật thư pháp */}
           <div
-            className="font-cursive text-white text-lg sm:text-2xl md:text-3xl tracking-wide mb-3.5 sm:mb-5 space-y-0.5 sm:space-y-1"
+            className="font-cursive text-white text-[clamp(1.05rem,4.6vw,1.875rem)] tracking-wide mb-4 sm:mb-5 space-y-0.5 sm:space-y-1"
             style={{
               textShadow: '0 2px 4px rgba(0,0,0,1), 0 4px 14px rgba(0,0,0,0.95), 0 0 25px rgba(0,0,0,0.9)'
             }}
@@ -165,7 +165,7 @@ const HomePage: React.FC = () => {
 
             <div
               onClick={() => window.dispatchEvent(new CustomEvent('open-chatbot'))}
-              className="group cursor-pointer rounded-xl p-5 sm:p-6 text-center transition-all duration-300 border-2 border-blue-300/60 shadow-sm hover:shadow-2xl hover:-translate-y-2.5 hover:scale-[1.02] active:scale-[0.98] flex flex-col justify-between"
+              className="group cursor-pointer rounded-xl p-5 sm:p-6 text-center transition-all duration-300 border-2 border-blue-300/60 shadow-sm hover:shadow-2xl hover:-translate-y-2.5 hover:scale-[1.02] active:scale-[0.98] flex flex-col justify-between sm:col-span-2 lg:col-span-1"
               style={{background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)'}}
             >
               <div>
@@ -217,7 +217,7 @@ const HomePage: React.FC = () => {
       {/* Latest News */}
       <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-end mb-6 sm:mb-8">
+          <div className="flex flex-wrap justify-between items-end gap-3 mb-6 sm:mb-8">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-dark mb-1.5 sm:mb-2">Tư liệu & Sự kiện Dòng họ</h2>
               <p className="text-sm sm:text-base text-gray-600 mb-2">
@@ -226,7 +226,7 @@ const HomePage: React.FC = () => {
               <div className="w-16 h-1 bg-primary"></div>
             </div>
             {news.length > 0 && (
-              <Link to="/news" className="text-primary hover:underline font-semibold text-xs sm:text-sm flex items-center gap-1">
+              <Link to="/news" className="text-primary hover:underline font-semibold text-xs sm:text-sm flex items-center gap-1 whitespace-nowrap shrink-0">
                 Xem tất cả <ChevronRight size={16} />
               </Link>
             )}

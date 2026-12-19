@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { Search, Filter } from 'lucide-react';
+import { Search, Filter, X } from 'lucide-react';
 import TreeCanvas from '../components/FamilyTree/TreeCanvas';
 import MemberFormModal from '../components/FamilyTree/MemberFormModal';
 import LoadingSpinner from '../components/common/LoadingSpinner';
@@ -239,12 +239,12 @@ const FamilyTreePage: React.FC = () => {
               className="pl-10 pr-3 py-1.5 w-full border border-[#D9C4A6] rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary bg-white"
             />
           </div>
-          <div className="flex items-center gap-2">
-            <Filter size={16} className="text-gray-500" />
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <Filter size={16} className="text-gray-500 shrink-0" />
             <select
               value={filterGen}
               onChange={(e) => setFilterGen(e.target.value)}
-              className="py-1.5 px-3 border border-[#D9C4A6] rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary bg-white"
+              className="py-1.5 px-2.5 sm:px-3 border border-[#D9C4A6] rounded-md text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary bg-white min-w-[125px]"
             >
               <option value="all">Tất cả các đời</option>
               {[1, 2, 3, 4, 5, 6, 7, 8].map(gen => (
@@ -324,19 +324,28 @@ const FamilyTreePage: React.FC = () => {
       {isDetailOpen && selectedMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <div className="bg-white rounded-lg p-5 sm:p-6 max-w-md w-full shadow-xl border border-gray-100 max-h-[90vh] overflow-y-auto">
-            <h2 className="text-xl font-bold text-primary mb-4 border-b pb-2 flex justify-between items-center">
+            <h2 className="text-lg sm:text-xl font-bold text-primary mb-4 border-b pb-2.5 flex justify-between items-center gap-2">
               <span>Chi tiết thành viên</span>
-              {isAdmin && (
+              <div className="flex items-center gap-2">
+                {isAdmin && (
+                  <button
+                    onClick={() => {
+                      setIsDetailOpen(false);
+                      handleDelete(selectedMember.id);
+                    }}
+                    className="text-xs text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 px-2 py-1 rounded"
+                  >
+                    Xóa thành viên
+                  </button>
+                )}
                 <button
-                  onClick={() => {
-                    setIsDetailOpen(false);
-                    handleDelete(selectedMember.id);
-                  }}
-                  className="text-xs text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 px-2 py-1 rounded"
+                  onClick={() => setIsDetailOpen(false)}
+                  aria-label="Đóng chi tiết"
+                  className="p-1 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-full transition-colors"
                 >
-                  Xóa thành viên
+                  <X size={20} />
                 </button>
-              )}
+              </div>
             </h2>
             <div className="space-y-3 text-sm text-gray-700">
               <p><strong>Họ và tên:</strong> {selectedMember.full_name}</p>

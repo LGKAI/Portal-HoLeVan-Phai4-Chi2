@@ -4,9 +4,9 @@ import { Phone, Paperclip } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#2D1A1A] text-white py-3.5 mt-auto overflow-hidden">
+    <footer className="bg-[#2D1A1A] text-white py-6 sm:py-7 mt-auto overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-10 lg:gap-12 md:translate-x-6 lg:translate-x-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 lg:gap-12">
           {/* Cột 1: Thông tin dòng họ */}
           <div>
             <div className="flex items-center gap-2 mb-1.5">

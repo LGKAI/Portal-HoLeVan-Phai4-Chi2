@@ -4,6 +4,14 @@ import jwt from 'jsonwebtoken';
 import { executeQuery } from '../config/db';
 import { AuthRequest } from '../middleware/auth';
 
+const signUserToken = (user: { id: number; phone: string; full_name: string; role: string }) => {
+    return jwt.sign(
+        { id: user.id, phone: user.phone, full_name: user.full_name, role: user.role },
+        process.env.JWT_SECRET || 'portal_hlevan_jwt_secret_2024',
+        { expiresIn: (process.env.JWT_EXPIRES_IN || '30d') as unknown as number }
+    );
+};
+
 export const register = async (req: Request, res: Response) => {
     const { phone, password, full_name } = req.body;
     if (!phone || !password || !full_name) {
@@ -30,11 +38,7 @@ export const register = async (req: Request, res: Response) => {
     );
 
     const user = insertResult.rows[0];
-    const token = jwt.sign(
-        { id: user.id, phone: user.phone, full_name: user.full_name, role: user.role },
-        process.env.JWT_SECRET || 'portal_hlevan_jwt_secret_2024',
-        { expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as unknown as number }
-    );
+    const token = signUserToken(user);
 
     res.json({ success: true, data: { token, user } });
 };
@@ -62,11 +66,7 @@ export const login = async (req: Request, res: Response) => {
         user.full_name = user.role === 'admin' ? 'Quản trị viên' : 'Thành viên';
     }
 
-    const token = jwt.sign(
-        { id: user.id, phone: user.phone, full_name: user.full_name, role: user.role },
-        process.env.JWT_SECRET || 'portal_hlevan_jwt_secret_2024',
-        { expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as unknown as number }
-    );
+    const token = signUserToken(user);
 
     delete user.password_hash;
     res.json({ success: true, data: { token, user } });
@@ -84,7 +84,9 @@ export const getMe = async (req: AuthRequest, res: Response) => {
     if (!user.full_name) {
         user.full_name = user.role === 'admin' ? 'Quản trị viên' : 'Thành viên';
     }
-    res.json({ success: true, data: user });
+    // Tự động gia hạn token (sliding session) để người dùng truy cập thường xuyên không bị đăng xuất đột ngột
+    const refreshedToken = signUserToken(user);
+    res.json({ success: true, data: user, token: refreshedToken });
 };
 
 export const updateMe = async (req: AuthRequest, res: Response) => {
@@ -132,11 +134,7 @@ export const upgradeRole = async (req: AuthRequest, res: Response) => {
         );
 
         const updatedUser = updateRes.rows[0];
-        const token = jwt.sign(
-            { id: updatedUser.id, phone: updatedUser.phone, full_name: updatedUser.full_name, role: updatedUser.role },
-            process.env.JWT_SECRET || 'portal_hlevan_jwt_secret_2024',
-            { expiresIn: (process.env.JWT_EXPIRES_IN || '7d') as unknown as number }
-        );
+        const token = signUserToken(updatedUser);
 
         res.json({
             success: true,

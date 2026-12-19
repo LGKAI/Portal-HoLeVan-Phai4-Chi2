@@ -223,7 +223,7 @@ const MemorialCalendarPage: React.FC = () => {
             <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 sm:mb-2.5 flex items-center gap-1.5">
               <Filter size={14} className="text-primary" /> CHỌN THÁNG ÂM LỊCH:
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 lg:grid-cols-14 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-1.5 sm:gap-2">
               {MONTH_OPTIONS.map((m) => {
                 const isSelected = selectedMonth === m.id;
                 const count = m.id === 0 ? memorials.length : monthCounts[m.id] || 0;

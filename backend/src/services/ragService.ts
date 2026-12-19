@@ -411,14 +411,24 @@ ${message}`;
     });
 
     const apiKey = geminiKey.trim();
-    const modelsToTry = ['gemini-3.6-flash', 'gemini-2.5-flash', 'gemini-flash-latest'];
-    
+    const envModel = process.env.GEMINI_MODEL?.trim();
+    const defaultModels = [
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+        'gemini-flash-latest'
+    ];
+    const modelsToTry = envModel
+        ? [envModel, ...defaultModels.filter(m => m !== envModel)]
+        : defaultModels;
+
     let lastError: any = null;
     let reply: string | null = null;
-    let isOverloaded = false;
+    let sawRateLimit = false;
+    let sawOverloaded = false;
 
     for (const model of modelsToTry) {
-        // Thử tối đa 2 lần cho mỗi model nếu gặp 503 (quá tải tạm thời)
+        // Thử tối đa 2 lần nếu gặp 503 (quá tải tạm thời); nếu 429 (hết quota model này) thì chuyển ngay sang model dự phòng
         for (let attempt = 1; attempt <= 2; attempt++) {
             try {
                 const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
@@ -450,20 +460,30 @@ ${message}`;
                     }
                 } else {
                     const errText = await response.text();
-                    if (response.status === 503 || response.status === 429) {
-                        isOverloaded = true;
-                        console.warn(`[Gemini API] Model ${model} quá tải tạm thời (${response.status}) lần ${attempt}. Đợi 1.5s thử lại...`);
-                        await new Promise(res => setTimeout(res, 1500));
-                        continue;
+                    if (response.status === 429) {
+                        sawRateLimit = true;
+                        console.warn(`[Gemini API] Model ${model} chạm giới hạn quota (429). Chuyển sang model dự phòng...`);
+                        break;
+                    }
+                    if (response.status === 503) {
+                        sawOverloaded = true;
+                        console.warn(`[Gemini API] Model ${model} quá tải tạm thời (503) lần ${attempt}. Đợi 1.2s thử lại...`);
+                        if (attempt < 2) {
+                            await new Promise(res => setTimeout(res, 1200));
+                            continue;
+                        }
+                        break;
                     }
                     lastError = new Error(`Model ${model} trả về lỗi ${response.status}: ${errText}`);
-                    console.warn(`[Gemini API] Thử model ${model} thất bại:`, response.status);
-                    break; // lỗi khác 503 thì chuyển model khác
+                    console.warn(`[Gemini API] Thử model ${model} thất bại (${response.status}):`, errText.slice(0, 200));
+                    break;
                 }
             } catch (err: any) {
                 lastError = err;
-                console.warn(`[Gemini API] Lỗi với model ${model} lần ${attempt}:`, err.message);
-                await new Promise(res => setTimeout(res, 1000));
+                console.warn(`[Gemini API] Lỗi kết nối với model ${model} lần ${attempt}:`, err.message);
+                if (attempt < 2) {
+                    await new Promise(res => setTimeout(res, 800));
+                }
             }
         }
         if (reply) break;
@@ -475,7 +495,11 @@ ${message}`;
         return cleanedReply;
     }
 
-    if (isOverloaded) {
+    if (sawRateLimit && !sawOverloaded) {
+        return 'Dạ, Trợ lý AI tạm thời đã chạm hạn mức yêu cầu miễn phí của Google Gemini (Lỗi 429: Rate limit / Quota). Bạn vui lòng đợi ít phút rồi thử lại nhé!';
+    }
+
+    if (sawOverloaded) {
         return 'Dạ, máy chủ AI của Google hiện đang bị quá tải đột xuất trong giây lát (Lỗi 503: High demand). Bạn vui lòng bấm gửi lại câu hỏi sau vài giây nhé!';
     }
 

@@ -13,8 +13,9 @@
 }
 
 @layer base {
-  body {
+  html, body {
     @apply bg-cream text-dark;
+    overflow-x: clip;
   }
 
   /* Ẩn con mắt mặc định chập chờn của trình duyệt Edge/Windows để dùng nút con mắt tùy chỉnh */
