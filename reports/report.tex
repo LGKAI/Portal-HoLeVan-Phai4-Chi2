@@ -57,7 +57,7 @@
 \usepackage{amsmath, amssymb}
 \usepackage{titlesec}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usetikzlibrary{shapes.geometric, shapes.multipart, arrows.meta, positioning, fit, backgrounds, calc}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
@@ -453,12 +453,25 @@ Backend chạy trên \textbf{Node.js 22}, \textbf{Express.js} và \textbf{TypeSc
   \centering
   \begin{tikzpicture}[
     scale=0.84, transform shape,
-    entity/.style={rectangle, draw=black!80, fill=white, thick, rounded corners=4pt, inner sep=0pt, font=\footnotesize},
-    rel/.style={-{Stealth[length=6pt]}, thick, color=black!80}
+    erd/.style={
+      rectangle split,
+      rectangle split parts=2,
+      rectangle split part fill={headerGray, white},
+      rectangle split part align={center, left},
+      draw=black!85,
+      thick,
+      inner xsep=8pt,
+      inner ysep=5pt,
+      font=\footnotesize
+    },
+    rel/.style={-{Stealth[length=6pt]}, thick, color=black!85}
   ]
-    \node[entity] (users) {
-      \begin{tabular}{@{}l l@{}}
-        \multicolumn{2}{@{}c@{}}{\cellcolor{headerGray}\color{black}\bfseries\small\rule{0pt}{13pt} users (Người dùng) \rule[-4pt]{0pt}{13pt}} \\
+    % Bảng users
+    \node[erd] (users) {
+      \textbf{\small users (Người dùng)}
+      \nodepart{second}
+      \renewcommand{\arraystretch}{1.15}
+      \begin{tabular}{@{}l@{\hspace{10pt}}l@{}}
         \textbf{PK} \fn{id} & \fn{SERIAL} \\
         \fn{phone} & \fn{VARCHAR(20) UNIQUE} \\
         \fn{password\_hash} & \fn{VARCHAR(255)} \\
@@ -468,9 +481,12 @@ Backend chạy trên \textbf{Node.js 22}, \textbf{Express.js} và \textbf{TypeSc
       \end{tabular}
     };
 
-    \node[entity, right=2.7cm of users] (members) {
-      \begin{tabular}{@{}l l@{}}
-        \multicolumn{2}{@{}c@{}}{\cellcolor{headerGray}\color{black}\bfseries\small\rule{0pt}{13pt} members (Thành viên Gia phả) \rule[-4pt]{0pt}{13pt}} \\
+    % Bảng members
+    \node[erd, right=2.4cm of users, yshift=-0.15cm] (members) {
+      \textbf{\small members (Thành viên Gia phả)}
+      \nodepart{second}
+      \renewcommand{\arraystretch}{1.15}
+      \begin{tabular}{@{}l@{\hspace{10pt}}l@{}}
         \textbf{PK} \fn{id} & \fn{SERIAL} \\
         \fn{full\_name} & \fn{VARCHAR(100)} \\
         \fn{generation\_in\_branch} & \fn{INT (1..8)} \\
@@ -483,9 +499,12 @@ Backend chạy trên \textbf{Node.js 22}, \textbf{Express.js} và \textbf{TypeSc
       \end{tabular}
     };
 
-    \node[entity, below=1.7cm of users] (news) {
-      \begin{tabular}{@{}l l@{}}
-        \multicolumn{2}{@{}c@{}}{\cellcolor{headerGray}\color{black}\bfseries\small\rule{0pt}{13pt} news (Tư liệu \& Sự kiện) \rule[-4pt]{0pt}{13pt}} \\
+    % Bảng news
+    \node[erd, below=1.45cm of users] (news) {
+      \textbf{\small news (Tư liệu \& Sự kiện)}
+      \nodepart{second}
+      \renewcommand{\arraystretch}{1.15}
+      \begin{tabular}{@{}l@{\hspace{10pt}}l@{}}
         \textbf{PK} \fn{id} & \fn{SERIAL} \\
         \fn{title / slug} & \fn{VARCHAR(300) UNIQUE} \\
         \fn{content / thumbnail\_url} & \fn{TEXT / VARCHAR(500)} \\
@@ -494,10 +513,17 @@ Backend chạy trên \textbf{Node.js 22}, \textbf{Express.js} và \textbf{TypeSc
       \end{tabular}
     };
 
-    \draw[rel] (members.west) -- node[above, yshift=2pt, font=\scriptsize, align=center]{1 : N\\(\fn{created\_by})} (users.east);
-    \draw[rel] (news.north) -- node[right, xshift=3pt, font=\scriptsize]{1 : N (\fn{author\_id})} (users.south);
-    \draw[rel] ($(members.south)+(0.3,0)$) .. controls +(0,-1.25) and +(2.2,-1.25) .. ($(members.east)+(0,-0.4)$)
-      node[pos=0.45, below, yshift=-3pt, font=\scriptsize, align=center]{Tự tham chiếu đệ quy (\fn{father\_id}, \fn{mother\_id}, \fn{spouse\_id})};
+    % Quan hệ users - members (ngang thẳng hàng)
+    \draw[rel] (members.west |- users.east) -- node[above, yshift=3pt, font=\scriptsize, align=center]{1 : N\\(\fn{created\_by})} (users.east);
+
+    % Quan hệ users - news (dọc thẳng hàng)
+    \draw[rel] (news.north) -- node[right, xshift=4pt, font=\scriptsize]{1 : N (\fn{author\_id})} (users.south);
+
+    % Quan hệ tự tham chiếu vuông góc sạch sẽ, hoàn toàn ngoài khung members
+    \draw[rel] ($(members.south)+(0.8,0)$)
+      -- ++(0,-0.65)
+      -- node[below, yshift=-3pt, font=\scriptsize]{Tự tham chiếu đệ quy (\fn{father\_id}, \fn{mother\_id}, \fn{spouse\_id})} ($(members.south east)+(0.65,-0.65)$)
+      |- ($(members.east)+(0,-0.55)$);
   \end{tikzpicture}
   \caption{Sơ đồ thực thể liên kết (ERD) của cơ sở dữ liệu PostgreSQL}
   \label{fig:erd_db}
