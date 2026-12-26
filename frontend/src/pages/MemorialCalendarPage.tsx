@@ -4,22 +4,24 @@ import { MemorialRecord } from '../types';
 import defaultMemorials from '../data/memorials.json';
 import api from '../services/api';
 import { useAuthStore } from '../store/authStore';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
+import { keepVietnamesePhrasesTogether } from '../utils/formatText';
 
 const MONTH_OPTIONS = [
-  { id: 0, label: 'Tất cả 12 tháng', shortLabel: 'Tất cả' },
-  { id: 1, label: 'Tháng Giêng (Tháng 1)', shortLabel: 'Tháng 1' },
-  { id: 2, label: 'Tháng 2', shortLabel: 'Tháng 2' },
-  { id: 3, label: 'Tháng 3', shortLabel: 'Tháng 3' },
-  { id: 4, label: 'Tháng 4', shortLabel: 'Tháng 4' },
-  { id: 5, label: 'Tháng 5', shortLabel: 'Tháng 5' },
-  { id: 6, label: 'Tháng 6', shortLabel: 'Tháng 6' },
-  { id: 7, label: 'Tháng 7', shortLabel: 'Tháng 7' },
-  { id: 8, label: 'Tháng 8', shortLabel: 'Tháng 8' },
-  { id: 9, label: 'Tháng 9', shortLabel: 'Tháng 9' },
-  { id: 10, label: 'Tháng 10', shortLabel: 'Tháng 10' },
-  { id: 11, label: 'Tháng 11', shortLabel: 'Tháng 11' },
-  { id: 12, label: 'Tháng Chạp (Tháng 12)', shortLabel: 'Tháng 12' },
-  { id: 99, label: 'Chưa rõ ngày tháng (chỉ có năm mất)', shortLabel: 'Chưa rõ ngày' },
+  { id: 0, label: 'Tất cả 12\u00A0tháng', shortLabel: 'Tất\u00A0cả' },
+  { id: 1, label: 'Tháng\u00A0Giêng (Tháng\u00A01)', shortLabel: 'Tháng\u00A01' },
+  { id: 2, label: 'Tháng\u00A02', shortLabel: 'Tháng\u00A02' },
+  { id: 3, label: 'Tháng\u00A03', shortLabel: 'Tháng\u00A03' },
+  { id: 4, label: 'Tháng\u00A04', shortLabel: 'Tháng\u00A04' },
+  { id: 5, label: 'Tháng\u00A05', shortLabel: 'Tháng\u00A05' },
+  { id: 6, label: 'Tháng\u00A06', shortLabel: 'Tháng\u00A06' },
+  { id: 7, label: 'Tháng\u00A07', shortLabel: 'Tháng\u00A07' },
+  { id: 8, label: 'Tháng\u00A08', shortLabel: 'Tháng\u00A08' },
+  { id: 9, label: 'Tháng\u00A09', shortLabel: 'Tháng\u00A09' },
+  { id: 10, label: 'Tháng\u00A010', shortLabel: 'Tháng\u00A010' },
+  { id: 11, label: 'Tháng\u00A011', shortLabel: 'Tháng\u00A011' },
+  { id: 12, label: 'Tháng\u00A0Chạp (Tháng\u00A012)', shortLabel: 'Tháng\u00A012' },
+  { id: 99, label: 'Chưa rõ ngày tháng (chỉ có năm mất)', shortLabel: 'Chưa\u00A0rõ\u00A0ngày' },
 ];
 
 function getPhaiGeneration(desc?: string): string {
@@ -48,6 +50,7 @@ const MemorialCalendarPage: React.FC = () => {
 
   // Trạng thái modal chỉnh sửa ngày giỗ ngoại lệ cho quản trị viên
   const [editingRecord, setEditingRecord] = useState<MemorialRecord | null>(null);
+  useLockBodyScroll(Boolean(editingRecord));
   const [editGioDateInput, setEditGioDateInput] = useState<string>('');
   const [isSaving, setIsSaving] = useState<boolean>(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -188,7 +191,7 @@ const MemorialCalendarPage: React.FC = () => {
 
       <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 mt-4 sm:mt-8">
         {/* Bộ lọc tháng & Tìm kiếm */}
-        <div className="bg-white rounded-xl shadow-sm border border-amber-200/80 p-3.5 sm:p-5 mb-6 sm:mb-8">
+        <div className="bg-white rounded-xl shadow-sm border border-amber-200/80 p-4 sm:p-5 mb-6 sm:mb-8">
           <div className="flex flex-col md:flex-row gap-3 sm:gap-4 justify-between items-center mb-4 sm:mb-6">
             <div className="relative w-full sm:w-[450px] md:w-[490px] max-w-full">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
@@ -197,20 +200,20 @@ const MemorialCalendarPage: React.FC = () => {
                 placeholder="Tìm theo họ tên, thân phụ, thân mẫu, nơi an táng..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 sm:py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-xs sm:text-sm"
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
               />
               {searchTerm && (
                 <button
                   onClick={() => setSearchTerm('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-400 hover:text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-gray-500 hover:text-gray-700 bg-gray-100 px-2 py-0.5 rounded"
                 >
                   Xóa
                 </button>
               )}
             </div>
 
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-600 self-start md:self-center">
-              <Calendar size={16} className="text-primary flex-shrink-0" />
+            <div className="flex items-center gap-2 text-sm text-gray-600 self-start md:self-center">
+              <Calendar size={17} className="text-primary flex-shrink-0" />
               <span>
                 Hiển thị: <strong>{filteredRecords.length}</strong> ngày giỗ
                 {selectedMonth !== 0 && ` (${MONTH_OPTIONS.find((m) => m.id === selectedMonth)?.label})`}
@@ -218,34 +221,39 @@ const MemorialCalendarPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Nút bấm chọn Tháng 1 -> Tháng 12 & Chưa rõ */}
+          {/* Nút bấm chọn Tháng 1 -> Tháng 12 & Chưa rõ: Trải đều 2 dòng x 7 ô rộng rãi */}
           <div>
-            <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2 sm:mb-2.5 flex items-center gap-1.5">
-              <Filter size={14} className="text-primary" /> CHỌN THÁNG ÂM LỊCH:
+            <div className="flex items-center justify-between mb-2.5">
+              <div className="text-xs sm:text-[13px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                <Filter size={15} className="text-primary" /> CHỌN THÁNG ÂM LỊCH:
+              </div>
+              <span className="text-xs text-gray-400 italic md:hidden">← Vuốt ngang →</span>
             </div>
-            <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 xl:grid-cols-[repeat(14,minmax(0,1fr))] gap-1.5 sm:gap-2">
-              {MONTH_OPTIONS.map((m) => {
-                const isSelected = selectedMonth === m.id;
-                const count = m.id === 0 ? memorials.length : monthCounts[m.id] || 0;
-                return (
-                  <button
-                    key={m.id}
-                    onClick={() => setSelectedMonth(m.id)}
-                    className={`px-1.5 py-1.5 sm:px-2 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-all text-center flex flex-col items-center justify-center gap-0.5 border ${isSelected
-                        ? 'bg-primary text-white border-primary shadow-md scale-105'
-                        : 'bg-cream-light hover:bg-amber-100 text-gray-800 border-amber-200'
-                      }`}
-                  >
-                    <span>{m.shortLabel}</span>
-                    <span
-                      className={`text-[10px] px-1.5 sm:px-2 py-0.5 rounded-full font-bold ${isSelected ? 'bg-secondary text-primary-dark' : 'bg-white/80 text-gray-600'
+            <div className="overflow-x-auto pb-1.5 -mx-1 px-1">
+              <div className="grid grid-cols-7 min-w-[720px] md:min-w-0 gap-2 sm:gap-2.5">
+                {MONTH_OPTIONS.map((m) => {
+                  const isSelected = selectedMonth === m.id;
+                  const count = m.id === 0 ? memorials.length : monthCounts[m.id] || 0;
+                  return (
+                    <button
+                      key={m.id}
+                      onClick={() => setSelectedMonth(m.id)}
+                      className={`px-2 py-2.5 sm:px-3 sm:py-2.5 rounded-xl text-[13px] sm:text-sm font-bold transition-all text-center flex flex-col items-center justify-center gap-1 border whitespace-nowrap ${isSelected
+                          ? 'bg-primary text-white border-primary shadow-md'
+                          : 'bg-cream-light hover:bg-amber-100 text-gray-800 border-amber-200'
                         }`}
                     >
-                      {count}
-                    </span>
-                  </button>
-                );
-              })}
+                      <span className="whitespace-nowrap leading-tight">{m.shortLabel}</span>
+                      <span
+                        className={`text-xs px-2.5 py-0.5 rounded-full font-bold ${isSelected ? 'bg-secondary text-primary-dark' : 'bg-white/90 text-gray-600'
+                          }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>
@@ -277,17 +285,17 @@ const MemorialCalendarPage: React.FC = () => {
                       {mNum === 0 ? '?' : mNum}
                     </div>
                     <div>
-                      <h2 className="text-base sm:text-xl font-bold text-primary-dark">
+                      <h2 className="text-lg sm:text-xl font-bold text-primary-dark">
                         {monthInfo?.label}
                       </h2>
-                      <p className="text-[11px] sm:text-xs text-gray-600">
+                      <p className="text-xs sm:text-[13px] text-gray-600">
                         {mNum === 0
-                          ? 'Các vị tiền nhân, con cháu có năm mất nhưng chưa ghi nhận ngày tháng Âm lịch cụ thể'
-                          : `Tháng ${mNum} Âm lịch hằng năm`}
+                          ? 'Các vị tiền nhân, con cháu có năm mất nhưng chưa ghi nhận ngày tháng Âm\u00A0lịch cụ thể'
+                          : `Tháng\u00A0${mNum} Âm\u00A0lịch hằng năm`}
                       </p>
                     </div>
                   </div>
-                  <div className="bg-primary/10 text-primary-dark px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-bold border border-primary/20">
+                  <div className="bg-primary/10 text-primary-dark px-3 py-1 rounded-full text-xs font-bold border border-primary/20 whitespace-nowrap">
                     {recordsInMonth.length} vị tiền nhân / con cháu
                   </div>
                 </div>
@@ -301,28 +309,20 @@ const MemorialCalendarPage: React.FC = () => {
                   </div>
                 ) : (
                   <div>
-                    <div className="text-[11px] text-gray-500 italic px-3 py-1.5 bg-amber-50/70 border-b border-amber-100 sm:hidden flex items-center justify-between">
+                    <div className="text-xs text-gray-500 italic px-3.5 py-2 bg-amber-50/70 border-b border-amber-100 md:hidden flex items-center justify-between">
                       <span>← Vuốt ngang để xem đủ thông tin</span>
                       <span>→</span>
                     </div>
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left text-[13px] table-fixed min-w-[760px] md:min-w-[850px] lg:min-w-full">
-                        <colgroup>
-                          <col className="w-[170px] sm:w-[210px]" />
-                          <col className="w-[150px] sm:w-[180px]" />
-                          <col className="w-[65px] sm:w-[82px]" />
-                          <col className="w-[130px] sm:w-[170px]" />
-                          <col className="w-[130px] sm:w-[170px]" />
-                          <col />
-                        </colgroup>
-                        <thead className="bg-primary text-white text-[11px] sm:text-xs uppercase tracking-wider font-semibold">
+                      <table className="w-full text-left text-sm table-auto min-w-[960px] lg:min-w-full">
+                        <thead className="bg-primary text-white text-xs uppercase tracking-wider font-semibold">
                           <tr>
-                            <th className="py-2.5 px-3 w-[170px] sm:w-[210px]">Ngày giỗ</th>
-                            <th className="py-2.5 px-3 w-[150px] sm:w-[180px]">Họ và tên</th>
-                            <th className="py-2.5 px-2 w-[65px] sm:w-[82px] text-center whitespace-nowrap">Đời thứ</th>
-                            <th className="py-2.5 px-3 w-[130px] sm:w-[170px]">Thân phụ</th>
-                            <th className="py-2.5 px-3 w-[130px] sm:w-[170px]">Thân mẫu</th>
-                            <th className="py-2.5 px-3">Nơi an táng</th>
+                            <th className="py-3 px-3.5 min-w-[165px] whitespace-nowrap">Ngày giỗ</th>
+                            <th className="py-3 px-3.5 min-w-[190px] whitespace-nowrap">Họ và tên</th>
+                            <th className="py-3 px-2.5 min-w-[82px] text-center whitespace-nowrap">Đời thứ</th>
+                            <th className="py-3 px-3.5 min-w-[175px] whitespace-nowrap">Thân phụ</th>
+                            <th className="py-3 px-3.5 min-w-[190px] whitespace-nowrap">Thân mẫu</th>
+                            <th className="py-3 px-3.5 min-w-[230px] whitespace-nowrap">Nơi an táng</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100">
@@ -341,10 +341,10 @@ const MemorialCalendarPage: React.FC = () => {
                                   } ${isThuyTo ? 'bg-yellow-50/50' : ''}`}
                               >
                                 {/* Ngày giỗ (chữ đỏ) kèm icon ngòi bút cho Quản trị viên */}
-                                <td className="py-2.5 px-3.5 align-top break-words">
+                                <td className="py-3 px-3.5 align-top break-words">
                                   <div className="flex items-center gap-1.5 flex-wrap">
-                                    <span className="font-extrabold text-primary-dark text-[13px]">
-                                      {item.gio_date}
+                                    <span className="font-extrabold text-primary-dark text-sm leading-snug">
+                                      {keepVietnamesePhrasesTogether(item.gio_date)}
                                     </span>
 
                                     {isAdmin && item.id && (
@@ -354,34 +354,34 @@ const MemorialCalendarPage: React.FC = () => {
                                         className="inline-flex items-center justify-center p-1 text-primary-dark/70 hover:text-primary hover:bg-amber-100/90 rounded transition-colors group cursor-pointer"
                                         title="Chỉnh sửa ngày giỗ (Quyền Quản trị viên)"
                                       >
-                                        <Pencil size={12} className="group-hover:scale-110 transition-transform" />
+                                        <Pencil size={13} className="group-hover:scale-110 transition-transform" />
                                       </button>
                                     )}
                                   </div>
                                   {item.death_date && (
-                                    <div className="text-[10.5px] text-gray-500 mt-0.5">
-                                      Mất: {item.death_date}
+                                    <div className="text-xs text-gray-500 mt-1">
+                                      Mất: {keepVietnamesePhrasesTogether(item.death_date)}
                                     </div>
                                   )}
                                 </td>
 
                                 {/* Họ và tên */}
-                                <td className="py-2.5 px-3.5 align-top whitespace-nowrap">
-                                  <div className="font-bold text-dark text-[13px] uppercase flex items-center gap-1.5 flex-nowrap">
-                                    <span className="whitespace-nowrap">{item.full_name}</span>
+                                <td className="py-3 px-3.5 align-top">
+                                  <div className="font-bold text-dark text-sm uppercase flex items-center gap-1.5 flex-wrap leading-snug">
+                                    <span className="break-words">{item.full_name}</span>
                                     {isThuyTo && (
-                                      <span className="bg-secondary text-primary-dark text-[9.5px] font-extrabold px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">
+                                      <span className="bg-secondary text-primary-dark text-[11px] font-extrabold px-1.5 py-0.5 rounded shadow-xs whitespace-nowrap">
                                         Thủy tổ
                                       </span>
                                     )}
                                     {isLietSi && (
-                                      <span className="bg-red-100 text-red-700 text-[9.5px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">
+                                      <span className="bg-red-100 text-red-700 text-[11px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap">
                                         Liệt sĩ
                                       </span>
                                     )}
                                   </div>
                                   {item.gender && (
-                                    <div className="text-[10.5px] text-gray-500 mt-0.5 whitespace-nowrap">
+                                    <div className="text-xs text-gray-500 mt-1 whitespace-nowrap">
                                       <span className={item.gender === 'Nữ' ? 'text-pink-600 font-medium' : 'text-blue-600 font-medium'}>
                                         {item.gender}
                                       </span>
@@ -390,9 +390,9 @@ const MemorialCalendarPage: React.FC = () => {
                                 </td>
 
                                 {/* Đời thứ */}
-                                <td className="py-2.5 px-2 text-center align-top whitespace-nowrap">
+                                <td className="py-3 px-2.5 text-center align-top whitespace-nowrap">
                                   <span
-                                    className="font-semibold text-gray-700 text-[13px]"
+                                    className="font-semibold text-gray-700 text-sm"
                                     title={item.generation_desc}
                                   >
                                     {getPhaiGeneration(item.generation_desc)}
@@ -400,7 +400,7 @@ const MemorialCalendarPage: React.FC = () => {
                                 </td>
 
                                 {/* Thân phụ */}
-                                <td className="py-2.5 px-3.5 align-top text-gray-800 text-[13px] whitespace-nowrap">
+                                <td className="py-3 px-3.5 align-top text-gray-800 text-sm leading-snug break-words">
                                   {item.father_name && item.father_name !== '-' ? (
                                     <span className="font-medium text-gray-900">{item.father_name}</span>
                                   ) : (
@@ -409,7 +409,7 @@ const MemorialCalendarPage: React.FC = () => {
                                 </td>
 
                                 {/* Thân mẫu */}
-                                <td className="py-2.5 px-3.5 align-top text-gray-800 text-[13px] whitespace-nowrap">
+                                <td className="py-3 px-3.5 align-top text-gray-800 text-sm leading-snug break-words">
                                   {item.mother_name && item.mother_name !== '-' ? (
                                     <span className="font-medium text-gray-900">{item.mother_name}</span>
                                   ) : (
@@ -418,9 +418,9 @@ const MemorialCalendarPage: React.FC = () => {
                                 </td>
 
                                 {/* Nơi an táng */}
-                                <td className="py-2.5 px-3.5 align-top text-gray-700 text-[11.5px] leading-relaxed break-words">
+                                <td className="py-3 px-3.5 align-top text-gray-700 text-[13px] leading-relaxed break-words">
                                   {item.burial_place && item.burial_place !== 'Không rõ' && item.burial_place !== 'Chưa ghi nhận' ? (
-                                    <span>{item.burial_place}</span>
+                                    <span>{keepVietnamesePhrasesTogether(item.burial_place)}</span>
                                   ) : (
                                     <span className="text-gray-400 italic">Không rõ</span>
                                   )}

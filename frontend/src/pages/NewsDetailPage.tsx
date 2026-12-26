@@ -6,6 +6,7 @@ import LoadingSpinner from '../components/common/LoadingSpinner';
 import { Calendar, Eye, ArrowLeft, User } from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
+import { keepVietnamesePhrasesTogether } from '../utils/formatText';
 
 const NewsDetailPage: React.FC = () => {
   const { id: slug } = useParams<{ id: string }>(); // React Router passes it as `id` based on Route config
@@ -46,7 +47,7 @@ const NewsDetailPage: React.FC = () => {
         <ArrowLeft size={16} className="mr-1" /> Quay lại danh sách
       </Link>
       
-      <h1 className="text-3xl md:text-4xl font-bold text-dark mb-4">{news.title}</h1>
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-dark mb-4 leading-snug">{keepVietnamesePhrasesTogether(news.title)}</h1>
       
       <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-8 pb-4 border-b">
         <div className="flex items-center gap-1">

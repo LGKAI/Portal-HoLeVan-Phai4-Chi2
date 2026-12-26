@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Eye, EyeOff } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { authService } from '../../services/authService';
+import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
 
 interface RegisterModalProps {
   isOpen: boolean;
@@ -21,6 +22,7 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onSwitch
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const setAuth = useAuthStore((state) => state.setAuth);
+  useLockBodyScroll(isOpen);
 
   if (!isOpen) return null;
 
@@ -59,8 +61,8 @@ const RegisterModal: React.FC<RegisterModalProps> = ({ isOpen, onClose, onSwitch
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-      <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-xl max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4 overscroll-contain">
+      <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-xl max-h-[90dvh] overflow-y-auto overscroll-contain">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-bold text-primary">Đăng ký</h2>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600 transition-colors">

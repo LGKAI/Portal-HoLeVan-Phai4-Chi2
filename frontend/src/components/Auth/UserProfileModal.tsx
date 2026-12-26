@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Award, ShieldCheck, Phone, CheckCircle2, AlertCircle, ArrowRight, RotateCcw, Sparkles, BookOpen } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { authService } from '../../services/authService';
+import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -119,6 +120,8 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
 
+  useLockBodyScroll(Boolean(isOpen && user));
+
   if (!isOpen || !user) return null;
 
   const isAdmin = user.role === 'admin';
@@ -133,21 +136,21 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) 
   const getRoleBadge = () => {
     if (isAdmin) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-red-600 via-amber-600 to-red-700 text-white shadow-sm border border-amber-300/40">
-          👑 Trùm cuối
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-red-600 via-amber-600 to-red-700 text-white shadow-sm border border-amber-300/40">
+          Trùm cuối
         </span>
       );
     }
     if (isElite) {
       return (
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm border border-purple-300/40">
-          ⭐ Thành viên ưu tú
+        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-sm border border-purple-300/40">
+          Thành viên ưu tú
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
-        👤 Thành viên tiêu chuẩn
+      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200">
+        Thành viên tiêu chuẩn
       </span>
     );
   };
@@ -206,20 +209,23 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in overscroll-contain"
+      onClick={onClose}
+    >
       <div
-        className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[90vh]"
+        className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[90dvh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="bg-gradient-to-r from-primary via-primary-dark to-primary px-6 py-4 text-white flex justify-between items-center relative shadow-sm">
+        <div className="bg-gradient-to-r from-primary via-primary-dark to-primary px-5 sm:px-6 py-4 text-white flex justify-between items-center relative shadow-sm">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center border border-white/20">
               <ShieldCheck size={22} className="text-amber-300" />
             </div>
             <div>
               <h2 className="text-lg font-bold tracking-tight">Hồ sơ người dùng</h2>
-              <p className="text-xs text-white/80">Cổng thông tin Họ Lê Văn - Phái 4 - Chi 2</p>
+              <p className="text-xs text-white/85">Cổng thông tin Họ&nbsp;Lê&nbsp;Văn - Phái&nbsp;4 - Chi&nbsp;2</p>
             </div>
           </div>
           <button
@@ -232,7 +238,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) 
         </div>
 
         {/* Modal Body */}
-        <div className="p-6 overflow-y-auto flex-1 custom-scrollbar">
+        <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain flex-1 custom-scrollbar">
           {view === 'profile' && (
             <div className="space-y-6">
               {/* User Info Card */}
@@ -254,7 +260,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) 
                     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-600 mt-1">
                       <Phone size={14} className="text-primary" />
-                      <span className="font-mono text-gray-800">{user.phone}</span>
+                      <span className="tabular-nums text-gray-800">{user.phone}</span>
                     </div>
                   </div>
                 </div>
@@ -267,7 +273,7 @@ const UserProfileModal: React.FC<UserProfileModalProps> = ({ isOpen, onClose }) 
                   </div>
                   <div className="bg-white/80 p-3 rounded-lg border border-gray-100">
                     <span className="text-xs text-gray-400 block mb-0.5">Số điện thoại:</span>
-                    <span className="font-semibold text-gray-800 font-mono">{user.phone}</span>
+                    <span className="font-semibold text-gray-800 tabular-nums">{user.phone}</span>
                   </div>
                   <div className="bg-white/80 p-3 rounded-lg border border-gray-100 sm:col-span-2">
                     <span className="text-xs text-gray-400 block mb-0.5">Vai trò hệ thống:</span>

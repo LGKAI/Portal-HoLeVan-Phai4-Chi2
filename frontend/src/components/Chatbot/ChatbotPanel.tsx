@@ -2,9 +2,11 @@ import React, { useState, useRef, useEffect } from 'react';
 import { X, Send, User } from 'lucide-react';
 import { useChat } from '../../hooks/useChat';
 import { format } from 'date-fns';
+import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
 
 const ChatbotPanel: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  useLockBodyScroll(isOpen);
   const [inputValue, setInputValue] = useState('');
   const { messages, isLoading, sendMessage } = useChat();
   const messagesEndRef = useRef<HTMLDivElement>(null);

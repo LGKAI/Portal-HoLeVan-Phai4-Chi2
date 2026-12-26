@@ -59,7 +59,7 @@ const HomePage: React.FC = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-black/20 via-40% to-black/80 z-10 pointer-events-none" />
 
         {/* Khối chữ và nút bấm - cân đối trên mọi kích thước màn hình */}
-        <div className="relative z-20 text-center text-white px-3 sm:px-6 max-w-4xl mx-auto pb-24 sm:pb-24 md:pb-28">
+        <div className="relative z-20 text-center text-white px-3 sm:px-6 max-w-4xl mx-auto pb-40 sm:pb-24 md:pb-28">
 
           <h1 className="mb-2 tracking-wide leading-tight">
             <span
@@ -117,14 +117,14 @@ const HomePage: React.FC = () => {
       <section className="pt-8 sm:pt-10 pb-12 sm:pb-16 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-6 sm:mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-dark mb-1.5 sm:mb-2">Kết nối Truyền thống & Tương lai</h2>
-            <p className="text-sm sm:text-base text-gray-600 mb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-dark mb-2">Kết nối Truyền thống &amp; Tương lai</h2>
+            <p className="text-[15px] sm:text-base text-gray-600 mb-2.5 leading-relaxed">
               Nền tảng số hóa gìn giữ nguồn cội, kết nối muôn đời thế hệ con cháu dòng họ.
             </p>
             <div className="w-16 h-1 bg-primary mx-auto"></div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8">
             <Link
               to="/tree"
               className="group cursor-pointer rounded-xl p-5 sm:p-6 text-center transition-all duration-300 border-2 border-red-300/60 shadow-sm hover:shadow-2xl hover:-translate-y-2.5 hover:scale-[1.02] active:scale-[0.98] flex flex-col justify-between"
@@ -134,12 +134,12 @@ const HomePage: React.FC = () => {
                 <div className="w-12 h-12 sm:w-14 sm:h-14 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 transition-transform duration-300 group-hover:scale-110">
                   <BookOpen size={24} className="text-red-700" />
                 </div>
-                <h3 className="text-lg font-bold mb-1.5 sm:mb-2 text-red-800">Gia Phả Số</h3>
-                <p className="text-red-900/75 text-sm mb-3 sm:mb-4 leading-relaxed">
+                <h3 className="text-lg sm:text-xl font-bold mb-2 text-red-800">Gia Phả Số</h3>
+                <p className="text-red-900/80 text-[15px] sm:text-sm mb-3 sm:mb-4 leading-relaxed">
                   Hệ thống phả hệ trực quan giúp con cháu muôn phương dễ dàng tra cứu nguồn cội, thế thứ và tỏ tường quan hệ thân tộc.
                 </p>
               </div>
-              <div className="text-red-700 font-bold text-sm flex items-center justify-center gap-1 group-hover:gap-2 transition-all mt-2">
+              <div className="text-red-700 font-bold text-[15px] sm:text-sm flex items-center justify-center gap-1 group-hover:gap-2 transition-all mt-2">
                 <span>Khám phá ngay</span> <ChevronRight size={17} className="transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
@@ -153,12 +153,12 @@ const HomePage: React.FC = () => {
                 <div className="w-12 h-12 sm:w-14 sm:h-14 bg-secondary/30 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 transition-transform duration-300 group-hover:scale-110">
                   <Calendar size={24} className="text-yellow-700" />
                 </div>
-                <h3 className="text-lg font-bold mb-1.5 sm:mb-2 text-yellow-800">Lịch Giỗ Kỵ</h3>
-                <p className="text-yellow-900/75 text-sm mb-3 sm:mb-4 leading-relaxed">
-                  Tra cứu ngày cúng giỗ, nơi an táng các bậc tiền nhân trong 12 tháng Âm lịch để con cháu chu toàn phụng sự hương khói.
+                <h3 className="text-lg sm:text-xl font-bold mb-2 text-yellow-800">Lịch Giỗ Kỵ</h3>
+                <p className="text-yellow-900/80 text-[15px] sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+                  Tra cứu ngày cúng giỗ, nơi an táng các bậc tiền nhân trong 12&nbsp;tháng Âm&nbsp;lịch để con cháu chu toàn phụng sự hương khói.
                 </p>
               </div>
-              <div className="text-yellow-700 font-bold text-sm flex items-center justify-center gap-1 group-hover:gap-2 transition-all mt-2">
+              <div className="text-yellow-700 font-bold text-[15px] sm:text-sm flex items-center justify-center gap-1 group-hover:gap-2 transition-all mt-2">
                 <span>Xem lịch kỵ nhật</span> <ChevronRight size={17} className="transition-transform group-hover:translate-x-1" />
               </div>
             </Link>
@@ -172,12 +172,12 @@ const HomePage: React.FC = () => {
                 <div className="w-12 h-12 sm:w-14 sm:h-14 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 transition-transform duration-300 group-hover:scale-110">
                   <Bot size={24} className="text-blue-700" />
                 </div>
-                <h3 className="text-lg font-bold mb-1.5 sm:mb-2 text-blue-800">Trợ Lý AI Dòng Họ</h3>
-                <p className="text-blue-900/75 text-sm mb-3 sm:mb-4 leading-relaxed">
+                <h3 className="text-lg sm:text-xl font-bold mb-2 text-blue-800">Trợ Lý AI Dòng Họ</h3>
+                <p className="text-blue-900/80 text-[15px] sm:text-sm mb-3 sm:mb-4 leading-relaxed">
                   Trí tuệ nhân tạo học sâu từ gia phả, sẵn sàng tận tâm giải đáp mọi thắc mắc của con cháu về dòng họ 24/7.
                 </p>
               </div>
-              <div className="text-blue-700 font-bold text-sm flex items-center justify-center gap-1 group-hover:gap-2 transition-all mt-2">
+              <div className="text-blue-700 font-bold text-[15px] sm:text-sm flex items-center justify-center gap-1 group-hover:gap-2 transition-all mt-2">
                 <span>Bắt đầu hỏi đáp</span> <ChevronRight size={17} className="transition-transform group-hover:translate-x-1" />
               </div>
             </div>
@@ -194,21 +194,21 @@ const HomePage: React.FC = () => {
                 <Landmark size={26} className="text-secondary flex-shrink-0 sm:w-9 sm:h-9" />
                 <span className="text-2xl sm:text-4xl font-bold">8+</span>
               </div>
-              <div className="text-xs sm:text-sm uppercase tracking-wider text-secondary font-semibold whitespace-nowrap">Đời</div>
+              <div className="text-[13px] sm:text-sm uppercase tracking-wider text-secondary font-semibold whitespace-nowrap">Đời</div>
             </div>
             <div className="flex flex-col items-center animate-gold-glow">
               <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 mb-1 sm:mb-2 text-secondary">
                 <Users size={26} className="text-secondary flex-shrink-0 sm:w-9 sm:h-9" />
                 <span className="text-2xl sm:text-4xl font-bold">300+</span>
               </div>
-              <div className="text-xs sm:text-sm uppercase tracking-wider text-secondary font-semibold whitespace-nowrap">Thành viên</div>
+              <div className="text-[13px] sm:text-sm uppercase tracking-wider text-secondary font-semibold whitespace-nowrap">Thành viên</div>
             </div>
             <div className="flex flex-col items-center animate-gold-glow">
               <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 mb-1 sm:mb-2 text-secondary">
                 <Clock size={26} className="text-secondary flex-shrink-0 sm:w-9 sm:h-9" />
                 <span className="text-2xl sm:text-4xl font-bold">250+</span>
               </div>
-              <div className="text-xs sm:text-sm uppercase tracking-wider text-secondary font-semibold whitespace-nowrap">Năm lịch sử</div>
+              <div className="text-[13px] sm:text-sm uppercase tracking-wider text-secondary font-semibold whitespace-nowrap">Năm lịch sử</div>
             </div>
           </div>
         </div>
@@ -219,14 +219,14 @@ const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-between items-end gap-3 mb-6 sm:mb-8">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-dark mb-1.5 sm:mb-2">Tư liệu & Sự kiện Dòng họ</h2>
-              <p className="text-sm sm:text-base text-gray-600 mb-2">
+              <h2 className="text-2xl sm:text-3xl font-bold text-dark mb-1.5 sm:mb-2">Tư liệu &amp; Sự kiện Dòng họ</h2>
+              <p className="text-[15px] sm:text-base text-gray-600 mb-2 leading-relaxed">
                 Nơi cập nhật thông báo, hình ảnh tư liệu và các sự kiện quan trọng của dòng họ.
               </p>
               <div className="w-16 h-1 bg-primary"></div>
             </div>
             {news.length > 0 && (
-              <Link to="/news" className="text-primary hover:underline font-semibold text-xs sm:text-sm flex items-center gap-1 whitespace-nowrap shrink-0">
+              <Link to="/news" className="text-primary hover:underline font-semibold text-sm flex items-center gap-1 whitespace-nowrap shrink-0">
                 Xem tất cả <ChevronRight size={16} />
               </Link>
             )}

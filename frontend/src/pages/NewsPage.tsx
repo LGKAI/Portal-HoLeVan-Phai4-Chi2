@@ -8,6 +8,7 @@ import Cropper from 'react-easy-crop';
 import { getCroppedImg } from '../utils/cropImage';
 import { Crop as CropIcon, X, Upload, Trash2, CheckCircle2 } from 'lucide-react';
 import RichDocEditor, { toHtmlFormat } from '../components/News/RichDocEditor';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 const NewsPage: React.FC = () => {
   const [news, setNews] = useState<NewsItem[]>([]);
@@ -34,6 +35,7 @@ const NewsPage: React.FC = () => {
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<any>(null);
   const [coverPreviewUrl, setCoverPreviewUrl] = useState<string | null>(null);
   const coverFileInputRef = useRef<HTMLInputElement>(null);
+  useLockBodyScroll(isAddOpen || isCroppingCover);
 
   const fetchNews = async () => {
     try {

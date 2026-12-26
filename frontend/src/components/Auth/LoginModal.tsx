@@ -3,6 +3,7 @@ import { X, Eye, EyeOff } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
 import { authService } from '../../services/authService';
 import RegisterModal from './RegisterModal';
+import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
 
 interface LoginModalProps {
   isOpen: boolean;
@@ -17,6 +18,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const setAuth = useAuthStore((state) => state.setAuth);
+  useLockBodyScroll(isOpen && !showRegister);
 
   if (!isOpen) return null;
 
@@ -52,7 +54,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, onClose }) => {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4 overscroll-contain">
       <div className="bg-white rounded-lg p-6 w-full max-w-md shadow-xl">
         <div className="flex justify-between items-center mb-6">
           <h2 className="text-2xl font-bold text-primary">Đăng nhập</h2>

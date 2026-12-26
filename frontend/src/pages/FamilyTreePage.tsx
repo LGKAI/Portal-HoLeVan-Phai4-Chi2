@@ -7,6 +7,7 @@ import { useFamilyTree } from '../hooks/useFamilyTree';
 import { useAuthStore } from '../store/authStore';
 import { memberService } from '../services/memberService';
 import { Member } from '../types';
+import { useLockBodyScroll } from '../hooks/useLockBodyScroll';
 
 const FamilyTreePage: React.FC = () => {
   const { members, loading, error, refetch } = useFamilyTree();
@@ -25,6 +26,7 @@ const FamilyTreePage: React.FC = () => {
   const [spouseIdForAdd, setSpouseIdForAdd] = useState<number | undefined>();
   
   const [isDetailOpen, setIsDetailOpen] = useState(false);
+  useLockBodyScroll(isDetailOpen);
 
   const handleAddChild = useCallback((parentId: number) => {
     setFormMode('add');

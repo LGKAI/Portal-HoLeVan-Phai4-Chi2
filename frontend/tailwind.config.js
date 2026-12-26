@@ -29,7 +29,8 @@ export default {
       },
       fontFamily: {
         sans: ['"Be Vietnam Pro"', 'sans-serif'],
-        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        serif: ['"Be Vietnam Pro"', 'sans-serif'],
+        mono: ['"Be Vietnam Pro"', 'sans-serif'],
         cursive: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
         artistic: ['"Merienda"', 'cursive', 'serif'],
       }

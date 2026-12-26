@@ -70,10 +70,10 @@ const Navbar: React.FC = () => {
               <Link to="/" className="flex-shrink-0 flex items-center gap-2 sm:gap-2.5">
                 <img src="/favicon.ico" alt="Logo" className="w-8 h-8 sm:w-9 sm:h-9 object-contain flex-shrink-0" />
                 <div className="flex flex-col justify-center">
-                  <span className="font-artistic font-bold text-sm sm:text-base lg:text-lg tracking-tight whitespace-nowrap text-secondary leading-tight">
-                    CHI 2 - PHÁI 4 - HỌ LÊ VĂN
+                  <span className="font-artistic font-bold text-[15px] sm:text-base lg:text-lg tracking-tight whitespace-nowrap text-secondary leading-tight">
+                    CHI&nbsp;2 - PHÁI&nbsp;4 - HỌ&nbsp;LÊ&nbsp;VĂN
                   </span>
-                  <span className="text-[10px] sm:text-[11px] text-white font-medium whitespace-nowrap leading-tight mt-0.5">
+                  <span className="text-[11.5px] sm:text-xs text-white font-medium whitespace-nowrap leading-tight mt-0.5">
                     {realtimeDate.displayLine}
                   </span>
                 </div>
@@ -160,20 +160,17 @@ const Navbar: React.FC = () => {
               title="Nhấn để xem thông tin tài khoản & làm bài test"
             >
               {user.role === 'admin' ? (
-                <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-800 via-amber-700 to-red-800 text-white shadow-lg border border-amber-300/40 text-xs font-semibold backdrop-blur-md hover:brightness-110 transition-all">
-                  <span className="text-xs sm:text-sm">👑</span>
+                <div className="flex items-center px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-800 via-amber-700 to-red-800 text-white shadow-lg border border-amber-300/40 text-xs font-semibold backdrop-blur-md hover:brightness-110 transition-all">
                   <span>Bạn đang là Trùm cuối!</span>
                 </div>
               ) : user.role === 'elite' ? (
-                <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white shadow-lg border border-purple-300/40 text-xs font-semibold backdrop-blur-md hover:brightness-110 transition-all">
-                  <span className="text-xs sm:text-sm">⭐</span>
+                <div className="flex items-center px-3.5 py-1.5 rounded-full bg-gradient-to-r from-purple-700 via-indigo-700 to-purple-800 text-white shadow-lg border border-purple-300/40 text-xs font-semibold backdrop-blur-md hover:brightness-110 transition-all">
                   <span>Bạn đang là Thành viên ưu tú!</span>
                 </div>
               ) : (
-                <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 text-gray-800 shadow-xl border border-primary/30 text-[11px] sm:text-xs font-medium backdrop-blur-md hover:bg-amber-50 hover:border-primary/50 transition-all">
-                  <span className="text-xs sm:text-sm flex-shrink-0">💡</span>
+                <div className="flex items-center px-3.5 py-1.5 rounded-full bg-white/95 text-gray-800 shadow-xl border border-primary/30 text-xs font-medium backdrop-blur-md hover:bg-amber-50 hover:border-primary/50 transition-all">
                   <span className="text-gray-700">
-                    Bạn đang là <strong className="text-gray-900 font-bold">Thành viên tiêu chuẩn</strong>, hãy <strong className="text-primary font-bold underline underline-offset-2">nâng cấp vai trò</strong>!
+                    Bạn đang là <strong className="text-gray-900 font-bold">Thành viên tiêu chuẩn</strong>, hãy <strong className="text-primary font-bold">nâng cấp vai trò</strong>!
                   </span>
                 </div>
               )}
@@ -184,10 +181,9 @@ const Navbar: React.FC = () => {
               className="fixed right-2 sm:right-3 top-[4.5rem] lg:top-[4.75rem] cursor-pointer animate-fade-in group select-none transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 z-40 max-w-[calc(100vw-1rem)]"
               title="Nhấn để đăng nhập vào hệ thống"
             >
-              <div className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/95 text-gray-800 shadow-xl border border-primary/30 text-xs font-medium backdrop-blur-md hover:bg-amber-50 hover:border-primary/50 transition-all">
-                <span className="text-xs sm:text-sm flex-shrink-0">✨</span>
+              <div className="flex items-center px-3.5 py-1.5 rounded-full bg-white/95 text-gray-800 shadow-xl border border-primary/30 text-xs font-medium backdrop-blur-md hover:bg-amber-50 hover:border-primary/50 transition-all">
                 <span className="text-gray-700">
-                  <strong className="text-primary font-bold underline underline-offset-2">Đăng nhập</strong> để thêm trải nghiệm thú vị!
+                  <strong className="text-primary font-bold">Đăng nhập</strong> để thêm trải nghiệm thú vị!
                 </span>
               </div>
             </div>
@@ -242,8 +238,8 @@ const Navbar: React.FC = () => {
                       </div>
                       <div className="flex flex-col">
                         <span className="font-medium text-white">{displayName}</span>
-                        <span className="text-xs text-white/70">
-                          {user.role === 'admin' ? '👑 Trùm cuối' : user.role === 'elite' ? '⭐ Thành viên ưu tú' : '👤 Thành viên tiêu chuẩn'}
+                        <span className="text-xs text-white/75">
+                          {user.role === 'admin' ? 'Trùm cuối' : user.role === 'elite' ? 'Thành viên ưu tú' : 'Thành viên tiêu chuẩn'}
                         </span>
                       </div>
                     </div>

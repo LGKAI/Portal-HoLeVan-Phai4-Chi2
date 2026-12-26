@@ -1,29 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Landmark, MapPin, Navigation, Copy, Check, Layers, LucideIcon, ZoomIn, ZoomOut } from 'lucide-react';
+import { MapPin, Navigation, Copy, Check, Layers, ZoomIn, ZoomOut } from 'lucide-react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-
-// Icon lăng mộ / bia tháp tưởng niệm tiền nhân thiết kế chuyên biệt
-const TombIcon: React.FC<{ size?: number; className?: string }> = ({ size = 20, className = '' }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className={className}
-  >
-    <path d="M3 21h18" />
-    <path d="M5 18h14" />
-    <path d="M7 18V9a5 5 0 0 1 10 0v9" />
-    <path d="M12 6.5V3.5" />
-    <path d="M10 13h4" />
-    <path d="M12 11v4" />
-  </svg>
-);
+import { keepVietnamesePhrasesTogether } from '../../utils/formatText';
 
 interface LocationInfo {
   id: 'nha-tho' | 'con-giua';
@@ -33,8 +12,6 @@ interface LocationInfo {
   lat: number;
   lng: number;
   address: string;
-  icon: LucideIcon | React.ComponentType<{ size?: number; className?: string }>;
-  badge: string;
 }
 
 const LOCATIONS: LocationInfo[] = [
@@ -47,8 +24,6 @@ const LOCATIONS: LocationInfo[] = [
     lat: 16.825772,
     lng: 107.141450,
     address: 'Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị',
-    icon: Landmark,
-    badge: 'Chốn Từ Đường Thiêng Liêng',
   },
   {
     id: 'con-giua',
@@ -59,8 +34,6 @@ const LOCATIONS: LocationInfo[] = [
     lat: 16.830898,
     lng: 107.144187,
     address: 'Cồn Giữa, Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị',
-    icon: TombIcon,
-    badge: 'Nơi An Nghỉ Của Tiền Nhân',
   },
 ];
 
@@ -110,6 +83,7 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
   const markersRef = useRef<{ [key: string]: L.Marker }>({});
+  const prevLocationIdRef = useRef<'nha-tho' | 'con-giua' | null>(null);
 
   const currentLocation = LOCATIONS.find((loc) => loc.id === selectedLocationId) || LOCATIONS[0];
   const coordString = `${currentLocation.lat.toFixed(6)}, ${currentLocation.lng.toFixed(6)}`;
@@ -138,36 +112,53 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
 
   // Khởi tạo bản đồ Leaflet
   useEffect(() => {
-    if (!mapContainerRef.current) return;
-    if (mapInstanceRef.current) return;
+    const container = mapContainerRef.current;
+    if (!container || mapInstanceRef.current) return;
 
-    const map = L.map(mapContainerRef.current, {
+    const map = L.map(container, {
       center: [currentLocation.lat, currentLocation.lng],
       zoom: 17,
       maxZoom: 20,
       minZoom: 6,
-      scrollWheelZoom: true, // Cuộn chuột trực tiếp không cần phím Ctrl!
+      scrollWheelZoom: false, // Bật khi hover vào bản đồ để không cản cuộn trang
       zoomControl: false,
+      keyboard: false, // Chặn trình duyệt auto-scroll giật trang khi click focus vào container Leaflet
     });
+
+    // Ngăn trình duyệt cuộn giật màn hình khi click vào khung bản đồ
+    container.removeAttribute('tabindex');
 
     // Lớp ảnh vệ tinh Google Hybrid sắc nét (ảnh thực tế + tên đường / làng thôn)
     const googleHybridLayer = L.tileLayer('https://{s}.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
       maxZoom: 20,
       subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
       attribution: '© Google Maps',
+      keepBuffer: 4,
+      updateWhenZooming: false,
     });
     googleHybridLayer.addTo(map);
 
     mapInstanceRef.current = map;
 
-    const timer = setTimeout(() => {
-      map.invalidateSize();
-    }, 250);
+    // Chỉ cập nhật kích thước không gây giật khi khung chứa thực sự thay đổi kích thước
+    let lastWidth = container.clientWidth;
+    let lastHeight = container.clientHeight;
+    const resizeObserver = new ResizeObserver(() => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0 && (w !== lastWidth || h !== lastHeight)) {
+        lastWidth = w;
+        lastHeight = h;
+        map.invalidateSize({ animate: false, pan: false });
+      }
+    });
+    resizeObserver.observe(container);
 
     return () => {
-      clearTimeout(timer);
+      resizeObserver.disconnect();
       map.remove();
       mapInstanceRef.current = null;
+      prevLocationIdRef.current = null;
     };
   }, []);
 
@@ -196,10 +187,13 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
       markersRef.current[loc.id] = marker;
     });
 
-    // Bay mượt mà tới vị trí đã chọn
-    map.flyTo([currentLocation.lat, currentLocation.lng], 17, {
-      duration: 1.2,
-    });
+    // Chỉ bay tới địa điểm khi người dùng thực sự chuyển đổi địa điểm (không giật flyTo lúc mới mở trang)
+    if (prevLocationIdRef.current !== null && prevLocationIdRef.current !== selectedLocationId) {
+      map.flyTo([currentLocation.lat, currentLocation.lng], 17, {
+        duration: 0.9,
+      });
+    }
+    prevLocationIdRef.current = selectedLocationId;
   }, [selectedLocationId]);
 
   const handleZoomIn = () => {
@@ -225,8 +219,8 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
           <h2 className="text-2xl sm:text-3xl font-bold text-dark mb-1.5 sm:mb-2">
             Vị Trí Từ Đường & Mộ Phần Dòng Họ
           </h2>
-          <p className="text-sm sm:text-base text-gray-600 mb-2">
-            Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị — Nơi phụng tự tổ tiên và lưu dấu nguồn cội muôn đời của con cháu Chi 2 - Phái 4 - Họ Lê Văn.
+          <p className="text-[15px] sm:text-base text-gray-600 mb-2 leading-relaxed">
+            Thôn An&nbsp;Lợi, Xã Triệu&nbsp;Bình, Tỉnh Quảng&nbsp;Trị — Nơi phụng tự tổ tiên và lưu dấu nguồn cội muôn đời của con cháu Chi&nbsp;2 - Phái&nbsp;4 - Họ&nbsp;Lê&nbsp;Văn.
           </p>
           <div className="w-16 h-1 bg-primary"></div>
         </div>
@@ -235,20 +229,18 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
         <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-4 mb-6 sm:mb-8">
           {LOCATIONS.map((loc) => {
             const isSelected = loc.id === selectedLocationId;
-            const IconComponent = loc.icon;
             return (
               <button
                 key={loc.id}
                 type="button"
                 onClick={() => setSelectedLocationId(loc.id)}
-                className={`flex items-center justify-center sm:justify-start gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all shadow-sm ${
+                className={`flex items-center justify-center sm:justify-start px-5 sm:px-6 py-3 rounded-xl font-bold text-sm transition-all shadow-sm ${
                   isSelected
                     ? 'bg-primary text-white shadow-md scale-[1.01] sm:scale-105 border-2 border-primary ring-2 ring-primary/20'
                     : 'bg-white text-gray-700 hover:bg-amber-50/70 border border-gray-200 hover:border-primary/40'
                 }`}
               >
-                <IconComponent size={18} className={isSelected ? 'text-secondary' : 'text-primary'} />
-                <span>{loc.name}</span>
+                <span>{keepVietnamesePhrasesTogether(loc.name)}</span>
               </button>
             );
           })}
@@ -260,29 +252,23 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
           {/* Cột thông tin chi tiết */}
           <div className="lg:col-span-3 bg-white rounded-2xl shadow-md border border-amber-100 p-4 sm:p-5 flex flex-col justify-between">
             <div className="space-y-3">
-              {/* Huy hiệu nhận diện */}
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-primary text-[11px] font-bold">
-                <currentLocation.icon size={13} className="text-primary flex-shrink-0" />
-                <span>{currentLocation.badge}</span>
-              </div>
-
               {/* Tên địa điểm */}
-              <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug">
-                {currentLocation.name}
+              <h3 className="text-lg font-bold text-gray-900 leading-snug">
+                {keepVietnamesePhrasesTogether(currentLocation.name)}
               </h3>
 
               {/* Đoạn văn chú dẫn hoàn chỉnh */}
-              <p className="text-xs sm:text-sm text-gray-700 leading-relaxed text-justify">
-                {currentLocation.description}
+              <p className="text-sm text-gray-700 leading-relaxed text-justify">
+                {keepVietnamesePhrasesTogether(currentLocation.description)}
               </p>
 
-              <div className="border-t border-gray-100 pt-3 space-y-2 text-xs">
+              <div className="border-t border-gray-100 pt-3 space-y-2.5 text-[13px] sm:text-sm">
                 {/* Địa chỉ thực tế */}
                 <div className="flex items-start gap-2 text-gray-700">
                   <MapPin size={16} className="text-primary flex-shrink-0 mt-0.5" />
                   <div>
                     <span className="font-semibold text-gray-900">Địa chỉ: </span>
-                    <span className="leading-relaxed">{currentLocation.address}</span>
+                    <span className="leading-relaxed">{keepVietnamesePhrasesTogether(currentLocation.address)}</span>
                   </div>
                 </div>
 
@@ -291,7 +277,7 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
                   <Navigation size={16} className="text-primary flex-shrink-0 mt-0.5" />
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="font-semibold text-gray-900">GPS: </span>
-                    <span className="font-mono text-[11px] bg-gray-100 px-1.5 py-0.5 rounded border border-gray-200 text-gray-800 font-medium">
+                    <span className="tabular-nums text-xs bg-gray-100 px-2 py-0.5 rounded border border-gray-200 text-gray-800 font-medium">
                       {coordString}
                     </span>
                     <button
@@ -323,9 +309,9 @@ const AncestralMapSection: React.FC<AncestralMapProps> = ({ id = 'map', isStanda
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-3 rounded-xl text-center text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-[0.99]"
+                className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-3 px-3 rounded-xl text-center text-sm flex items-center justify-center gap-2 shadow-md hover:shadow-lg transition-all active:scale-[0.99]"
               >
-                <Navigation size={16} className="text-secondary" />
+                <Navigation size={16} className="text-white" />
                 <span>Chỉ đường về tận nơi</span>
               </a>
             </div>

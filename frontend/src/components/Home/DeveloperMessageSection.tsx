@@ -26,19 +26,19 @@ const DeveloperMessageSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Lời tự sự từ người phát triển */}
+          {/* Lời tự sự từ người phát triển - đồng nhất cùng 1 font chuẩn Be Vietnam Pro */}
           <div className="flex-1 text-center md:text-left">
             <Quote className="text-secondary/40 w-7 h-7 sm:w-8 sm:h-8 mb-2 mx-auto md:mx-0 rotate-180" />
 
-            <p className="text-sm sm:text-base md:text-[17px] text-yellow-50/95 font-serif italic leading-relaxed sm:leading-relaxed mb-3">
-              &ldquo;Đây là cổng thông tin số hóa được xây dựng với tất cả tâm huyết, tình cảm và lòng thành kính hướng về nguồn cội quê hương An Lợi, Triệu Bình, Quảng Trị. Kính mong nơi đây sẽ là nhịp cầu kết nối muôn đời con cháu Họ Lê Văn - Phái 4 - Chi 2 dù đang ở quê nhà hay muôn phương xa xứ; cùng nhau gìn giữ gia phả thiêng liêng, tưởng nhớ công đức tiền nhân và bồi đắp tình thân tộc đời đời bền chặt.&rdquo;
+            <p className="text-[15px] sm:text-base md:text-[17px] text-yellow-50/95 font-sans leading-relaxed mb-3.5">
+              &ldquo;Đây là cổng thông tin số hóa được xây dựng với tất cả tâm huyết, tình cảm và lòng thành kính hướng về nguồn cội quê hương An&nbsp;Lợi, Triệu&nbsp;Bình, Quảng&nbsp;Trị. Kính mong nơi đây sẽ là nhịp cầu kết nối muôn đời con cháu Họ&nbsp;Lê&nbsp;Văn - Phái&nbsp;4 - Chi&nbsp;2 dù đang ở quê nhà hay muôn phương xa xứ; cùng nhau gìn giữ gia phả thiêng liêng, tưởng nhớ công đức tiền nhân và bồi đắp tình thân tộc đời đời bền chặt.&rdquo;
             </p>
 
-            <div className="font-artistic text-secondary text-base sm:text-lg font-bold tracking-wide">
-              - Lê Gia Khánh -
+            <div className="font-sans text-secondary text-base sm:text-lg font-bold tracking-wide">
+              - Lê&nbsp;Gia&nbsp;Khánh -
             </div>
-            <div className="text-xs sm:text-sm text-yellow-200/70 font-medium mt-0.5">
-              Người sáng lập & phát triển Cổng thông tin Dòng họ
+            <div className="text-[13px] sm:text-sm text-yellow-200/80 font-medium mt-0.5">
+              Người sáng lập &amp; phát triển Cổng thông tin Dòng họ
             </div>
           </div>
 

@@ -4,6 +4,7 @@ import { Calendar, Eye, Edit, Trash2, CheckCircle2 } from 'lucide-react';
 import { NewsItem } from '../../types';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
+import { keepVietnamesePhrasesTogether } from '../../utils/formatText';
 
 interface NewsCardProps {
   news: NewsItem;
@@ -52,8 +53,8 @@ const NewsCard: React.FC<NewsCardProps> = ({ news, isAdmin, onEdit, onDelete, on
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-gray-100 text-gray-400 p-4 text-center">
-            <span className="text-sm font-medium">Tư liệu & Sự kiện</span>
-            <span className="text-xs text-gray-400 mt-1">Họ Lê Văn - Phái 4 - Chi 2</span>
+            <span className="text-sm font-medium">Tư liệu &amp; Sự kiện</span>
+            <span className="text-xs text-gray-400 mt-1">Họ&nbsp;Lê&nbsp;Văn - Phái&nbsp;4 - Chi&nbsp;2</span>
           </div>
         )}
 
@@ -71,23 +72,23 @@ const NewsCard: React.FC<NewsCardProps> = ({ news, isAdmin, onEdit, onDelete, on
       </div>
       
       <div className="p-4 flex-grow flex flex-col">
-        <h3 className={`text-lg font-semibold text-dark mb-2 line-clamp-2 transition-colors ${!isPending ? 'group-hover:text-primary' : ''}`}>
-          {news.title}
+        <h3 className={`text-lg font-semibold text-dark mb-2.5 line-clamp-2 leading-snug transition-colors ${!isPending ? 'group-hover:text-primary' : ''}`}>
+          {keepVietnamesePhrasesTogether(news.title)}
         </h3>
         
         {/* Footer with Date, Views, and Author */}
-        <div className="mt-auto pt-3 border-t border-gray-100 flex flex-col gap-1 text-xs text-gray-500">
+        <div className="mt-auto pt-3 border-t border-gray-100 flex flex-col gap-1.5 text-[13px] text-gray-500">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1">
-              <Calendar size={13} />
+            <div className="flex items-center gap-1.5">
+              <Calendar size={14} />
               <span>{news.published_at ? format(new Date(news.published_at), 'dd/MM/yyyy', { locale: vi }) : 'Vừa xong'}</span>
             </div>
-            <div className="flex items-center gap-1">
-              <Eye size={13} />
+            <div className="flex items-center gap-1.5">
+              <Eye size={14} />
               <span>{news.view_count || 0} lượt xem</span>
             </div>
           </div>
-          <div className="text-[11px] text-gray-600 truncate mt-0.5">
+          <div className="text-[13px] sm:text-xs text-gray-600 truncate mt-0.5">
             Bài viết được đăng bởi <span className="font-semibold text-primary">{news.author_name || 'Quản trị viên'}</span>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { X, Crop as CropIcon } from 'lucide-react';
 import Cropper from 'react-easy-crop';
 import { getCroppedImg } from '../../utils/cropImage';
 import { Member } from '../../types';
+import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
 
 interface MemberFormModalProps {
   isOpen: boolean;
@@ -36,6 +37,7 @@ const MemberFormModal: React.FC<MemberFormModalProps> = ({
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
   const [isCropping, setIsCropping] = useState(false);
+  useLockBodyScroll(isOpen);
 
   const onCropComplete = useCallback((_croppedArea: any, croppedAreaPixels: any) => {
     setCroppedAreaPixels(croppedAreaPixels);
