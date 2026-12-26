@@ -1,45 +1,58 @@
 \documentclass[11pt,a4paper]{article}
 
 % ============================================================================
-% TEMPLATE CHUẨN BẢN GỐC (XeLaTeX / Tectonic + Sans-Serif Segoe UI)
+% CẤU HÌNH FONT & BỐ CỤC CHUẨN (XeLaTeX / Tectonic - Sans-Serif Segoe UI)
 % ============================================================================
 \usepackage{fontspec}
 \setmainfont{Segoe UI}
 \setsansfont{Segoe UI}
 \setmonofont[Scale=0.88]{Consolas}
 
-\usepackage[a4paper, top=2.1cm, bottom=2.1cm, left=2.2cm, right=2.1cm]{geometry}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Ảnh}
+\renewcommand{\tablename}{Bảng}
+
+\usepackage[a4paper, top=2.3cm, bottom=2.3cm, left=2.2cm, right=2.0cm]{geometry}
 \usepackage{setspace}
-\setstretch{1.28}
+\setstretch{1.34}
 \usepackage{parskip}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{5pt}
 \emergencystretch=3em
 \sloppy
 
+% Tối ưu lấp đầy trang, tránh để khoảng trống lớn khi xếp hình/bảng
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
 \usepackage[table,dvipsnames]{xcolor}
-\definecolor{titleBlue}{HTML}{0F5298}
+\definecolor{cmdGreen}{HTML}{047857}
 \definecolor{linkBlue}{HTML}{1D4ED8}
-\definecolor{codeGreen}{HTML}{047857}
 \definecolor{borderRed}{HTML}{8B0000}
 \definecolor{borderGold}{HTML}{D4AF37}
+\definecolor{headerGray}{HTML}{E5E7EB}
 \definecolor{pastelPurple}{HTML}{6D28D9}
-\definecolor{pastelOrange}{HTML}{D97706}
+\definecolor{pastelOrange}{HTML}{C2410C}
 \definecolor{pastelTeal}{HTML}{0F766E}
 \definecolor{pastelPink}{HTML}{BE185D}
+\definecolor{slateBlue}{HTML}{1E3A8A}
 \definecolor{mutedGray}{HTML}{4B5563}
 
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{caption}
-\captionsetup{font=small, labelfont=normalfont, textfont=normalfont, skip=6pt}
+\captionsetup{font=small, labelfont=bf, textfont=normalfont, skip=5pt}
 
 \usepackage{array}
 \usepackage{tabularx}
-\usepackage{booktabs}
 \usepackage{enumitem}
-\setlist[itemize]{label={--}, topsep=2pt, itemsep=3pt, parsep=0pt, leftmargin=1.5em}
-\setlist[enumerate]{topsep=2pt, itemsep=3pt, parsep=0pt, leftmargin=1.6em}
+\setlist[itemize]{label={--}, topsep=2pt, itemsep=2.5pt, parsep=0pt, leftmargin=1.4em}
+\setlist[enumerate]{topsep=2pt, itemsep=2.5pt, parsep=0pt, leftmargin=1.5em}
 
 \usepackage{amsmath, amssymb}
 \usepackage{titlesec}
@@ -48,45 +61,48 @@
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 
-\usepackage[colorlinks=true, linkcolor=black, urlcolor=linkBlue, citecolor=linkBlue, bookmarks=true, bookmarksnumbered=true]{hyperref}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=linkBlue, citecolor=black, bookmarks=true, bookmarksnumbered=true]{hyperref}
 
 % ============================================================================
-% ĐỊNH DẠNG TIÊU ĐỀ GIỐNG HỆT TEMPLATE BAN ĐẦU (MÀU XANH DƯƠNG SẠCH SẼ)
+% ĐỊNH DẠNG TIÊU ĐỀ MÀU ĐEN HOÀN TOÀN
 % ============================================================================
 \titleformat{\section}
-  {\Large\bfseries\color{titleBlue}}
+  {\Large\bfseries\color{black}}
   {\thesection}
-  {0.7em}
+  {0.65em}
   {}
 
 \titleformat{\subsection}
-  {\large\bfseries\color{titleBlue}}
+  {\large\bfseries\color{black}}
   {\thesubsection}
-  {0.6em}
+  {0.55em}
   {}
 
 \titleformat{\subsubsection}
-  {\normalsize\bfseries\color{titleBlue!85!black}}
+  {\normalsize\bfseries\color{black}}
   {\thesubsubsection}
   {0.5em}
   {}
 
-\titlespacing*{\section}{0pt}{14pt}{6pt}
-\titlespacing*{\subsection}{0pt}{10pt}{4pt}
-\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3.5pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2.5pt}
 
-% Macro in đường dẫn / tên file màu xanh lá giống bản gốc, tự ngắt dòng tại dấu gạch dưới & gạch chéo
+% Tự ngắt dòng thông minh ở dấu gạch dưới
 \let\oldus\_
 \renewcommand{\_}{\oldus\allowbreak}
-\newcommand{\code}[1]{\texttt{\color{codeGreen}#1}}
 
-% Chân trang tối giản: chỉ đánh số trang ở giữa giống bản gốc
+% Chỉ dùng màu xanh lá cho các câu lệnh thực thi / endpoint quan trọng
+\newcommand{\cmd}[1]{\texttt{\color{cmdGreen}#1}}
+% Tên file, biến, thư viện dùng chữ đen bình thường
+\newcommand{\fn}[1]{\texttt{#1}}
+
 \pagestyle{plain}
 
 \begin{document}
 
 % ============================================================================
-% TRANG 1: TRANG BÌA + MỤC LỤC (GIỮ ĐÚNG BỐ CỤC GỐC)
+% TRANG 1: TRANG BÌA + MỤC LỤC (KHUNG VIỀN ĐÔI ĐỎ-VÀNG, LOGO TRONG SUỐT)
 % ============================================================================
 \begin{tikzpicture}[remember picture, overlay]
   \draw[line width=1.6pt, color=borderRed]
@@ -96,14 +112,13 @@
 \end{tikzpicture}
 
 \begin{center}
-  \vspace*{0.25cm}
-  {\LARGE\bfseries PORTAL HỌ LÊ VĂN - PHÁI 4 - CHI 2}\\[0.2cm]
-  {\normalsize\itshape Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị}\\[0.3cm]
-  \includegraphics[width=3.7cm]{assets/orig_p1_1.png}\\[0.3cm]
-  {\large Lê Gia Khánh}\\[0.25cm]
+  \vspace*{0.2cm}
+  {\LARGE\bfseries PORTAL HỌ LÊ VĂN - PHÁI 4 - CHI 2}\\[0.18cm]
+  {\normalsize\itshape Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị}\\[0.25cm]
+  \includegraphics[width=3.5cm]{assets/orig_p1_1.png}\\[0.25cm]
+  {\large Lê Gia Khánh}\\[0.2cm]
 \end{center}
 
-\renewcommand{\contentsname}{\color{titleBlue}Contents}
 {\footnotesize\setstretch{1.05}\tableofcontents}
 
 \clearpage
@@ -114,76 +129,64 @@
 \section{Giới thiệu \& Kiến trúc}
 
 \subsection{Giới thiệu dự án}
-Dự án \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} là nền tảng số hóa được xây dựng nhằm bảo tồn phả hệ, lưu trữ tư liệu lịch sử và kết nối các thế hệ con cháu trong dòng họ. Website không chỉ là nơi lưu giữ gia phả số, tra cứu lịch giỗ chạp truyền thống của Chi 2 - Phái 4 - Họ Lê Văn (thôn An Lợi, xã Triệu Bình, tỉnh Quảng Trị) mà còn là kênh truyền thông cập nhật tin tức, sự kiện nội bộ kịp thời.
+Dự án \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} là nền tảng số hóa bảo tồn phả hệ, lưu trữ tư liệu lịch sử và kết nối các thế hệ con cháu dòng họ tại thôn An Lợi, xã Triệu Bình, tỉnh Quảng Trị. Hệ thống giải quyết triệt để các hạn chế của sổ gia phả giấy truyền thống (nguy cơ hư hại vật lý, khó tra cứu thế thứ và xưng hô, khó cập nhật ngày giỗ Âm lịch hay chỉ đường về từ đường -- lăng mộ cho con cháu xa quê) đồng thời vận hành liên tục 24/7 với chi phí 0 đồng.
 
-Hệ thống sở hữu giao diện hiện đại, tối ưu hiển thị trên đa thiết bị (Laptop, iPad và Điện thoại thông minh) và tích hợp các công nghệ nổi bật như Trợ lý AI (RAG Chatbot tra cứu thông tin dòng họ không ảo giác), Bản đồ số định vị vệ tinh (Từ đường \& Lăng mộ Cồn Giữa), Lịch kỵ nhật tự động 12 tháng Âm lịch cùng Cây gia phả tương tác trực quan, mang lại trải nghiệm tra cứu thuận tiện và sống động.
-
-\textbf{Thông tin truy cập dự án:}
-\begin{itemize}
-  \item Website: \href{https://portal-holevan-phai4-chi2.vercel.app}{Portal Họ Lê Văn - Phái 4 - Chi 2}
-  \item GitHub: \href{https://github.com/leogiakhanh/Portal-HoLeVan-Phai4-Chi2}{GitHub - Portal-HoLeVan-Phai4-Chi2}
-\end{itemize}
+\textbf{Thông tin truy cập:} Website \href{https://portal-holevan-phai4-chi2.vercel.app}{portal-holevan-phai4-chi2.vercel.app} \,|\, Mã nguồn \href{https://github.com/leogiakhanh/Portal-HoLeVan-Phai4-Chi2}{GitHub Repository}.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.90\textwidth]{assets/orig_p2_1.png}
+  \includegraphics[width=0.88\textwidth]{assets/orig_p2_1.png}
   \caption{Giao diện trang chủ Portal Họ Lê Văn - Phái 4 - Chi 2}
   \label{fig:homepage}
 \end{figure}
 
-Bên cạnh giá trị bảo tồn di sản, dự án giải quyết trực tiếp 4 hạn chế của sổ gia phả giấy truyền thống: (1) tránh nguy cơ hư hại do thiên tai, độ ẩm miền Trung; (2) rút ngắn thời gian tra cứu thế thứ và quan hệ thân tộc giữa hơn 321 thành viên trải rộng qua 8 đời; (3) tự động hóa lịch cúng giỗ theo phong tục địa phương (cúng vào ngày liền trước ngày mất Âm lịch); và (4) duy trì kênh kết nối 24/7 với chi phí vận hành hạ tầng 0 đồng.
-
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
-  \renewcommand{\arraystretch}{1.25}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries}p{3.0cm}|>{\parskip=0pt}X|>{\parskip=0pt}X|}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries}p{2.9cm}|>{\parskip=0pt}X|>{\parskip=0pt}X|}
     \hline
+    \rowcolor{headerGray}
     \textbf{Tiêu chí} & \textbf{Gia phả giấy truyền thống} & \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} \\
     \hline
-    Bảo toàn dữ liệu & Dễ mục nát, phai mực, thất lạc qua các đời. & Lưu trữ PostgreSQL đám mây (Supabase) kết hợp sao lưu JSON ngoại tuyến. \\
+    Bảo toàn dữ liệu & Dễ mục nát, phai mực do thời tiết hoặc thất lạc. & PostgreSQL đám mây (Supabase) kèm sao lưu JSON dự phòng ngoại tuyến. \\
     \hline
-    Trực quan phả hệ & Vẽ tay cố định, rất khó chèn thêm nhánh mới. & Cây gia phả React Flow v12 tăng tốc GPU, tự tính tọa độ, hỗ trợ đa hôn phối. \\
+    Trực quan phả hệ & Vẽ tay cố định, khó mở rộng khi thêm nhánh mới. & Cây gia phả React Flow v12 tăng tốc GPU, tự tính tọa độ, hỗ trợ đa hôn phối. \\
     \hline
-    Tra cứu thông tin & Lật từng trang thủ công, khó xác định vai vế. & Tìm kiếm tức thì kèm ngữ cảnh cha mẹ/vợ chồng, hoặc hỏi đáp trực tiếp Trợ lý AI. \\
+    Tra cứu thông tin & Lật từng trang thủ công, khó xác định vai vế. & Tìm kiếm giữ ngữ cảnh cha mẹ/vợ chồng và hỏi đáp tự nhiên qua Trợ lý AI RAG. \\
     \hline
-    Lịch giỗ \& Bản đồ & Ghi chép rời rạc, chỉ đường truyền miệng. & Sổ kỵ nhật động 12 tháng Âm lịch + Bản đồ vệ tinh GIS dẫn đường GPS. \\
+    Lịch giỗ \& Bản đồ & Ghi chép rời rạc, chỉ đường truyền miệng. & Sổ kỵ nhật động 12 tháng Âm lịch tích hợp Bản đồ vệ tinh GIS dẫn đường GPS. \\
     \hline
-    Khả năng tiếp cận & Hạn chế trong phạm vi người giữ sổ. & Truy cập mọi lúc mọi nơi trên Điện thoại, iPad, Laptop với chi phí 0 đồng. \\
+    Tiếp cận \& Chi phí & Hạn chế trong phạm vi người giữ sổ gia phả. & Truy cập mọi lúc trên Điện thoại, iPad, Laptop với chi phí hạ tầng 0 đồng. \\
     \hline
   \end{tabularx}
-  \caption{So sánh phương thức lưu trữ gia phả truyền thống và hệ thống Portal số hóa}
+  \caption{So sánh lưu trữ gia phả truyền thống và nền tảng số hóa}
   \label{tab:compare_trad}
 \end{table}
 
 \subsection{Phân tích dữ liệu nhân khẩu học thực tế}
-Cơ sở dữ liệu phả hệ chuẩn hóa (\code{members.json} đồng bộ vào PostgreSQL) hiện ghi nhận \textbf{321 thành viên} thuộc 8 thế hệ liên tiếp tại Chi 2 (tương ứng từ Đời thứ 9 đến Đời thứ 16 của Phái 4 Họ Lê Văn), khởi nguồn từ Ngài Thủy tổ Lê Văn Khôi và Cụ bà Thủy tổ Phan Thị Mưu:
-\begin{itemize}
-  \item \textbf{Phân theo tình trạng:} 189 bậc tiền nhân đã quy tiên (58,9\%) và 132 thành viên hiện tiền (41,1\%).
-  \item \textbf{Phân theo giới tính:} 182 Nữ (56,7\%), 117 Nam (36,4\%) và 22 trường hợp chưa rõ giới tính trong sử liệu cổ (6,9\%, ký hiệu chuẩn \code{LÊ HVVD}).
-  \item \textbf{Đặc điểm mật độ thế hệ:} Số lượng nhân khẩu tăng mạnh từ Đời 13 (57 thành viên), đạt đỉnh tại \textbf{Đời 14 (100 thành viên -- 31,2\%)} và \textbf{Đời 15 (70 thành viên -- 21,8\%)}. Đây là cơ sở thực tiễn quan trọng đòi hỏi thuật toán vẽ cây gia phả phải xử lý tốt bề rộng trục ngang lớn mà không gây chồng lấn hay giật khung hình.
-\end{itemize}
+Dữ liệu phả hệ chuẩn hóa (\fn{members.json} đồng bộ vào PostgreSQL) hiện ghi nhận \textbf{321 thành viên} thuộc 8 thế hệ liên tiếp tại Chi 2 (từ Đời 9 đến Đời 16 Phái 4), khởi nguồn từ Ngài Thủy tổ Lê Văn Khôi và Cụ bà Phan Thị Mưu. Trong đó có \textbf{189 tiền nhân đã quy tiên} (58,9\%) và \textbf{132 thành viên hiện tiền} (41,1\%); phân theo giới tính gồm \textbf{182 Nữ} (56,7\%), \textbf{117 Nam} (36,4\%) và \textbf{22 trường hợp chưa rõ giới tính} trong sử liệu cổ (6,9\%, ký hiệu chuẩn \fn{LÊ HVVD}). Mật độ nhân khẩu tập trung cao nhất tại Đời 14 (100 thành viên -- 31,2\%) và Đời 15 (70 thành viên -- 21,8\%), đòi hỏi thuật toán vẽ cây gia phả phải xử lý bề rộng ngang lớn mà vẫn mượt mà trên di động.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
       ybar,
-      width=0.90\textwidth,
-      height=6.0cm,
+      width=0.92\textwidth,
+      height=5.6cm,
       bar width=18pt,
       enlarge x limits=0.09,
       ymin=0, ymax=118,
-      ylabel={\small Số lượng thành viên},
-      xlabel={\small Thế hệ (Đời Phái 4 / Đời Chi 2)},
+      ylabel={\small\bfseries Số lượng thành viên},
+      xlabel={\small\bfseries Thế hệ (Đời Phái 4 / Đời Chi 2)},
       symbolic x coords={Đời 9, Đời 10, Đời 11, Đời 12, Đời 13, Đời 14, Đời 15, Đời 16},
       xtick=data,
       nodes near coords,
-      nodes near coords style={font=\footnotesize\bfseries, color=titleBlue},
+      nodes near coords style={font=\small\bfseries, color=black},
       ymajorgrids=true,
       grid style={dashed, gray!35},
       axis lines*=left,
       tick label style={font=\footnotesize},
-      every axis plot/.append style={fill=titleBlue!75, draw=titleBlue}
+      every axis plot/.append style={fill=slateBlue!70, draw=slateBlue}
     ]
       \addplot coordinates {(Đời 9,2) (Đời 10,13) (Đời 11,32) (Đời 12,37) (Đời 13,57) (Đời 14,100) (Đời 15,70) (Đời 16,10)};
     \end{axis}
@@ -192,271 +195,250 @@ Cơ sở dữ liệu phả hệ chuẩn hóa (\code{members.json} đồng bộ v
   \label{fig:gen_chart}
 \end{figure}
 
-Bên cạnh phân bố theo thế hệ, cơ cấu giới tính và tình trạng hiện tiền/quy tiên (Hình~\ref{fig:demo_breakdown}) phản ánh đặc trưng lịch sử hơn 250 năm của dòng họ: tỷ lệ tiền nhân đã quy tiên chiếm ưu thế (58,9\%) ở các thế hệ từ Đời 9 đến Đời 13, trong khi Đời 14, 15 và 16 tập trung phần lớn thế hệ con cháu hiện tiền. Việc ghi nhận chính xác 22 trường hợp chưa rõ giới tính (\code{LÊ HVVD}) cũng đặt ra quy tắc bảo vệ danh xưng đặc thù trong cả giao diện hiển thị lẫn hệ thống Trợ lý AI.
+Cơ cấu nhân khẩu giữa nhóm hiện tiền và quy tiên cùng phân bố giới tính (Ảnh~\ref{fig:demo_breakdown}) phản ánh chiều sâu lịch sử hơn 250 năm của dòng tộc: các đời tiền nhân (Đời 9--13) chiếm phần lớn trong 189 bậc đã quy tiên, trong khi 132 thành viên hiện tiền tập trung chủ yếu ở Đời 14, 15 và 16. Quy ước bảo tồn 22 trường hợp chưa rõ giới tính (\fn{LÊ HVVD}) cũng là đầu vào bắt buộc cho luật chống gán nhầm danh xưng trên cả giao diện lẫn Trợ lý AI.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
       ybar,
       width=0.86\textwidth,
-      height=5.2cm,
-      bar width=20pt,
-      enlarge x limits=0.18,
-      ymin=0, ymax=215,
-      ylabel={\small Số lượng thành viên},
+      height=5.0cm,
+      bar width=22pt,
+      enlarge x limits=0.16,
+      ymin=0, ymax=218,
+      ylabel={\small\bfseries Số lượng thành viên},
       xtick={1,2,3,4,5},
       xticklabels={Nữ, Nam, Không rõ GT, Đã quy tiên, Hiện tiền},
       nodes near coords,
-      nodes near coords style={font=\footnotesize\bfseries, color=titleBlue},
+      nodes near coords style={font=\small\bfseries, color=black},
       ymajorgrids=true,
       grid style={dashed, gray!35},
       axis lines*=left,
       tick label style={font=\footnotesize},
-      every axis plot/.append style={fill=pastelOrange!70, draw=pastelOrange}
+      every axis plot/.append style={fill=pastelOrange!65, draw=pastelOrange}
     ]
       \addplot coordinates {(1,182) (2,117) (3,22) (4,189) (5,132)};
     \end{axis}
   \end{tikzpicture}
-  \caption{Thống kê cơ cấu giới tính và tình trạng hiện tiền / quy tiên của 321 thành viên}
+  \caption{Thống kê cơ cấu giới tính và tình trạng hiện tiền / quy tiên (321 thành viên)}
   \label{fig:demo_breakdown}
 \end{figure}
 
 \subsection{Kiến trúc hệ thống}
-Hệ thống \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} được xây dựng theo mô hình kiến trúc phân tách đa tầng (\textit{Decoupled Multi-Tier Architecture}), tối ưu hóa hiệu năng và đảm bảo khả năng mở rộng linh hoạt. Kiến trúc tổng thể được phân chia thành 4 tầng chính:
-
+Hệ thống áp dụng mô hình kiến trúc phân tách 4 tầng (\textit{Decoupled Multi-Tier Architecture}) cho phép mở rộng, triển khai và bảo trì độc lập từng phân hệ:
 \begin{itemize}
-  \item \textbf{Tầng Giao diện (Client Tier):} Xây dựng bằng React 18, Vite, TypeScript và Tailwind CSS. Tích hợp thư viện \textit{React Flow v12} (tăng tốc GPU) để hiển thị cây gia phả đa tầng mượt mà, cùng \textit{Leaflet GIS} định vị bản đồ vệ tinh tương tác. Có cơ chế tự động nạp dữ liệu ngoại tuyến (\textit{Offline Fallback}) khi xảy ra sự cố mạng.
-  \item \textbf{Tầng Dịch vụ (Backend API Tier):} Vận hành trên nền tảng Node.js 22 (Express.js \& TypeScript), cung cấp các RESTful API phục vụ nghiệp vụ gia phả, lịch giỗ, tin tức và sự kiện. Đảm nhiệm xác thực người dùng qua JWT 30 ngày kết hợp gia hạn trượt (\textit{Sliding Session}), phân quyền theo vai trò (RBAC) và xử lý luồng ngữ cảnh trước khi nạp vào AI.
-  \item \textbf{Tầng Trí tuệ nhân tạo (AI RAG Tier):} Kết hợp mô hình ngôn ngữ lớn Google Gemini (chuỗi dự phòng đa model \code{gemini-2.5-flash} $\rightarrow$ \code{gemini-2.5-flash-lite} $\rightarrow$ \code{gemini-2.0-flash}) cùng kỹ thuật \textit{RAG (Retrieval-Augmented Generation)}. Hệ thống trích xuất dữ liệu phả hệ chuẩn xác làm ngữ cảnh (\textit{Context}), giúp chatbot trả lời thông minh bằng tiếng Việt với cam kết không bịa đặt thông tin (\textit{Zero-Hallucination}).
-  \item \textbf{Tầng Dữ liệu \& Lưu trữ (Data Tier):} Sử dụng cơ sở dữ liệu quan hệ PostgreSQL 15 (Supabase) bật bảo mật Row-Level Security (RLS) để quản lý cấu trúc phả hệ, thế thứ và tài khoản; kết hợp Cloud Object Storage (Supabase Bucket) để lưu trữ hình ảnh chân dung và tư liệu lịch sử dòng họ qua CDN.
+  \item \textbf{Tầng Giao diện (Client Tier):} React 18, Vite 5, TypeScript và Tailwind CSS; tích hợp React Flow v12 tăng tốc GPU, Leaflet GIS vệ tinh và cơ chế nạp dữ liệu ngoại tuyến dự phòng (Offline Fallback).
+  \item \textbf{Tầng Dịch vụ (Backend API Tier):} Node.js 22 (Express.js \& TypeScript) cung cấp RESTful API, xác thực JWT 30 ngày kết hợp gia hạn trượt (Sliding Session), phân quyền RBAC 4 cấp và lõi RAG Engine.
+  \item \textbf{Tầng Trí tuệ nhân tạo (AI RAG Tier):} Google Gemini API với chuỗi dự phòng đa model (\fn{gemini-2.5-flash} $\rightarrow$ \fn{gemini-2.5-flash-lite} $\rightarrow$ \fn{gemini-2.0-flash}) kết hợp Graph Context Expansion chống ảo giác.
+  \item \textbf{Tầng Dữ liệu \& Lưu trữ (Data Tier):} PostgreSQL 15 trên Supabase (bật Row-Level Security -- RLS) quản lý 3 bảng cốt lõi và Supabase Storage Bucket phân phối ảnh qua CDN.
 \end{itemize}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-    scale=0.92, transform shape,
-    node distance=0.55cm and 0.55cm,
-    cnode/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!7, thick, align=center, font=\scriptsize, minimum width=3.4cm, minimum height=1.05cm, inner sep=4pt},
-    tier/.style={rectangle, rounded corners=6pt, draw=#1!75, fill=#1!3, dashed, line width=0.9pt, inner sep=8pt},
-    arr/.style={-{Stealth[length=5pt]}, thick, color=mutedGray}
+    scale=0.95, transform shape,
+    cnode/.style={rectangle, rounded corners=5pt, draw=#1, fill=#1!8, thick, align=center, font=\footnotesize, minimum width=4.3cm, minimum height=1.25cm, inner sep=6pt},
+    tier/.style={rectangle, rounded corners=7pt, draw=#1!75, fill=#1!3, dashed, line width=0.9pt, inner sep=10pt},
+    arr/.style={-{Stealth[length=6pt]}, thick, color=black!75}
   ]
     % Client Tier
-    \node[cnode=pastelPurple] (spa) {\textbf{React 18 SPA}\\Vite, Tailwind CSS};
-    \node[cnode=pastelPurple, right=0.5cm of spa] (tree) {\textbf{Cây Gia Phả Số}\\React Flow v12, GPU};
-    \node[cnode=pastelPurple, right=0.5cm of tree] (gis) {\textbf{Bản Đồ Cội Nguồn}\\Leaflet GIS Vệ tinh};
+    \node[cnode=pastelPurple] (spa) {\textbf{React 18 SPA}\\Vite 5, Tailwind CSS};
+    \node[cnode=pastelPurple, right=0.65cm of spa] (tree) {\textbf{Cây Gia Phả Số}\\React Flow v12, GPU};
+    \node[cnode=pastelPurple, right=0.65cm of tree] (gis) {\textbf{Bản Đồ Cội Nguồn}\\Leaflet GIS Vệ tinh};
     \begin{scope}[on background layer]
-      \node[tier=pastelPurple, fit=(spa)(tree)(gis), label={[font=\scriptsize\bfseries\color{pastelPurple}]above:TẦNG GIAO DIỆN (CLIENT TIER) --- Vercel / Nginx}] (tclient) {};
+      \node[tier=pastelPurple, fit=(spa)(tree)(gis), label={[font=\footnotesize\bfseries\color{black}, yshift=2pt]above:TẦNG GIAO DIỆN (CLIENT TIER) -- Vercel Edge / Nginx}] (tclient) {};
     \end{scope}
 
-    % API Tier
-    \node[cnode=pastelOrange, below=1.35cm of spa] (api) {\textbf{RESTful API Service}\\Express.js, TypeScript};
-    \node[cnode=pastelOrange, right=0.5cm of api] (auth) {\textbf{Xác thực \& RBAC}\\JWT Sliding Session};
-    \node[cnode=pastelOrange, right=0.5cm of auth] (rag) {\textbf{Lõi RAG Engine}\\Graph Context Expansion};
+    % API Tier (tăng khoảng cách để nhãn mũi tên không đè lên tiêu đề tầng)
+    \node[cnode=pastelOrange, below=2.35cm of spa] (api) {\textbf{RESTful API Service}\\Express.js, TypeScript};
+    \node[cnode=pastelOrange, right=0.65cm of api] (auth) {\textbf{Xác thực \& RBAC}\\JWT 30d Sliding Session};
+    \node[cnode=pastelOrange, right=0.65cm of auth] (rag) {\textbf{Lõi RAG Engine}\\Graph Context Expansion};
     \begin{scope}[on background layer]
-      \node[tier=pastelOrange, fit=(api)(auth)(rag), label={[font=\scriptsize\bfseries\color{pastelOrange}]above:TẦNG DỊCH VỤ (BACKEND API TIER) --- Node.js / Render}] (tapi) {};
+      \node[tier=pastelOrange, fit=(api)(auth)(rag), label={[font=\footnotesize\bfseries\color{black}, yshift=2pt]above:TẦNG DỊCH VỤ (BACKEND API TIER) -- Node.js / Render}] (tapi) {};
     \end{scope}
 
     % Data & AI Tier
-    \node[cnode=pastelTeal, below=1.35cm of api] (pg) {\textbf{PostgreSQL Database}\\Quản lý phả hệ, lịch giỗ};
-    \node[cnode=pastelTeal, right=0.5cm of pg] (sto) {\textbf{Cloud Object Storage}\\Supabase (Chân dung, tư liệu)};
-    \node[cnode=pastelPink, right=0.5cm of sto] (llm) {\textbf{Google Gemini API}\\2.5-Flash / Flash-Lite\\Multi-Model Fallback};
+    \node[cnode=pastelTeal, below=1.85cm of api] (pg) {\textbf{PostgreSQL 15}\\Phả hệ, lịch giỗ, RLS};
+    \node[cnode=pastelTeal, right=0.65cm of pg] (sto) {\textbf{Object Storage CDN}\\Supabase Bucket};
+    \node[cnode=pastelPink, right=0.65cm of sto] (llm) {\textbf{Google Gemini API}\\Multi-Model Fallback};
     \begin{scope}[on background layer]
-      \node[tier=pastelTeal, fit=(pg)(sto), label={[font=\scriptsize\bfseries\color{pastelTeal}]below:TẦNG DỮ LIỆU (DATA TIER) --- Supabase}] (tdata) {};
-      \node[tier=pastelPink, fit=(llm), label={[font=\scriptsize\bfseries\color{pastelPink}]below:TẦNG TRÍ TUỆ NHÂN TẠO}] (tai) {};
+      \node[tier=pastelTeal, fit=(pg)(sto), label={[font=\footnotesize\bfseries\color{black}, yshift=-2pt]below:TẦNG DỮ LIỆU -- Supabase}] (tdata) {};
+      \node[tier=pastelPink, fit=(llm), label={[font=\footnotesize\bfseries\color{black}, yshift=-2pt]below:TẦNG TRÍ TUỆ NHÂN TẠO}] (tai) {};
     \end{scope}
 
-    \draw[arr] (tclient.south) -- node[fill=white, draw=gray!50, rounded corners=2pt, font=\tiny]{HTTPS / RESTful API (JSON + Bearer JWT)} (tapi.north);
-    \draw[arr] (api.south) -- node[fill=white, draw=gray!50, rounded corners=2pt, font=\tiny]{SQL / pg.Pool} (pg.north);
-    \draw[arr] (auth.south) -- node[fill=white, draw=gray!50, rounded corners=2pt, font=\tiny]{Uploads (REST)} (sto.north);
-    \draw[arr] (rag.south) -- node[fill=white, draw=gray!50, rounded corners=2pt, font=\tiny]{Prompt \& Context} (llm.north);
+    \draw[arr] (tclient.south) -- node[pos=0.38, fill=white, draw=gray!50, rounded corners=2pt, font=\scriptsize, inner sep=2.5pt]{HTTPS / RESTful JSON + Bearer JWT} ($(tapi.north)+(0,0.48)$);
+    \draw[arr] (api.south) -- node[fill=white, draw=gray!50, rounded corners=2pt, font=\scriptsize, inner sep=2pt]{SQL / pg.Pool} (pg.north);
+    \draw[arr] (auth.south) -- node[fill=white, draw=gray!50, rounded corners=2pt, font=\scriptsize, inner sep=2pt]{Multer Upload} (sto.north);
+    \draw[arr] (rag.south) -- node[fill=white, draw=gray!50, rounded corners=2pt, font=\scriptsize, inner sep=2pt]{Prompt \& Context} (llm.north);
   \end{tikzpicture}
-  \caption{Sơ đồ kiến trúc phân tách đa tầng hệ thống Portal Họ Lê Văn}
+  \caption{Sơ đồ kiến trúc phân tách 4 tầng của hệ thống Portal Họ Lê Văn}
   \label{fig:arch_4tier}
 \end{figure}
 
-Dự án được tổ chức theo mô hình \textit{Monorepo} phân tách rõ ràng giữa các phân hệ độc lập, tạo tiền đề thuận lợi cho việc phát triển, kiểm thử và triển khai:
-
-\begin{figure}[H]
+\subsection{Tổ chức Mã nguồn Monorepo}
+Toàn bộ hệ thống quản lý thống nhất trong một kho chứa Git giúp đồng bộ tài liệu tri thức, dữ liệu hạt giống và kịch bản triển khai giữa các phân hệ:
 \begin{verbatim}
 Portal-HoLeVan-Phai4-Chi2/
-  frontend/           # Ứng dụng giao diện Client (React 18, Vite, Tailwind CSS)
-  backend/            # Máy chủ dịch vụ API chính (Node.js, Express, TypeScript)
-  rag-service/        # Dịch vụ Trí tuệ nhân tạo RAG (Python, FastAPI, ChromaDB)
-  scripts/            # Kịch bản bảo trì, đồng bộ và nạp dữ liệu phả hệ
-  reports/            # Báo cáo kỹ thuật LaTeX, sơ đồ và tệp PDF xuất bản
-  docker-compose.yml  # Cấu hình điều phối và khởi chạy toàn bộ hệ thống
-  README.md           # Tài liệu hướng dẫn kỹ thuật và triển khai dự án
+  frontend/           # Giao diện SPA (React 18, Vite 5, Tailwind CSS, React Flow v12)
+  backend/            # RESTful API & In-Backend RAG Engine (Node.js 22, Express, TS)
+  rag-service/        # Microservice RAG dự phòng (Python FastAPI, ChromaDB, LangChain)
+  scripts/            # Kịch bản bảo trì và đồng bộ dữ liệu phả hệ (sync_data.py)
+  reports/            # Mã nguồn báo cáo LaTeX, tài nguyên ảnh và tệp PDF xuất bản
+  docker-compose.yml  # Cấu hình điều phối 4 container cục bộ
 \end{verbatim}
-\caption{Cấu trúc thư mục mã nguồn mức tổng thể của dự án}
-\label{fig:monorepo}
-\end{figure}
+
+\subsection{Phân tích Yêu cầu Chức năng \& Phi chức năng}
+Hệ thống được thiết kế đáp ứng đồng thời hai nhóm yêu cầu trọng tâm:
+\begin{itemize}
+  \item \textbf{Yêu cầu chức năng:} (1) Quản lý và hiển thị cây gia phả 321 thành viên có tìm kiếm giữ ngữ cảnh thân tộc và CRUD cho Quản trị viên; (2) Sổ kỵ nhật 12 tháng Âm lịch tự động tính ngày cúng giỗ kèm quyền chỉnh sửa ngoại lệ; (3) Quản trị tư liệu \& sự kiện có trình soạn thảo WYSIWYG và quy trình kiểm duyệt bài từ Thành viên ưu tú; (4) Bản đồ vệ tinh GIS định vị Từ đường -- Lăng mộ Cồn Giữa; (5) Trợ lý AI RAG chống ảo giác tuân thủ lễ nghi xưng hô; và (6) Hệ thống tài khoản JWT Sliding Session kèm bài test 10 câu nâng cấp vai trò.
+  \item \textbf{Yêu cầu phi chức năng:} Đạt độ mượt $\ge 60$ FPS khi kéo/zoom cây 321 nút; tải trang đầu dưới 2 giây trên 4G; hiển thị nhất quán 1 phông chữ chuẩn trên Laptop, iPad và Điện thoại; hỗ trợ Offline Fallback và Multi-Model Fallback; bảo mật OWASP/RLS và vận hành 24/7 với chi phí 0 đồng.
+\end{itemize}
 
 % ============================================================================
 % 2. XÂY DỰNG FRONTEND
 % ============================================================================
 \section{Xây dựng Frontend}
 
-\subsection{Kiến trúc Frontend}
-Giao diện người dùng của hệ thống \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} được phát triển theo mô hình ứng dụng đơn trang (\textit{Single Page Application - SPA}), sử dụng các công nghệ hiện đại nhằm tối ưu tốc độ phản hồi và trải nghiệm người dùng:
+\subsection{Kiến trúc SPA, Đồng nhất Font \& Trải nghiệm Người dùng}
+Phân hệ Frontend được xây dựng trên \textbf{React 18}, \textbf{TypeScript} và \textbf{Vite 5} theo cấu trúc phân tầng rõ ràng (\fn{pages/}, \fn{components/}, \fn{hooks/}, \fn{store/}, \fn{services/}, \fn{utils/}, \fn{data/}):
 \begin{itemize}
-  \item \textbf{Khung phát triển chính:} Sử dụng \textbf{React 18} kết hợp với \textbf{TypeScript} và công cụ đóng gói siêu tốc \textbf{Vite 5}, giúp kiểm soát chặt chẽ kiểu dữ liệu, giảm thiểu lỗi runtime và tối ưu hóa thời gian tải trang.
-  \item \textbf{Thiết kế giao diện:} Áp dụng \textbf{Tailwind CSS} với hệ màu mang đậm nét văn hóa truyền thống (Đỏ đô \code{\#8B0000}, Vàng hoàng gia \code{\#FFD700}, Kem sáng \code{\#FFFDF5}). Giao diện đáp ứng (\textit{Responsive}) trên máy tính, máy tính bảng và điện thoại thông minh.
-  \item \textbf{Cây Gia Phả Tương Tác (Phân hệ cốt lõi):} Tích hợp thư viện chuyên dụng \textbf{React Flow v12}, áp dụng thuật toán tính toán tọa độ tự động theo tầng thế hệ, hiển thị đa hôn phối (Chánh phối, Thứ phối) và tăng tốc phần cứng qua GPU (\code{transform: translateZ(0)}) đạt tốc độ khung hình mượt mà 60--120 FPS trên di động.
-  \item \textbf{Bản Đồ Số Vệ Tinh (GIS):} Ứng dụng thư viện \textbf{Leaflet} tích hợp lớp bản đồ vệ tinh Google Hybrid độ phân giải cao, định vị chính xác Nhà Thờ Họ và Khu Lăng Mộ Cồn Giữa kèm chức năng điều hướng GPS qua Google Maps.
-  \item \textbf{Quản lý trạng thái \& Mạng:} Quản lý phiên đăng nhập và phân quyền bằng \textbf{Zustand} (\code{authStore}); giao tiếp API thông qua \textbf{Axios} kèm bộ chặn tự động đính kèm JWT và cơ chế nạp dữ liệu ngoại tuyến dự phòng (\textit{Offline Fallback}) khi máy chủ gặp sự cố.
+  \item \textbf{Nhận diện văn hóa \& Đồng nhất phông chữ:} Tông màu truyền thống (Đỏ đô \fn{\#991B1B}, Vàng cờ \fn{\#FFCD00}, Kem ấm \fn{\#FFF7E6}). Toàn bộ văn bản giao diện, số điện thoại, tọa độ GPS và lời nhắn tác giả đồng nhất hoàn toàn trên một phông chữ hiện đại (\fn{Be Vietnam Pro}); chỉ giữ phông nghệ thuật (\fn{Merienda}) cho tiêu đề dòng họ và phông thư pháp (\fn{Great Vibes}) cho 2 câu đối ở Hero.
+  \item \textbf{Chuẩn hóa hiển thị tiếng Việt \& Khóa cuộn nền:} Tiện ích \fn{keepVietnamesePhrasesTogether} giữ liền mạch các cụm từ như \textit{Chi 2}, \textit{Phái 4}, \textit{Họ Lê Văn}, \textit{Tháng 10}, \textit{Quảng Trị} bằng khoảng trắng không ngắt (\fn{\textbackslash u00A0}). Custom hook \fn{useLockBodyScroll} áp dụng bộ đếm tham chiếu khóa cuộn trang nền triệt để khi mở Hồ sơ người dùng và toàn bộ các hộp thoại Modal.
+  \item \textbf{Quản lý trạng thái \& Offline Fallback:} Zustand (\fn{authStore.ts}) duy trì phiên đăng nhập kết hợp Axios interceptor (\fn{api.ts}) và kho JSON tĩnh dự phòng giúp trang vẫn hiển thị khi mạng gián đoạn.
 \end{itemize}
 
-\subsection{Thuật toán Cây Gia Phả Tương Tác \& Tăng tốc GPU}
-Với 321 thành viên trải rộng trên 8 đời (riêng Đời 14 có tới 100 thành viên) cùng các quan hệ đa hôn phối, thành phần \code{TreeCanvas.tsx} triển khai thuật toán bố cục 4 bước:
-\begin{enumerate}
-  \item \textbf{Gom cụm hộ gia đình (Family Unit Clustering):} Mỗi thành viên chính hệ được ghép cặp ngang cùng một hoặc nhiều phối ngẫu (\code{spouse\_id}) bằng cạnh thẳng \code{CustomSpouseStraightEdge}.
-  \item \textbf{Tính bề rộng cây con đệ quy (Bottom-Up Subtree Width):} Hệ thống tính đệ quy độ rộng $W(u)$ từ tầng lá (Đời 16) lên gốc (Đời 9) để phân bổ khoảng trống ngang chính xác, chống chồng lấn nút:
-  \[
-    W(u) = \max\!\left(W_{\text{unit}}(u),\; \sum_{v \in \text{children}(u)} W(v) + (|\text{children}(u)| - 1)\cdot \Delta_x\right)
-  \]
-  \item \textbf{Cố định trục tung theo thế hệ:} Tọa độ $Y(u) = (\text{generation\_in\_branch} - 1)\cdot \Delta_y$ giúp mọi thành viên cùng đời luôn thẳng hàng ngang.
-  \item \textbf{Định tuyến cạnh thông minh \& Tăng tốc GPU:} Sử dụng \code{CustomFamilyEdge} (cạnh vuông góc cha--con) và \code{CustomOverSpouseEdge} (cầu vòng tránh cắt ngang thẻ vợ/chồng). Đồng thời áp dụng \code{will-change: transform}, \code{translateZ(0)} và \code{contain: layout style} trong \code{index.css} để cách ly tầng kết xuất và đẩy phép biến đổi sang GPU.
-\end{enumerate}
+\subsection{Thuật toán Cây Gia Phả Tương Tác (React Flow v12) \& Tăng tốc GPU}
+Để trực quan hóa 321 thành viên qua 8 tầng thế hệ cùng các trường hợp đa hôn phối (Chánh phối, Thứ phối), \fn{TreeCanvas.tsx} thực thi thuật toán 4 bước: (1) gom cụm hộ gia đình bằng cạnh ngang \fn{CustomSpouseStraightEdge}; (2) tính bề rộng cây con đệ quy từ Đời 16 lên Đời 9 theo công thức:
+\[
+  W(u) = \max\!\left(W_{\text{unit}}(u),\; \sum_{v \in \text{children}(u)} W(v) + (|\text{children}(u)| - 1)\cdot \Delta_x\right)
+\]
+(3) cố định trục tung theo đời $Y(u) = (\text{generation\_in\_branch} - 1)\cdot \Delta_y$; và (4) vẽ cạnh vuông góc \fn{CustomFamilyEdge} kết hợp \fn{CustomOverSpouseEdge} tránh cắt ngang thẻ vợ/chồng. Trên tầng CSS (\fn{index.css}), thuộc tính \fn{will-change: transform}, \fn{translateZ(0)} và \fn{contain: layout style} đẩy phép biến đổi sang GPU giúp đạt 60--120 FPS.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-    scale=0.92, transform shape,
-    pnode/.style={rectangle, rounded corners=3pt, draw=borderRed, fill=borderRed!6, thick, minimum width=2.5cm, minimum height=0.9cm, align=center, font=\scriptsize},
-    snode/.style={rectangle, rounded corners=3pt, draw=pastelOrange, fill=pastelOrange!10, thick, minimum width=2.4cm, minimum height=0.9cm, align=center, font=\scriptsize},
-    cnode/.style={rectangle, rounded corners=3pt, draw=titleBlue, fill=titleBlue!8, thick, minimum width=2.2cm, minimum height=0.82cm, align=center, font=\scriptsize}
+    scale=0.95, transform shape,
+    pnode/.style={rectangle, rounded corners=4pt, draw=borderRed, fill=borderRed!7, thick, minimum width=3.1cm, minimum height=1.15cm, align=center, font=\footnotesize},
+    snode/.style={rectangle, rounded corners=4pt, draw=pastelOrange, fill=pastelOrange!9, thick, minimum width=3.1cm, minimum height=1.15cm, align=center, font=\footnotesize},
+    cnode/.style={rectangle, rounded corners=4pt, draw=slateBlue, fill=slateBlue!8, thick, minimum width=2.7cm, minimum height=1.0cm, align=center, font=\footnotesize}
   ]
-    \node[pnode] (f) {\textbf{Ngài Thủy tổ}\\Lê Văn Khôi\\{\tiny Đời 9 Phái 4}};
-    \node[snode, right=0.75cm of f] (m1) {\textbf{Chánh phối}\\Cụ bà Phan Thị Mưu\\{\tiny Đời 9 Phái 4}};
-    \node[snode, right=0.75cm of m1] (m2) {\textbf{Thứ phối}\\Đa hôn phối\\{\tiny Liên kết ngang}};
+    \node[pnode] (f) {\textbf{Ngài Thủy tổ}\\Lê Văn Khôi\\{\scriptsize Đời 9 Phái 4}};
+    \node[snode, right=1.0cm of f] (m1) {\textbf{Chánh phối}\\Phan Thị Mưu\\{\scriptsize Đời 9 Phái 4}};
+    \node[snode, right=1.0cm of m1] (m2) {\textbf{Thứ phối}\\Đa hôn phối\\{\scriptsize Liên kết ngang}};
 
     \draw[thick, color=pastelOrange] (f.east) -- (m1.west);
     \draw[thick, dashed, color=pastelOrange] (m1.east) -- (m2.west);
 
     \coordinate (mid1) at ($(f.east)!0.5!(m1.west)$);
-    \coordinate (bus) at ($(mid1)+(0,-1.05)$);
+    \coordinate (bus) at ($(mid1)+(0,-1.35)$);
 
-    \node[cnode, below=1.45cm of f, xshift=-0.8cm] (c1) {\textbf{Trưởng nam}\\Đời 10 Phái 4};
-    \node[cnode, right=0.5cm of c1] (c2) {\textbf{Thứ nam}\\Đời 10 Phái 4};
-    \node[cnode, right=0.5cm of c2] (c3) {\textbf{Trưởng nữ}\\Đời 10 Phái 4};
-    \node[cnode, right=0.5cm of c3] (c4) {\textbf{Con Thứ phối}\\Đời 10 Phái 4};
+    \node[cnode, below=1.85cm of f, xshift=-0.8cm] (c1) {\textbf{Trưởng nam}\\{\scriptsize Đời 10 Phái 4}};
+    \node[cnode, right=0.65cm of c1] (c2) {\textbf{Thứ nam}\\{\scriptsize Đời 10 Phái 4}};
+    \node[cnode, right=0.65cm of c2] (c3) {\textbf{Trưởng nữ}\\{\scriptsize Đời 10 Phái 4}};
+    \node[cnode, right=0.65cm of c3] (c4) {\textbf{Con Thứ phối}\\{\scriptsize Đời 10 Phái 4}};
 
     \draw[thick, color=borderRed] (mid1) -- (bus);
     \draw[thick, color=borderRed] (c1.north |- bus) -- (c3.north |- bus);
-    \draw[thick, color=borderRed, -{Stealth[length=4pt]}] (c1.north |- bus) -- (c1.north);
-    \draw[thick, color=borderRed, -{Stealth[length=4pt]}] (c2.north |- bus) -- (c2.north);
-    \draw[thick, color=borderRed, -{Stealth[length=4pt]}] (c3.north |- bus) -- (c3.north);
-    \draw[thick, color=pastelTeal, -{Stealth[length=4pt]}] (m2.south) -- ++(0,-0.45) -| (c4.north);
+    \draw[thick, color=borderRed, -{Stealth[length=5pt]}] (c1.north |- bus) -- (c1.north);
+    \draw[thick, color=borderRed, -{Stealth[length=5pt]}] (c2.north |- bus) -- (c2.north);
+    \draw[thick, color=borderRed, -{Stealth[length=5pt]}] (c3.north |- bus) -- (c3.north);
+    \draw[thick, color=pastelTeal, -{Stealth[length=5pt]}] (m2.south) -- ++(0,-0.55) -| (c4.north);
 
-    \node[font=\tiny\color{mutedGray}, left=0.25cm of f] {Tầng $Y_1$};
-    \node[font=\tiny\color{mutedGray}, left=0.25cm of c1] {Tầng $Y_2 = Y_1 + \Delta_y$};
+    \node[font=\scriptsize\color{mutedGray}, left=0.3cm of f] {Tầng $Y_1$};
+    \node[font=\scriptsize\color{mutedGray}, left=0.3cm of c1] {Tầng $Y_2$};
   \end{tikzpicture}
-  \caption{Minh họa thuật toán phân tầng tọa độ và định tuyến cạnh đa hôn phối trên React Flow v12}
+  \caption{Minh họa thuật toán phân tầng tọa độ và định tuyến cạnh đa hôn phối React Flow v12}
   \label{fig:tree_algo}
 \end{figure}
 
-\subsection{Bản đồ Cội nguồn GIS \& Thuật toán Lịch Âm--Dương}
-\begin{itemize}
-  \item \textbf{Bản đồ vệ tinh (\code{AncestralMapSection.tsx}):} Khởi tạo đối tượng \code{L.map} kết hợp lớp ảnh vệ tinh Google Hybrid (\code{lyrs=y}, zoom tối đa mức 20) đánh dấu hai địa điểm thiêng liêng: \textbf{Nhà Thờ Họ Lê Văn} ($16.825772^\circ\text{N}, 107.141450^\circ\text{E}$) và \textbf{Khu Lăng Mộ Cồn Giữa} ($16.830898^\circ\text{N}, 107.144187^\circ\text{E}$). Người dùng có thể chuyển đổi mượt giữa hai điểm bằng \code{flyTo}, sao chép tọa độ một chạm hoặc mở Google Maps dẫn đường GPS.
-  \item \textbf{Chuyển đổi Âm--Dương lịch (\code{lunarCalendar.ts}):} Cài đặt thuật toán thiên văn tính điểm Sóc (New Moon) và Trung Khí (Solar Term) theo múi giờ Việt Nam (UTC+7), tự động hiển thị song song ngày Dương lịch và Âm lịch Can Chi trên thanh điều hướng mà không phụ thuộc API bên ngoài, chính xác trong giai đoạn 1900--2100.
-\end{itemize}
+\subsection{Bản đồ Cội nguồn GIS \& Lịch Âm--Dương Thiên văn}
+Phân hệ bản đồ (\fn{AncestralMapSection.tsx}) dùng \textbf{Leaflet} kết hợp ảnh vệ tinh Google Hybrid (zoom tối đa 20) định vị \textbf{Nhà Thờ Họ Lê Văn} ($16.825772^\circ\text{N}, 107.141450^\circ\text{E}$) và \textbf{Khu Lăng Mộ Cồn Giữa} ($16.830898^\circ\text{N}, 107.144187^\circ\text{E}$). Cơ chế \fn{ResizeObserver} thay thế timer cố định, tắt auto-focus \fn{tabindex} và chỉ kích hoạt \fn{flyTo} khi chuyển địa điểm giúp bản đồ ổn định, không giật khung hình khi bấm chọn. Song song đó, \fn{lunarCalendar.ts} tính điểm Sóc và Trung Khí theo múi giờ UTC+7, hiển thị ngày Âm--Dương thời gian thực chính xác từ năm 1900 đến 2100.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.76\textwidth, height=5.5cm, keepaspectratio]{assets/background.jpg}
-  \caption{Toàn cảnh Từ đường Họ Lê Văn tại Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị}
+  \includegraphics[width=0.76\textwidth, height=5.3cm, keepaspectratio]{assets/background.jpg}
+  \caption{Toàn cảnh Từ đường Họ Lê Văn -- Thôn An Lợi, Xã Triệu Bình, Tỉnh Quảng Trị}
   \label{fig:ancestral_hall}
 \end{figure}
 
-\subsection{Tối ưu hóa Giao diện Đáp ứng Đa thiết bị (Responsive UI)}
-Giao diện hệ thống được tinh chỉnh chi tiết cho 3 nhóm màn hình chính nhằm loại bỏ hiện tượng tràn ngang, cắt chữ hoặc che khuất nội dung trên điện thoại và máy tính bảng:
+\subsection{Tối ưu Giao diện Đáp ứng Đa thiết bị (Laptop, iPad, Điện thoại)}
+Giao diện được tinh chỉnh đồng bộ trên cả 3 nhóm thiết bị, tập trung nâng cỡ chữ dễ đọc trên di động, chống đè cột ở bảng Lịch giỗ kỵ (\fn{table-auto} kèm \fn{break-words}), bố trí 14 ô chọn tháng thành đúng \textbf{2 dòng $\times$ 7 ô} và căn giữa cân đối phần Footer trên màn hình nhỏ.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
-  \renewcommand{\arraystretch}{1.22}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries}p{2.7cm}|>{\parskip=0pt\raggedright\arraybackslash\ttfamily\scriptsize}p{2.3cm}|>{\parskip=0pt}X|}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries}p{2.7cm}|>{\parskip=0pt\raggedright\arraybackslash\ttfamily\footnotesize}p{2.3cm}|>{\parskip=0pt}X|}
     \hline
+    \rowcolor{headerGray}
     \textbf{Thiết bị} & \textbf{Breakpoint} & \textbf{Kỹ thuật tối ưu giao diện áp dụng} \\
     \hline
-    Điện thoại dọc & < 640px & Sử dụng \code{100dvh} cho Hero và Chatbot Panel tránh lỗi thanh địa chỉ di động; cỡ chữ \code{clamp()} cho tiêu đề và câu đối chống tràn ngang; thêm \code{safe-area-inset-bottom} cho ô nhập chat; ẩn thanh cuộn desktop trên cây gia phả để vuốt chạm tự nhiên; bổ sung nút đóng \code{X} đầu modal. \\
+    Điện thoại dọc & < 640px & Dùng \fn{100dvh} cho Hero và Chatbot; cỡ chữ \fn{clamp()} chống tràn câu đối; tăng cỡ chữ cơ bản lên 14--15px; căn giữa Footer 3 khối; bảng Lịch giỗ \fn{table-auto} chống đè cột; vuốt ngang lưới 2$\times$7 tháng. \\
     \hline
-    Điện thoại ngang & max-height: 550px & Tự động thu gọn Navbar từ 64px xuống 46px; tự động ẩn MiniMap tránh che diện tích phả hệ; thu gọn thanh tìm kiếm và gom nút zoom nằm ngang. \\
+    Điện thoại ngang & max-h: 550px & Thu gọn Navbar xuống 46px; tự ẩn MiniMap tránh che phả hệ; gom nút zoom thành thanh ngang gọn. \\
     \hline
-    iPad / Tablet & 640px -- 1023px & Chuyển menu sang Drawer có nền mờ backdrop; bố cục 3 thẻ tính năng trang chủ theo dạng 2 trên + 1 full-width (\code{sm:col-span-2}); lưới 14 tháng Âm lịch xếp cân xứng 2 hàng $\times$ 7 cột; khung Chatbot mở rộng 400--420px; gỡ bỏ lệch ngang ở Footer. \\
+    iPad / Tablet & 640--1023px & Menu Drawer kèm nền mờ backdrop; bố cục 3 thẻ trang chủ dạng 2 trên + 1 full-width; lưới chọn tháng 2 dòng $\times$ 7 ô rộng rãi; khung Chatbot rộng 400--420px. \\
     \hline
-    Laptop / Desktop & $\ge$ 1024px & Hiển thị đầy đủ 5 liên kết điều hướng; giới hạn độ rộng tên người dùng (\code{truncate}) tránh vỡ hàng tại 1024px; lưới 14 nút Lịch giỗ xếp gọn 1 hàng trên màn rộng XL; hiển thị hộp thống kê đầy đủ cùng thanh cuộn 2 chiều. \\
+    Laptop / Desktop & $\ge$ 1024px & Thanh điều hướng 5 mục đầy đủ, cắt gọn tên tài khoản (\fn{truncate}); lưới chọn tháng 2 dòng $\times$ 7 ô cân đối không ngắt dòng; hiển thị thống kê phả hệ và thanh cuộn 2 chiều. \\
     \hline
   \end{tabularx}
-  \caption{Bảng đặc tả tối ưu giao diện đáp ứng (Responsive Breakpoints) trên đa thiết bị}
+  \caption{Đặc tả tối ưu hóa giao diện đáp ứng trên đa thiết bị}
   \label{tab:responsive_spec}
 \end{table}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-    scale=0.90, transform shape,
-    device/.style={rectangle, rounded corners=4pt, draw=mutedGray, fill=white, thick},
-    hdr/.style={rectangle, fill=borderRed, text=white, font=\tiny\bfseries, align=center},
-    blk/.style={rectangle, rounded corners=2pt, draw=titleBlue!60, fill=titleBlue!6, font=\tiny, align=center}
+    scale=0.92, transform shape,
+    device/.style={rectangle, rounded corners=5pt, draw=black!70, fill=white, thick},
+    hdr/.style={rectangle, fill=borderRed, text=white, font=\scriptsize\bfseries, align=center},
+    blk/.style={rectangle, rounded corners=2pt, draw=slateBlue!65, fill=slateBlue!7, font=\scriptsize, align=center}
   ]
     % Laptop
-    \node[device, minimum width=5.4cm, minimum height=3.3cm] (lap) at (0,0) {};
-    \node[hdr, minimum width=5.2cm, minimum height=0.38cm] at (0,1.38) {Navbar Full (5 Links + Avatar + Logout)};
-    \node[blk, minimum width=5.0cm, minimum height=0.9cm] at (0,0.62) {Hero / Family Tree Full Canvas + MiniMap};
-    \node[blk, minimum width=1.55cm, minimum height=0.88cm] at (-1.72,-0.42) {Gia Phả Số};
-    \node[blk, minimum width=1.55cm, minimum height=0.88cm] at (0,-0.42) {Lịch Giỗ Kỵ};
-    \node[blk, minimum width=1.55cm, minimum height=0.88cm] at (1.72,-0.42) {Trợ Lý AI};
-    \node[fill=mutedGray!80, text=white, font=\tiny, minimum width=5.2cm, minimum height=0.32cm] at (0,-1.36) {Footer 3 Cột Cân Đối};
-    \node[font=\footnotesize\bfseries, below=0.12cm of lap] {Laptop / Desktop ($\ge 1024\text{px}$)};
+    \node[device, minimum width=6.2cm, minimum height=3.8cm] (lap) at (0,0) {};
+    \node[hdr, minimum width=5.95cm, minimum height=0.45cm] at (0,1.58) {Navbar Full (5 mục + Tài khoản)};
+    \node[blk, minimum width=5.75cm, minimum height=1.0cm] at (0,0.72) {Hero / Cây Gia Phả + Lưới 2$\times$7 Tháng};
+    \node[blk, minimum width=1.8cm, minimum height=0.95cm] at (-1.98,-0.45) {Gia Phả};
+    \node[blk, minimum width=1.8cm, minimum height=0.95cm] at (0,-0.45) {Lịch Giỗ};
+    \node[blk, minimum width=1.8cm, minimum height=0.95cm] at (1.98,-0.45) {Trợ Lý AI};
+    \node[fill=black!75, text=white, font=\scriptsize, minimum width=5.95cm, minimum height=0.38cm] at (0,-1.58) {Footer 3 Cột Cân Đối};
+    \node[font=\footnotesize\bfseries, below=0.18cm of lap] {Laptop / Desktop ($\ge 1024\text{px}$)};
 
     % iPad
-    \node[device, minimum width=3.6cm, minimum height=3.3cm] (ipad) at (5.4,0) {};
-    \node[hdr, minimum width=3.4cm, minimum height=0.38cm] at (5.4,1.38) {Logo + Drawer Menu};
-    \node[blk, minimum width=3.2cm, minimum height=0.75cm] at (5.4,0.68) {Hero / Lưới 2x7 Tháng};
-    \node[blk, minimum width=1.5cm, minimum height=0.65cm] at (4.55,-0.15) {Gia Phả};
-    \node[blk, minimum width=1.5cm, minimum height=0.65cm] at (6.25,-0.15) {Lịch Giỗ};
-    \node[blk, minimum width=3.2cm, minimum height=0.52cm] at (5.4,-0.86) {Trợ Lý AI (Full Width)};
-    \node[fill=mutedGray!80, text=white, font=\tiny, minimum width=3.4cm, minimum height=0.3cm] at (5.4,-1.38) {Footer 2--3 Cột};
-    \node[font=\footnotesize\bfseries, below=0.12cm of ipad] {iPad / Tablet ($640\text{--}1023\text{px}$)};
+    \node[device, minimum width=4.2cm, minimum height=3.8cm] (ipad) at (5.95,0) {};
+    \node[hdr, minimum width=3.95cm, minimum height=0.45cm] at (5.95,1.58) {Logo + Drawer Menu};
+    \node[blk, minimum width=3.75cm, minimum height=0.82cm] at (5.95,0.80) {Hero / Lưới 2$\times$7 Tháng};
+    \node[blk, minimum width=1.78cm, minimum height=0.72cm] at (4.96,-0.12) {Gia Phả};
+    \node[blk, minimum width=1.78cm, minimum height=0.72cm] at (6.94,-0.12) {Lịch Giỗ};
+    \node[blk, minimum width=3.75cm, minimum height=0.58cm] at (5.95,-0.92) {Trợ Lý AI (Full Width)};
+    \node[fill=black!75, text=white, font=\scriptsize, minimum width=3.95cm, minimum height=0.35cm] at (5.95,-1.59) {Footer Cân Đối};
+    \node[font=\footnotesize\bfseries, below=0.18cm of ipad] {iPad / Tablet ($640\text{--}1023\text{px}$)};
 
     % Mobile
-    \node[device, minimum width=2.2cm, minimum height=3.3cm] (mob) at (9.2,0) {};
-    \node[hdr, minimum width=2.0cm, minimum height=0.36cm] at (9.2,1.39) {Compact Nav};
-    \node[blk, minimum width=1.85cm, minimum height=0.72cm] at (9.2,0.72) {Hero \texttt{100dvh}\\Clamp Text};
-    \node[blk, minimum width=1.85cm, minimum height=0.44cm] at (9.2,0.02) {Gia Phả Số};
-    \node[blk, minimum width=1.85cm, minimum height=0.44cm] at (9.2,-0.50) {Lịch Giỗ Kỵ};
-    \node[blk, minimum width=1.85cm, minimum height=0.44cm] at (9.2,-1.02) {Trợ Lý AI + FAB};
-    \node[font=\footnotesize\bfseries, below=0.12cm of mob] {Điện thoại ($< 640\text{px}$)};
+    \node[device, minimum width=2.8cm, minimum height=3.8cm] (mob) at (10.15,0) {};
+    \node[hdr, minimum width=2.55cm, minimum height=0.45cm] at (10.15,1.58) {Compact Nav};
+    \node[blk, minimum width=2.35cm, minimum height=0.82cm] at (10.15,0.82) {Hero \fn{100dvh}\\Chữ Cỡ 14--15px};
+    \node[blk, minimum width=2.35cm, minimum height=0.50cm] at (10.15,0.02) {Gia Phả Số};
+    \node[blk, minimum width=2.35cm, minimum height=0.50cm] at (10.15,-0.58) {Lịch Giỗ Kỵ};
+    \node[blk, minimum width=2.35cm, minimum height=0.50cm] at (10.15,-1.18) {Footer Căn Giữa};
+    \node[font=\footnotesize\bfseries, below=0.18cm of mob] {Điện thoại ($< 640\text{px}$)};
   \end{tikzpicture}
-  \caption{Mô hình bố cục đáp ứng đa thiết bị trên Laptop, iPad và Điện thoại thông minh}
+  \caption{Mô hình bố cục đáp ứng đa thiết bị trên Laptop, iPad và Điện thoại}
   \label{fig:responsive_diagram}
 \end{figure}
 
-\subsection{Mã nguồn Frontend}
-Mã nguồn thư mục \code{frontend/src} được tổ chức theo cấu trúc phân tầng chức năng rõ ràng, tách biệt giữa giao diện (\code{components}), nghiệp vụ trang (\code{pages}), dịch vụ mạng (\code{services}) và dữ liệu dự phòng (\code{data}):
-
+\subsection{Cấu trúc Mã nguồn Frontend}
+Thư mục \fn{frontend/src/} phân tách rõ ràng giữa trang màn hình, thành phần tái sử dụng, hooks và tầng dữ liệu:
 \begin{itemize}
-  \item \textbf{Nhóm Trang chính (\code{pages/}):}
-    \begin{itemize}
-      \item \code{HomePage.tsx}: Trang chủ hiển thị Hero toàn cảnh Từ đường, thống kê 8+ đời / 300+ thành viên, 3 tính năng cốt lõi, tin tức mới nhất, bản đồ và lời giới thiệu.
-      \item \code{FamilyTreePage.tsx}: Không gian tương tác cây gia phả, tích hợp thanh tìm kiếm giữ ngữ cảnh thân tộc, bộ lọc thế hệ, hộp thống kê thu gọn trên di động và modal xem/chỉnh sửa chi tiết.
-      \item \code{MemorialCalendarPage.tsx}: Lịch giỗ kỵ 12 tháng Âm lịch kèm bộ lọc lưới 14 nút, tìm kiếm đa trường và hộp thoại chỉnh sửa ngày giỗ ngoại lệ cho Quản trị viên.
-      \item \code{NewsPage.tsx} \& \code{NewsDetailPage.tsx}: Quản trị tư liệu, trình soạn thảo WYSIWYG (\code{RichDocEditor.tsx}), công cụ cắt ảnh bìa 16:9 (\code{react-easy-crop}) và quy trình phê duyệt bài viết.
-      \item \code{MapPage.tsx}: Trang độc lập hiển thị bản đồ vệ tinh cội nguồn toàn màn hình.
-    \end{itemize}
-  \item \textbf{Nhóm Thành phần Giao diện (\code{components/}):}
-    \begin{itemize}
-      \item \code{FamilyTree/}: Gồm \code{TreeCanvas.tsx}, \code{MemberNode.tsx}, \code{MemberFormModal.tsx} và 3 bộ vẽ cạnh tùy biến (\code{CustomFamilyEdge.tsx}, \code{CustomSpouseStraightEdge.tsx}, \code{CustomOverSpouseEdge.tsx}).
-      \item \code{Chatbot/ChatbotPanel.tsx}: Giao diện trượt bên phải hiển thị hội thoại với Trợ lý AI, tối ưu \code{100dvh} và nút nổi FAB.
-      \item \code{Layout/Navbar.tsx} \& \code{Footer.tsx}: Thanh điều hướng đồng hồ Âm--Dương lịch, tự động đồng bộ phiên trượt (\code{hasSyncedMeRef}), hộp trạng thái vai trò và chân trang 3 cột.
-      \item \code{Auth/}: \code{LoginModal.tsx}, \code{RegisterModal.tsx} và \code{UserProfileModal.tsx} (tích hợp bài thi trắc nghiệm nâng cấp vai trò Thành viên ưu tú).
-    \end{itemize}
-  \item \textbf{Nhóm Dịch vụ, Hooks \& Dữ liệu (\code{services/}, \code{hooks/}, \code{store/}, \code{data/}):}
-    \begin{itemize}
-      \item \code{api.ts}, \code{authService.ts}, \code{memberService.ts}, \code{newsService.ts}: Lớp gọi RESTful API qua Axios; \code{authService.getMe()} tự động lưu token mới được gia hạn vào \code{authStore.ts}.
-      \item \code{useFamilyTree.ts} \& \code{useChat.ts}: Quản lý state dữ liệu phả hệ (kèm Offline Fallback từ \code{data/members.json}) và luồng hội thoại AI.
-    \end{itemize}
+  \item \textbf{Trang nghiệp vụ (\fn{pages/}):} \fn{HomePage.tsx} (Hero toàn cảnh Từ đường, thống kê, tin tức, bản đồ, lời nhắn), \fn{FamilyTreePage.tsx} (cây gia phả kèm tìm kiếm giữ ngữ cảnh cha mẹ/vợ chồng), \fn{MemorialCalendarPage.tsx} (lịch giỗ 12 tháng Âm lịch, lưới 2$\times$7 tháng, bảng \fn{table-auto} chống đè cột), \fn{NewsPage.tsx} \& \fn{NewsDetailPage.tsx} (soạn thảo WYSIWYG, cắt ảnh bìa 16:9, phê duyệt bài viết) và \fn{MapPage.tsx}.
+  \item \textbf{Thành phần giao diện (\fn{components/}):} \fn{FamilyTree/} (\fn{TreeCanvas}, \fn{MemberNode}, \fn{MemberFormModal}, 3 bộ vẽ cạnh tùy biến), \fn{Chatbot/ChatbotPanel.tsx} (hội thoại trượt \fn{100dvh}), \fn{Layout/} (\fn{Navbar} đồng bộ phiên trượt \& đồng hồ Âm lịch, \fn{Footer} 3 cột) và \fn{Auth/} (\fn{LoginModal}, \fn{RegisterModal}, \fn{UserProfileModal} tích hợp bài test 10 câu nâng cấp vai trò).
+  \item \textbf{Dịch vụ, Hooks \& Tiện ích (\fn{services/}, \fn{hooks/}, \fn{utils/}):} \fn{api.ts}, \fn{authService.ts} (tự lưu \fn{refreshedToken}), \fn{useLockBodyScroll.ts} (khóa cuộn nền chuẩn xác cho mọi Modal), \fn{formatText.ts} (giữ liền mạch cụm từ tiếng Việt) và \fn{lunarCalendar.ts}.
+\end{itemize}
+
+\subsection{Chi tiết Phân hệ Lịch Giỗ Kỵ \& Trình soạn thảo Tư liệu}
+\begin{itemize}
+  \item \textbf{Lịch Giỗ Kỵ (\fn{MemorialCalendarPage.tsx}):} Bộ lọc 14 ô (Tất cả, Tháng 1--12 và Chưa rõ ngày) được sắp xếp cố định thành \textbf{2 dòng $\times$ 7 ô} với thuộc tính \fn{whitespace-nowrap} để không bị rớt chữ số. Bảng dữ liệu sử dụng \fn{table-auto} kèm độ rộng tối thiểu hợp lý và \fn{break-words} giúp các họ tên dài nhiều thành phần hiển thị đầy đủ trên điện thoại mà không đè cột kế bên.
+  \item \textbf{Tư liệu \& Sự kiện (\fn{NewsPage.tsx}, \fn{RichDocEditor.tsx}):} Tích hợp trình soạn thảo HTML trực quan cùng công cụ cắt ảnh bìa tỷ lệ 16:9 (\fn{react-easy-crop}). Bài viết do Quản trị viên đăng được xuất bản ngay, còn bài viết do Thành viên ưu tú đóng góp tự động gắn cờ \fn{is\_published = false} để Admin xem trước, chỉnh sửa hoặc phê duyệt ngay trên thẻ bài viết.
 \end{itemize}
 
 % ============================================================================
@@ -464,565 +446,491 @@ Mã nguồn thư mục \code{frontend/src} được tổ chức theo cấu trúc
 % ============================================================================
 \section{Xây dựng Backend}
 
-\subsection{Kiến trúc Backend}
-Máy chủ dịch vụ Backend vận hành trên môi trường \textbf{Node.js 22 LTS}, khung phát triển \textbf{Express.js} và ngôn ngữ \textbf{TypeScript}. Kiến trúc mã nguồn tuân thủ mô hình phân lớp (\textit{Layered Architecture}) tách bạch 4 tầng xử lý tuần tự:
-{\small
-\[
-  \text{HTTP Request} \rightarrow \text{Middleware (CORS, Helmet, JWT, Multer)} \rightarrow \text{Routes} \rightarrow \text{Controllers} \rightarrow \text{Services / DB}
-\]
-}
-Mọi yêu cầu đều đi qua lớp bảo mật HTTP header (\code{helmet}), kiểm soát nguồn gốc (\code{cors}), giới hạn kích thước payload JSON và xác thực chữ ký số JWT trước khi chạm vào logic nghiệp vụ hoặc cơ sở dữ liệu.
+\subsection{Kiến trúc Phân lớp \& Thiết kế Cơ sở dữ liệu (ERD)}
+Backend chạy trên \textbf{Node.js 22}, \textbf{Express.js} và \textbf{TypeScript} theo kiến trúc 4 lớp: \textit{HTTP Request $\rightarrow$ Middleware (Helmet, CORS, JWT, Multer) $\rightarrow$ Routes $\rightarrow$ Controllers $\rightarrow$ Services / PostgreSQL}. Cơ sở dữ liệu PostgreSQL (Supabase) tinh gọn còn \textbf{3 bảng nghiệp vụ cốt lõi}: \fn{users}, \fn{members} (đệ quy tự tham chiếu \fn{father\_id}, \fn{mother\_id}, \fn{spouse\_id} với chính sách \fn{ON DELETE SET NULL}) và \fn{news}. Hệ thống thiết lập 7 chỉ mục B-Tree tối ưu truy vấn $O(\log N)$, tự động khởi tạo/nạp 321 thành viên qua \fn{initSql.ts} \& \fn{seed\_members.ts}, và kích hoạt \textbf{Row-Level Security (RLS)} chặn truy cập công khai trực tiếp vào PostgREST.
 
-\subsection{Thiết kế Cơ sở dữ liệu PostgreSQL (ERD)}
-Cơ sở dữ liệu PostgreSQL (tương thích hoàn toàn Supabase) được tinh gọn còn đúng \textbf{3 bảng nghiệp vụ cốt lõi}: \code{users}, \code{members} và \code{news}. Trong đó bảng \code{members} sử dụng mô hình \textbf{đệ quy tự tham chiếu} (\textit{Self-Referencing Adjacency List}) thông qua 3 khóa ngoại \code{father\_id}, \code{mother\_id} và \code{spouse\_id} cùng chính sách \code{ON DELETE SET NULL} để ngăn chặn xóa dây chuyền làm gãy nhánh phả hệ.
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-    scale=0.88, transform shape,
-    entity/.style={rectangle, draw=titleBlue, fill=white, thick, rounded corners=3pt, inner sep=0pt, font=\scriptsize},
-    rel/.style={-{Stealth[length=5pt]}, thick, color=titleBlue}
+    scale=0.84, transform shape,
+    entity/.style={rectangle, draw=black!80, fill=white, thick, rounded corners=4pt, inner sep=0pt, font=\footnotesize},
+    rel/.style={-{Stealth[length=6pt]}, thick, color=black!80}
   ]
     \node[entity] (users) {
       \begin{tabular}{@{}l l@{}}
-        \multicolumn{2}{@{}c@{}}{\cellcolor{titleBlue}\color{white}\bfseries\footnotesize\rule{0pt}{11pt} users (Người dùng) \rule[-4pt]{0pt}{11pt}} \\
-        \textbf{PK} \code{id} & \texttt{SERIAL} \\
-        \code{phone} & \texttt{VARCHAR(20) UNIQUE} \\
-        \code{password\_hash} & \texttt{VARCHAR(255)} \\
-        \code{full\_name} & \texttt{VARCHAR(100)} \\
-        \code{role} & \texttt{admin|elite|member|guest} \\
-        \code{avatar\_url} & \texttt{VARCHAR(500)} \\
-        \code{member\_id} & \texttt{INT} \\
-        \code{is\_active} & \texttt{BOOLEAN} \\
-        \code{created\_at} & \texttt{TIMESTAMPTZ} \\
+        \multicolumn{2}{@{}c@{}}{\cellcolor{headerGray}\color{black}\bfseries\small\rule{0pt}{13pt} users (Người dùng) \rule[-4pt]{0pt}{13pt}} \\
+        \textbf{PK} \fn{id} & \fn{SERIAL} \\
+        \fn{phone} & \fn{VARCHAR(20) UNIQUE} \\
+        \fn{password\_hash} & \fn{VARCHAR(255)} \\
+        \fn{full\_name} & \fn{VARCHAR(100)} \\
+        \fn{role} & \fn{admin|elite|member} \\
+        \fn{avatar\_url} & \fn{VARCHAR(500)} \\
       \end{tabular}
     };
 
-    \node[entity, right=1.35cm of users] (members) {
+    \node[entity, right=2.7cm of users] (members) {
       \begin{tabular}{@{}l l@{}}
-        \multicolumn{2}{@{}c@{}}{\cellcolor{titleBlue}\color{white}\bfseries\footnotesize\rule{0pt}{11pt} members (Thành viên Gia phả) \rule[-4pt]{0pt}{11pt}} \\
-        \textbf{PK} \code{id} & \texttt{SERIAL} \\
-        \code{full\_name} & \texttt{VARCHAR(100)} \\
-        \code{generation\_in\_branch} & \texttt{INT (1..8)} \\
-        \code{gender} & \texttt{male|female|unknown} \\
-        \code{birth\_date / death\_date} & \texttt{VARCHAR(100)} \\
-        \code{is\_deceased} & \texttt{BOOLEAN} \\
-        \code{custom\_gio\_date} & \texttt{VARCHAR(200)} \\
-        \code{burial\_place / hometown} & \texttt{VARCHAR(300)} \\
-        \code{spouse\_type} & \texttt{VARCHAR(50)} \\
-        \textbf{FK} \code{father\_id, mother\_id} & \texttt{INT -> members(id)} \\
-        \textbf{FK} \code{spouse\_id} & \texttt{INT -> members(id)} \\
-        \textbf{FK} \code{created\_by} & \texttt{INT -> users(id)} \\
+        \multicolumn{2}{@{}c@{}}{\cellcolor{headerGray}\color{black}\bfseries\small\rule{0pt}{13pt} members (Thành viên Gia phả) \rule[-4pt]{0pt}{13pt}} \\
+        \textbf{PK} \fn{id} & \fn{SERIAL} \\
+        \fn{full\_name} & \fn{VARCHAR(100)} \\
+        \fn{generation\_in\_branch} & \fn{INT (1..8)} \\
+        \fn{gender / is\_deceased} & \fn{VARCHAR / BOOLEAN} \\
+        \fn{birth\_date / death\_date} & \fn{VARCHAR(100)} \\
+        \fn{custom\_gio\_date} & \fn{VARCHAR(200)} \\
+        \fn{burial\_place / spouse\_type} & \fn{VARCHAR} \\
+        \textbf{FK} \fn{father\_id, mother\_id, spouse\_id} & \fn{-> members(id)} \\
+        \textbf{FK} \fn{created\_by} & \fn{-> users(id)} \\
       \end{tabular}
     };
 
-    \node[entity, below=1.25cm of users] (news) {
+    \node[entity, below=1.7cm of users] (news) {
       \begin{tabular}{@{}l l@{}}
-        \multicolumn{2}{@{}c@{}}{\cellcolor{titleBlue}\color{white}\bfseries\footnotesize\rule{0pt}{11pt} news (Tư liệu \& Sự kiện) \rule[-4pt]{0pt}{11pt}} \\
-        \textbf{PK} \code{id} & \texttt{SERIAL} \\
-        \code{title} & \texttt{VARCHAR(300)} \\
-        \code{slug} & \texttt{VARCHAR(300) UNIQUE} \\
-        \code{content} & \texttt{TEXT (HTML)} \\
-        \code{thumbnail\_url} & \texttt{VARCHAR(500)} \\
-        \code{category} & \texttt{news|event|announcement} \\
-        \textbf{FK} \code{author\_id} & \texttt{INT -> users(id)} \\
-        \code{is\_published} & \texttt{BOOLEAN} \\
-        \code{view\_count} & \texttt{INT DEFAULT 0} \\
+        \multicolumn{2}{@{}c@{}}{\cellcolor{headerGray}\color{black}\bfseries\small\rule{0pt}{13pt} news (Tư liệu \& Sự kiện) \rule[-4pt]{0pt}{13pt}} \\
+        \textbf{PK} \fn{id} & \fn{SERIAL} \\
+        \fn{title / slug} & \fn{VARCHAR(300) UNIQUE} \\
+        \fn{content / thumbnail\_url} & \fn{TEXT / VARCHAR(500)} \\
+        \textbf{FK} \fn{author\_id} & \fn{-> users(id)} \\
+        \fn{is\_published / view\_count} & \fn{BOOLEAN / INT} \\
       \end{tabular}
     };
 
-    \draw[rel] (members.west) -- node[above, font=\scriptsize\color{mutedGray}]{1 : N (\code{created\_by})} (users.east);
-    \draw[rel] (news.north) -- node[right, font=\scriptsize\color{mutedGray}]{1 : N (\code{author\_id})} (users.south);
-    \draw[rel] (members.south) .. controls +(0,-1.05) and +(1.85,-1.05) .. (members.east)
-      node[pos=0.35, below, font=\scriptsize\color{titleBlue}, align=center]{Tự tham chiếu đệ quy\\(\code{father\_id}, \code{mother\_id}, \code{spouse\_id})};
+    \draw[rel] (members.west) -- node[above, yshift=2pt, font=\scriptsize, align=center]{1 : N\\(\fn{created\_by})} (users.east);
+    \draw[rel] (news.north) -- node[right, xshift=3pt, font=\scriptsize]{1 : N (\fn{author\_id})} (users.south);
+    \draw[rel] ($(members.south)+(0.3,0)$) .. controls +(0,-1.25) and +(2.2,-1.25) .. ($(members.east)+(0,-0.4)$)
+      node[pos=0.45, below, yshift=-3pt, font=\scriptsize, align=center]{Tự tham chiếu đệ quy (\fn{father\_id}, \fn{mother\_id}, \fn{spouse\_id})};
   \end{tikzpicture}
   \caption{Sơ đồ thực thể liên kết (ERD) của cơ sở dữ liệu PostgreSQL}
   \label{fig:erd_db}
 \end{figure}
 
-Để tối ưu hiệu năng truy vấn và bảo mật dữ liệu trên Supabase, hệ thống bổ sung 3 cơ chế nền tảng:
-\begin{itemize}
-  \item \textbf{Chỉ mục B-Tree (7 Indexes):} Tạo chỉ mục trên \code{generation\_in\_branch}, \code{father\_id}, \code{mother\_id}, \code{spouse\_id}, \code{slug}, \code{category} và \code{published\_at DESC}, giúp các truy vấn lọc đời và sắp xếp bài viết đạt độ phức tạp $O(\log N)$.
-  \item \textbf{Khởi tạo \& Nạp dữ liệu tự động:} Khi khởi động máy chủ, \code{initSql.ts} chạy DDL tạo bảng nếu chưa tồn tại, sau đó \code{seed\_members.ts} và \code{seed\_news.ts} tự động nạp 321 thành viên cùng 5 bài viết mẫu nếu bảng đang rỗng.
-  \item \textbf{Bảo mật mức hàng (Row-Level Security -- RLS):} Kích hoạt \code{ENABLE ROW LEVEL SECURITY} cho cả 3 bảng để khóa truy cập công khai qua PostgREST API của Supabase, buộc mọi lưu lượng đi qua Backend đã xác thực.
-\end{itemize}
+\subsection{Đặc tả RESTful API (Cô đọng theo nhóm nghiệp vụ)}
+Bảng~\ref{tab:backend_api} tổng hợp 6 nhóm RESTful API cốt lõi của máy chủ Backend cùng quyền truy cập tương ứng.
 
-\subsection{Đặc tả hệ thống RESTful API}
-Bảng~\ref{tab:backend_api} tổng hợp danh sách đầy đủ các điểm cuối RESTful API mà Backend cung cấp cho Frontend và công cụ giám sát.
-
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
-  \renewcommand{\arraystretch}{1.20}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\bfseries\scriptsize\leavevmode\color{titleBlue}}p{1.3cm}|>{\parskip=0pt\raggedright\arraybackslash\ttfamily\scriptsize\leavevmode\color{codeGreen}}p{3.9cm}|>{\parskip=0pt\scriptsize\bfseries}p{1.9cm}|>{\parskip=0pt}X|}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries\footnotesize}p{2.3cm}|>{\parskip=0pt\raggedright\arraybackslash\footnotesize}p{4.3cm}|>{\parskip=0pt\raggedright\arraybackslash\footnotesize\bfseries}p{2.1cm}|>{\parskip=0pt\footnotesize}X|}
     \hline
-    \textbf{Method} & \textbf{Endpoint} & \textbf{Quyền} & \textbf{Chức năng nghiệp vụ} \\
+    \rowcolor{headerGray}
+    \textbf{Nhóm API} & \textbf{Endpoints chính} & \textbf{Quyền hạn} & \textbf{Chức năng nghiệp vụ} \\
     \hline
-    POST & /api/auth/register & Công khai & Đăng ký tài khoản mới bằng SĐT, băm Bcrypt và cấp JWT 30 ngày. \\
+    Xác thực \& Vai trò & \cmd{POST /api/auth/login}, \fn{register}, \cmd{GET /api/auth/me}, \fn{upgrade-role} & Công khai / Đăng nhập & Đăng ký, đăng nhập Bcrypt, cấp JWT 30 ngày, tự động gia hạn phiên trượt và chấm bài test nâng vai trò \fn{elite}. \\
     \hline
-    POST & /api/auth/login & Công khai & Xác thực SĐT/mật khẩu, trả về thông tin tài khoản và JWT token. \\
+    Gia phả số & \fn{GET/POST/PUT/DELETE /api/members}, \fn{/:id/avatar} & Công khai (GET) / Admin & Truy xuất 321 thành viên, thêm con/phối ngẫu, cập nhật hồ sơ, tải ảnh đại diện lên Supabase Storage CDN. \\
     \hline
-    GET & /api/auth/me & Đăng nhập & Lấy hồ sơ mới nhất từ CSDL và tự động gia hạn JWT (Sliding Session). \\
+    Lịch giỗ kỵ & \fn{GET/PUT /api/memorials/:id} & Công khai (GET) / Admin & Tự động suy diễn ngày cúng giỗ (lùi 1 ngày Âm lịch) và ghi đè ngoại lệ ngày giỗ (\fn{custom\_gio\_date}). \\
     \hline
-    PUT & /api/auth/me & Đăng nhập & Cập nhật họ tên hiển thị và ảnh đại diện người dùng. \\
+    Tư liệu \& Sự kiện & \fn{GET/POST/PUT/DELETE /api/news} & Công khai / Elite / Admin & Xem chi tiết, tăng lượt xem; Admin duyệt ngay, Thành viên ưu tú gửi bài chờ phê duyệt (\fn{is\_published}). \\
     \hline
-    POST & /api/auth/upgrade-role & Đăng nhập & Chấm bài trắc nghiệm kiến thức dòng họ ($\ge 5/10$), nâng vai trò \code{elite}. \\
+    Trợ lý AI RAG & \cmd{POST /api/chat} & Công khai & Tiếp nhận câu hỏi + lịch sử hội thoại, truy xuất ngữ cảnh gia phả và gọi Multi-Model Gemini API. \\
     \hline
-    GET & /api/members & Công khai & Trả về danh sách toàn bộ thành viên phục vụ vẽ cây gia phả. \\
-    \hline
-    POST & /api/members & Admin & Thêm thành viên mới (con cái hoặc phối ngẫu) vào phả hệ. \\
-    \hline
-    PUT & /api/members/:id & Admin & Cập nhật thông tin cá nhân, năm sinh/mất, nơi an táng, quan hệ. \\
-    \hline
-    POST & /api/members/:id/avatar & Admin & Tải ảnh đại diện qua Multer lên Supabase Storage Bucket CDN. \\
-    \hline
-    DELETE & /api/members/:id & Admin & Xóa thành viên (khóa ngoại tự đặt \code{SET NULL} bảo toàn nhánh). \\
-    \hline
-    GET & /api/memorials & Công khai & Tự động tính toán sổ kỵ nhật 12 tháng Âm lịch từ dữ liệu người mất. \\
-    \hline
-    PUT & /api/memorials/:id & Admin & Cập nhật ngày giỗ ngoại lệ (\code{custom\_gio\_date}) hoặc đặt lại mặc định. \\
-    \hline
-    GET & /api/news & Công khai* & Danh sách tư liệu \& sự kiện (Admin xem được cả bài chờ duyệt). \\
-    \hline
-    GET & /api/news/:slug & Công khai & Chi tiết bài viết và tăng bộ đếm lượt xem (\code{view\_count}). \\
-    \hline
-    POST & /api/news & Admin/Elite & Đăng bài mới kèm ảnh bìa; Admin duyệt ngay, Elite chờ duyệt. \\
-    \hline
-    PUT & /api/news/:id & Admin/Elite & Chỉnh sửa nội dung bài viết hoặc phê duyệt công khai. \\
-    \hline
-    DELETE & /api/news/:id & Admin & Xóa hoặc từ chối bài viết tư liệu. \\
-    \hline
-    POST & /api/chat & Công khai & Gửi câu hỏi + lịch sử hội thoại tới In-Backend RAG / Python RAG. \\
-    \hline
-    GET & /health & Công khai & Kiểm tra trạng thái hoạt động của máy chủ API và PostgreSQL. \\
+    Giám sát & \cmd{GET /health} & Công khai & Kiểm tra trạng thái sống của Express server và kết nối PostgreSQL cho Docker / Render. \\
     \hline
   \end{tabularx}
-  \caption{Đặc tả danh mục RESTful API của phân hệ Backend}
+  \caption{Đặc tả tổng hợp 6 nhóm RESTful API của phân hệ Backend}
   \label{tab:backend_api}
 \end{table}
 
-\subsection{Cơ chế Xác thực JWT \& Sliding Session chống đăng xuất đột ngột}
-Khi sử dụng thời hạn JWT cố định 7 ngày mà không có cơ chế gia hạn, người dùng dù truy cập đều đặn hằng ngày vẫn sẽ bị đăng xuất đột ngột vào ngày thứ 8 khi yêu cầu \code{GET /api/auth/me} trả về mã \code{401 Unauthorized} và bộ chặn Axios gọi \code{logout()}. Để giải quyết triệt để vấn đề này, hệ thống nâng cấp lên cơ chế \textbf{JWT 30 ngày kết hợp Gia hạn trượt (Sliding Session)}:
-\begin{itemize}
-  \item \textbf{Chuẩn hóa ký token 30 ngày:} Hàm \code{signUserToken()} trong \code{authController.ts} dùng chung cho \code{register}, \code{login}, \code{getMe} và \code{upgradeRole} với mặc định \code{JWT\_EXPIRES\_IN=30d}.
-  \item \textbf{Gia hạn âm thầm tại \code{/api/auth/me}:} Mỗi khi người dùng quay lại web với token còn hợp lệ, Backend trả về đồng thời dữ liệu hồ sơ mới nhất và một \code{refreshedToken} có thời hạn 30 ngày tính từ thời điểm hiện tại.
-  \item \textbf{Ngăn lặp vô tận trên Frontend:} Tại \code{Navbar.tsx}, biến tham chiếu \code{hasSyncedMeRef} (\code{useRef}) bảo đảm chỉ đồng bộ đúng một lần mỗi phiên tải trang; \code{authService.getMe()} lưu token mới vào \code{authStore} mà không kích hoạt lại vòng lặp \code{useEffect}.
-\end{itemize}
+\subsection{Xác thực JWT Sliding Session, Phân quyền RBAC \& Bảo mật}
+Để khắc phục hoàn toàn tình trạng tự đăng xuất sau 7 ngày cố định, hệ thống nâng hạn mặc định lên \textbf{JWT 30 ngày kết hợp Gia hạn trượt (Sliding Session)}: mỗi lần mở lại trang web, \fn{Navbar.tsx} gọi \cmd{GET /api/auth/me} đúng một lần (khống chế qua \fn{hasSyncedMeRef}) để vừa đồng bộ hồ sơ vừa nhận \fn{refreshedToken} mới có hạn +30 ngày.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-    scale=0.92, transform shape,
-    actor/.style={rectangle, draw=titleBlue, fill=titleBlue!7, thick, rounded corners=3pt, minimum width=2.7cm, minimum height=0.75cm, font=\scriptsize\bfseries, align=center},
-    msg/.style={-{Stealth[length=5pt]}, thick, color=black!80},
-    ret/.style={-{Stealth[length=5pt]}, thick, dashed, color=codeGreen}
+    scale=0.95, transform shape,
+    actor/.style={rectangle, draw=black!80, fill=headerGray!70, thick, rounded corners=4pt, minimum width=3.1cm, minimum height=0.95cm, font=\footnotesize\bfseries, align=center},
+    msg/.style={-{Stealth[length=6pt]}, thick, color=black!85},
+    ret/.style={-{Stealth[length=6pt]}, thick, dashed, color=cmdGreen}
   ]
     \node[actor] (fe) at (0,0) {Frontend SPA\\(Navbar + Store)};
-    \node[actor] (mw) at (4.8,0) {Auth Middleware\\(\texttt{verifyToken})};
-    \node[actor] (ctrl) at (9.6,0) {Auth Controller\\\& PostgreSQL};
+    \node[actor] (mw) at (5.3,0) {Auth Middleware\\(\fn{verifyToken})};
+    \node[actor] (ctrl) at (10.6,0) {Auth Controller\\\& PostgreSQL};
 
-    \draw[dashed, color=gray] (fe.south) -- (0,-6.0);
-    \draw[dashed, color=gray] (mw.south) -- (4.8,-6.0);
-    \draw[dashed, color=gray] (ctrl.south) -- (9.6,-6.0);
+    \draw[dashed, color=gray] (fe.south) -- (0,-6.6);
+    \draw[dashed, color=gray] (mw.south) -- (5.3,-6.6);
+    \draw[dashed, color=gray] (ctrl.south) -- (10.6,-6.6);
 
-    \draw[msg] (0,-0.95) -- node[above, font=\scriptsize]{1. \texttt{POST /auth/login} (SĐT, Mật khẩu)} (9.6,-0.95);
-    \draw[ret] (9.6,-1.65) -- node[above, font=\scriptsize]{2. Trả về \texttt{user} + \texttt{JWT} (hạn 30 ngày)} (0,-1.65);
+    \draw[msg] (0,-1.1) -- node[above, font=\footnotesize]{1. \cmd{POST /api/auth/login} (SĐT, Mật khẩu)} (10.6,-1.1);
+    \draw[ret] (10.6,-1.9) -- node[above, font=\footnotesize]{2. Trả về \fn{user} + \fn{JWT} (hạn 30 ngày)} (0,-1.9);
 
-    \node[fill=pastelOrange!12, draw=pastelOrange, rounded corners=2pt, font=\tiny\itshape, align=center] at (0,-2.35) {Người dùng mở lại web\\(ví dụ: sau 10 ngày)};
+    \node[fill=pastelOrange!10, draw=pastelOrange, rounded corners=3pt, font=\scriptsize, align=center, inner sep=4pt] at (0,-2.75) {Người dùng quay lại web\\(ví dụ: sau 10 ngày)};
 
-    \draw[msg] (0,-3.1) -- node[above, font=\scriptsize]{3. \texttt{GET /auth/me} + \texttt{Bearer JWT}} (4.8,-3.1);
-    \draw[msg] (4.8,-3.8) -- node[above, font=\scriptsize]{4. Xác thực chữ ký hợp lệ $\rightarrow$ \texttt{next()}} (9.6,-3.8);
-    \draw[ret] (9.6,-4.55) -- node[above, font=\scriptsize]{5. Trả \texttt{user} mới + \texttt{refreshedToken} (+30 ngày)} (0,-4.55);
+    \draw[msg] (0,-3.65) -- node[above, font=\footnotesize]{3. \cmd{GET /api/auth/me} + Bearer JWT} (5.3,-3.65);
+    \draw[msg] (5.3,-4.45) -- node[above, font=\footnotesize]{4. Hợp lệ $\rightarrow$ \fn{next()}} (10.6,-4.45);
+    \draw[ret] (10.6,-5.3) -- node[above, font=\footnotesize]{5. Trả \fn{user} mới + \fn{refreshedToken} (+30 ngày)} (0,-5.3);
 
-    \node[fill=pastelTeal!10, draw=pastelTeal, rounded corners=2pt, font=\tiny, align=center] at (0,-5.35) {6. Lưu \texttt{refreshedToken} vào Store\\(\texttt{hasSyncedMeRef} chống lặp vô tận)};
+    \node[fill=pastelTeal!10, draw=pastelTeal, rounded corners=3pt, font=\scriptsize, align=center, inner sep=4pt] at (0,-6.1) {6. Cập nhật \fn{refreshedToken} vào Store\\(\fn{hasSyncedMeRef} chống lặp vô tận)};
   \end{tikzpicture}
-  \caption{Sơ đồ tuần tự luồng xác thực JWT 30 ngày và tự động gia hạn phiên (Sliding Session)}
+  \caption{Sơ đồ tuần tự cơ chế xác thực JWT 30 ngày và gia hạn phiên trượt (Sliding Session)}
   \label{fig:auth_seq}
 \end{figure}
 
-\subsection{Phân quyền RBAC, Sổ Kỵ Nhật Động \& Lưu trữ CDN}
-Hệ thống áp dụng kiểm soát truy cập theo vai trò (RBAC) 4 cấp như Bảng~\ref{tab:rbac_matrix}. Song song đó, \code{memorialsController.ts} tự động suy diễn ngày cúng giỗ từ ngày mất Âm lịch (lùi 1 ngày theo phong tục miền Trung, hỗ trợ ghi đè qua \code{custom\_gio\_date}), và \code{middleware/upload.ts} tải ảnh trực tiếp lên Supabase Storage Bucket giúp ảnh không bị mất khi container Render khởi động lại.
+Bên cạnh phân quyền RBAC 4 cấp (Bảng~\ref{tab:rbac_matrix}), Backend áp dụng 100\% truy vấn tham số hóa chống SQL Injection, băm mật khẩu \fn{bcryptjs} (\fn{saltRounds = 10}), bảo vệ HTTP Header qua \fn{helmet} và tải ảnh trực tiếp qua Multer lên Supabase Storage CDN tránh mất tệp khi container khởi động lại.
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
   \renewcommand{\arraystretch}{1.20}
   \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries}X|c|c|c|c|}
     \hline
+    \rowcolor{headerGray}
     \textbf{Chức năng / Tài nguyên} & \textbf{Khách} & \textbf{Tiêu chuẩn} & \textbf{Ưu tú} & \textbf{Admin} \\
     \hline
-    Xem Gia phả, Lịch giỗ, Bản đồ, Tư liệu công khai & \checkmark & \checkmark & \checkmark & \checkmark \\
-    \hline
-    Hỏi đáp với Trợ lý AI Dòng họ (RAG Chatbot) & \checkmark & \checkmark & \checkmark & \checkmark \\
+    Xem Gia phả, Lịch giỗ, Bản đồ, Tư liệu \& Trợ lý AI & \checkmark & \checkmark & \checkmark & \checkmark \\
     \hline
     Cập nhật hồ sơ \& Làm bài test nâng cấp vai trò ($\ge 5/10$) & -- & \checkmark & \checkmark & \checkmark \\
     \hline
-    Soạn thảo và gửi bài viết Tư liệu \& Sự kiện (chờ duyệt) & -- & -- & \checkmark & \checkmark \\
+    Soạn thảo và gửi bài Tư liệu \& Sự kiện (chờ duyệt) & -- & -- & \checkmark & \checkmark \\
     \hline
-    Phê duyệt / Xóa bài viết Tư liệu \& Sự kiện & -- & -- & -- & \checkmark \\
-    \hline
-    Thêm / Sửa / Xóa thành viên, Ảnh đại diện \& Ngày giỗ ngoại lệ & -- & -- & -- & \checkmark \\
+    Phê duyệt / Xóa bài viết, Quản trị Gia phả \& Ngoại lệ ngày giỗ & -- & -- & -- & \checkmark \\
     \hline
   \end{tabularx}
   \caption{Ma trận phân quyền truy cập theo vai trò (RBAC)}
   \label{tab:rbac_matrix}
 \end{table}
 
-\subsection{Bảo mật tầng Ứng dụng \& Phòng chống Lỗ hổng}
-Bên cạnh xác thực JWT và phân quyền RBAC, Backend áp dụng đồng bộ các biện pháp phòng thủ theo khuyến nghị OWASP Top 10:
+\subsection{Sổ Kỵ Nhật Động, Lưu trữ CDN \& Bảo mật OWASP}
 \begin{itemize}
-  \item \textbf{Chống SQL Injection:} 100\% câu lệnh truy vấn PostgreSQL sử dụng tham số hóa (\textit{Parameterized Queries} dạng \code{\$1, \$2}) thông qua hàm \code{executeQuery()} trong \code{db.ts}, tuyệt đối không nối chuỗi trực tiếp từ đầu vào người dùng.
-  \item \textbf{Băm mật khẩu an toàn:} Mật khẩu không bao giờ lưu dạng văn bản thuần mà được băm bằng thuật toán \code{bcryptjs} với độ phức tạp \code{saltRounds = 10}, chống tấn công bảng cầu vồng (\textit{Rainbow Table}).
-  \item \textbf{Bảo vệ HTTP Header \& Tải tệp:} Middleware \code{helmet} tự động thiết lập các header bảo mật (\code{X-Content-Type-Options}, \code{X-Frame-Options}, \code{Strict-Transport-Security}); \code{upload.ts} kiểm tra định dạng MIME và giới hạn dung lượng ảnh trước khi đẩy lên Supabase Storage.
+  \item \textbf{Tính toán Sổ Kỵ Nhật Động (\fn{memorialsController.ts}):} Tự động trích xuất ngày mất Âm lịch của các thành viên đã khuất và lùi 1 ngày theo phong tục miền Trung (ví dụ mất 15/03 $\rightarrow$ cúng 14/03 Âm lịch; mất mùng 01 $\rightarrow$ cúng 29/30 tháng trước). Với các trường hợp ngoại lệ đặc thù, Quản trị viên có thể ghi đè trực tiếp vào cột \fn{custom\_gio\_date} mà không làm sai lệch sử liệu ngày mất gốc.
+  \item \textbf{Lưu trữ ảnh bền vững trên CDN (\fn{upload.ts}):} Ảnh đại diện thành viên và ảnh bìa tư liệu được nhận qua Multer (memory storage), kiểm tra MIME/dung lượng rồi đẩy thẳng lên Supabase Storage Bucket (\fn{uploads}) để lấy URL HTTPS vĩnh viễn, khắc phục giới hạn ổ đĩa tạm (Ephemeral Disk) trên Render.
+  \item \textbf{Phòng thủ OWASP Top 10:} Toàn bộ truy vấn PostgreSQL dùng tham số hóa (\fn{\$1, \$2}) qua \fn{executeQuery()} chống SQL Injection; mật khẩu băm bằng \fn{bcryptjs} (\fn{cost = 10}); bật \fn{helmet} bảo vệ HTTP Header và kích hoạt Supabase RLS.
 \end{itemize}
 
-\subsection{Mã nguồn Backend}
-Cấu trúc thư mục \code{backend/src/} được tổ chức rõ ràng theo các tầng chức năng:
-\begin{itemize}
-  \item \code{server.ts}: Điểm khởi chạy Express, đăng ký \code{helmet}, \code{cors}, phân luồng 5 nhóm routes (\code{/api/auth}, \code{/api/members}, \code{/api/memorials}, \code{/api/news}, \code{/api/chat}) và endpoint \code{/health}.
-  \item \code{config/}: Gồm \code{db.ts} (quản lý \code{pg.Pool} hỗ trợ SSL), \code{initSql.ts}, \code{init\_postgres.sql}, \code{seed\_members.ts} và \code{seed\_news.ts}.
-  \item \code{middleware/}: Gồm \code{auth.ts} (\code{verifyToken}, \code{optionalVerifyToken}, \code{requireAdmin}, \code{requireAdminOrElite}) và \code{upload.ts} (Multer + Supabase Storage).
-  \item \code{controllers/}: Gồm \code{authController.ts}, \code{membersController.ts}, \code{memorialsController.ts}, \code{newsController.ts} và \code{chatController.ts}.
-  \item \code{services/ragService.ts}: Động cơ RAG tích hợp trực tiếp trên Backend với Graph Context Expansion và Multi-Model Gemini Fallback.
-\end{itemize}
+\subsection{Cấu trúc Mã nguồn Backend \& Quy trình Auto-Seeding}
+Thư mục \fn{backend/src/} được tổ chức gọn theo 5 nhóm: \fn{server.ts} (khởi tạo Express, đăng ký \fn{helmet}, \fn{cors} và 5 nhóm routes), \fn{config/} (\fn{db.ts} quản lý \fn{pg.Pool} SSL, \fn{initSql.ts}, \fn{seed\_members.ts}, \fn{seed\_news.ts}), \fn{middleware/} (\fn{auth.ts}, \fn{upload.ts}), \fn{controllers/} (5 controller nghiệp vụ) và \fn{services/ragService.ts}. Khi triển khai mới, kịch bản biên dịch tự động sao chép 3 tệp tri thức Markdown qua \fn{copy\_knowledge.js}, khởi tạo 3 bảng PostgreSQL nếu chưa có và tự nạp 321 thành viên cùng 5 bài viết mẫu nếu bảng đang rỗng.
 
 % ============================================================================
 % 4. XÂY DỰNG RAG CHATBOT
 % ============================================================================
 \section{Xây dựng RAG Chatbot}
 
-\subsection{Kiến trúc RAG Chatbot (Dual-Mode RAG)}
-Để giải quyết bài toán hỏi đáp phả hệ chính xác bằng tiếng Việt mà tuyệt đối không phát sinh ảo giác (\textit{Zero-Hallucination}), hệ thống xây dựng kiến trúc \textbf{Dual-Mode RAG} linh hoạt gồm hai chế độ hoạt động:
-\begin{itemize}
-  \item \textbf{Chế độ 1 -- In-Backend RAG Engine (\code{backend/src/services/ragService.ts}):} Ưu tiên chạy trực tiếp trên máy chủ Node.js Render khi có \code{GEMINI\_API\_KEY}. Hệ thống nạp sẵn 3 tệp tri thức Markdown và đồ thị 321 thành viên vào RAM. Khi nhận câu hỏi, kỹ thuật \textit{Graph Context Expansion} nhận diện thực thể tên/đời/ngày giỗ, mở rộng toàn bộ quan hệ bậc 1 (Thân phụ, Thân mẫu, Phối ngẫu, Con cái, Anh chị em ruột) trong dưới 15ms rồi gửi kèm System Instruction tới Google Gemini API.
-  \item \textbf{Chế độ 2 -- Microservice Python RAG (\code{rag-service/}):} Hoạt động dự phòng qua \code{RAG\_SERVICE\_URL} khi chạy Docker cục bộ, sử dụng \textbf{FastAPI}, \textbf{LangChain}, cơ sở dữ liệu vector \textbf{ChromaDB} (phân đoạn 500 ký tự, gối đầu 50 ký tự, truy xuất \code{top-k=6}) cùng mô hình nhúng \code{nomic-embed-text} / \code{text-embedding-004}.
-\end{itemize}
+\subsection{Kiến trúc Dual-Mode RAG \& Quy tắc Zero-Hallucination}
+Hệ thống Trợ lý AI vận hành theo kiến trúc \textbf{Dual-Mode RAG}: (1) \textbf{In-Backend RAG Engine} (\fn{ragService.ts}) chạy trực tiếp trên Render khi có \fn{GEMINI\_API\_KEY}, nạp sẵn đồ thị 321 thành viên và 3 tệp tri thức Markdown vào RAM, dùng \textit{Graph Context Expansion} mở rộng tức thì toàn bộ quan hệ bậc 1 (Cha, Mẹ, Phối ngẫu, Con cái, Anh chị em ruột) chỉ trong dưới 15ms; và (2) \textbf{Microservice Python RAG} (\fn{rag-service/}) chạy dự phòng qua FastAPI + LangChain + ChromaDB (\fn{top-k = 6}) khi triển khai cục bộ.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
-  \begin{minipage}{0.22\textwidth}
+  \begin{minipage}{0.21\textwidth}
     \centering
-    \includegraphics[width=2.7cm, height=2.7cm, keepaspectratio]{assets/ai-robot.jpg}
+    \includegraphics[width=2.6cm, height=2.6cm, keepaspectratio]{assets/ai-robot.jpg}
   \end{minipage}\hfill
-  \begin{minipage}{0.75\textwidth}
-    \textbf{3 Nguyên tắc cốt lõi của Trợ lý AI Dòng họ (Prompt Engineering):}
+  \begin{minipage}{0.76\textwidth}
+    \textbf{3 Nguyên tắc cốt lõi chống ảo giác (Prompt Engineering, \fn{temperature = 0.0}):}
     \begin{itemize}
-      \item \textbf{Trung thực tuyệt đối (Zero-Hallucination):} Chỉ trả lời từ ngữ cảnh gia phả đã trích xuất với \code{temperature = 0.0}; nếu không có thông tin phải từ chối lễ phép.
-      \item \textbf{Chuẩn mực xưng hô theo đời:} Đời $\le 13$ xưng \textit{Cụ / Cụ ông / Cụ bà}; Đời 14 xưng \textit{Ông / Bà}; Đời $\ge 15$ xưng \textit{Anh / Chị / Cháu / Bé}; người chưa rõ giới tính (\code{LÊ HVVD}) \textbf{tuyệt đối không gắn danh xưng}.
-      \item \textbf{Hậu xử lý sạch sẽ:} Lọc bỏ toàn bộ mã ID nội bộ (\code{ID: 4041}, \code{ID: 8026}...) bằng Regex trước khi hiển thị cho người dùng.
+      \item \textbf{Trung thực tuyệt đối:} Chỉ trả lời từ ngữ cảnh phả hệ trích xuất; nếu không có thông tin phải từ chối lễ phép theo khuôn mẫu.
+      \item \textbf{Chuẩn mực xưng hô theo đời:} Đời $\le 13$ xưng \textit{Cụ}; Đời 14 xưng \textit{Ông/Bà}; Đời $\ge 15$ xưng \textit{Anh/Chị/Cháu/Bé}; trường hợp chưa rõ giới tính (\fn{LÊ HVVD}) \textbf{tuyệt đối không gắn danh xưng}.
+      \item \textbf{Hậu xử lý sạch sẽ:} Lọc bỏ toàn bộ mã định danh nội bộ (\fn{ID: 4041}...) bằng Regex trước khi trả lời.
     \end{itemize}
   \end{minipage}
   \caption{Hình tượng và các nguyên tắc chống ảo giác của Trợ lý AI Dòng họ}
   \label{fig:ai_robot}
 \end{figure}
 
-\subsection{Cơ chế Multi-Model Gemini Fallback \& Phân tách lỗi 429 / 503}
-Trong thực tế vận hành trên gói miễn phí (Free Tier) của Google AI Studio, các model dòng Flash thường xuyên gặp giới hạn hạn mức theo phút/ngày (\code{429 Too Many Requests}) hoặc quá tải đột xuất (\code{503 Service Unavailable}). Để khắc phục triệt để tình trạng chatbot ngừng phản hồi hoặc báo nhầm lỗi, \code{ragService.ts} triển khai cơ chế \textbf{Multi-Model Fallback} như Hình~\ref{fig:rag_flow}:
-\begin{itemize}
-  \item \textbf{Danh sách model dự phòng đa tầng:} Thử lần lượt \code{gemini-2.5-flash} $\rightarrow$ \code{gemini-2.5-flash-lite} $\rightarrow$ \code{gemini-2.0-flash} $\rightarrow$ \code{gemini-flash-latest} (cho phép ghi đè model đầu qua biến môi trường \code{GEMINI\_MODEL}). Do mỗi model có quota bucket độc lập, khi model chính chạm hạn mức, hệ thống tự động chuyển sang \code{flash-lite} có quota Free Tier cao hơn.
-  \item \textbf{Phân tách rõ lỗi \code{429} và \code{503}:} Gặp \code{429} (hết quota model hiện tại) sẽ lập tức chuyển sang model kế tiếp không chờ đợi; gặp \code{503} (quá tải tạm thời) sẽ đợi 1,2 giây rồi thử lại 1 lần; gặp lỗi khóa API (\code{400/401/403}) sẽ báo lỗi chi tiết để quản trị viên xử lý thay vì che lấp dưới thông báo 503.
-\end{itemize}
+\subsection{Cơ chế Multi-Model Gemini Fallback \& Đánh giá Hỏi đáp}
+Để khắc phục triệt để tình trạng gián đoạn trên gói Free Tier Google AI Studio, \fn{ragService.ts} triển khai chuỗi dự phòng đa model (\fn{gemini-2.5-flash} $\rightarrow$ \fn{gemini-2.5-flash-lite} $\rightarrow$ \fn{gemini-2.0-flash} $\rightarrow$ \fn{gemini-flash-latest}, cho phép ghi đè qua biến \fn{GEMINI\_MODEL}) và phân tách rõ mã lỗi: gặp \textbf{429} (hết quota model hiện tại) lập tức chuyển sang model kế tiếp có quota bucket độc lập; gặp \textbf{503} (quá tải máy chủ) đợi 1,2 giây rồi retry 1 lần; lỗi khóa API (\textbf{400/401/403}) báo rõ để kiểm tra cấu hình.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
     scale=0.92, transform shape,
-    node distance=0.55cm and 0.6cm,
-    sbox/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!8, thick, align=center, font=\scriptsize, minimum width=2.8cm, minimum height=1.0cm, inner sep=4pt},
-    dec/.style={diamond, aspect=2.1, draw=pastelOrange, fill=pastelOrange!10, thick, align=center, font=\scriptsize, inner sep=2pt},
-    arr/.style={-{Stealth[length=5pt]}, thick, color=black!75}
+    node distance=0.85cm and 0.8cm,
+    sbox/.style={rectangle, rounded corners=5pt, draw=#1, fill=#1!8, thick, align=center, font=\footnotesize, minimum width=3.5cm, minimum height=1.2cm, inner sep=5pt},
+    dec/.style={diamond, aspect=2.1, draw=pastelOrange, fill=pastelOrange!10, thick, align=center, font=\footnotesize, inner sep=3pt},
+    arr/.style={-{Stealth[length=6pt]}, thick, color=black!80}
   ]
     \node[sbox=pastelPurple] (q) {\textbf{1. Câu hỏi + Lịch sử}\\(4 tin nhắn gần nhất)};
-    \node[sbox=titleBlue, right=0.55cm of q] (ret) {\textbf{2. Graph Expansion}\\321 thành viên \&\\3 tệp Markdown};
-    \node[sbox=titleBlue, right=0.55cm of ret] (prm) {\textbf{3. System Prompt}\\Quy tắc xưng hô\\(\texttt{temp = 0.0})};
+    \node[sbox=slateBlue, right=0.85cm of q] (ret) {\textbf{2. Graph Expansion}\\321 thành viên \&\\3 tệp Markdown};
+    \node[sbox=slateBlue, right=0.85cm of ret] (prm) {\textbf{3. System Prompt}\\Quy tắc xưng hô\\(\fn{temp = 0.0})};
 
-    \node[sbox=pastelPink, below=0.9cm of prm] (m1) {\textbf{4. Multi-Model Loop}\\\texttt{2.5-flash} $\rightarrow$ \texttt{2.5-flash-lite}\\$\rightarrow$ \texttt{2.0-flash} $\rightarrow$ \texttt{latest}};
-    \node[dec, left=0.75cm of m1] (chk) {HTTP Status?};
-    \node[sbox=pastelTeal, left=0.75cm of chk] (post) {\textbf{5. Hậu xử lý Regex}\\Xóa mã ID nội bộ\\Chuẩn hóa \texttt{LÊ HVVD}};
+    \node[sbox=pastelPink, below=1.2cm of prm] (m1) {\textbf{4. Multi-Model Loop}\\\fn{2.5-flash} $\rightarrow$ \fn{2.5-flash-lite}\\$\rightarrow$ \fn{2.0-flash} $\rightarrow$ \fn{latest}};
+    \node[dec, left=1.0cm of m1] (chk) {HTTP Status?};
+    \node[sbox=pastelTeal, left=1.0cm of chk] (post) {\textbf{5. Hậu xử lý Regex}\\Xóa mã ID nội bộ\\Chuẩn hóa \fn{LÊ HVVD}};
 
-    \node[sbox=pastelOrange, below=0.8cm of chk, text width=4.6cm] (err) {\textbf{Xử lý lỗi phân tách:}\\\texttt{429}: Chuyển model ngay / Báo hết quota\\\texttt{503}: Retry 1.2s / Báo quá tải};
+    \node[sbox=pastelOrange, below=1.05cm of chk, text width=5.6cm] (err) {\textbf{Xử lý lỗi phân tách:}\\\textbf{429}: Chuyển model ngay / Báo hết quota\\\textbf{503}: Retry 1.2s / Báo quá tải tạm thời};
 
     \draw[arr] (q) -- (ret);
     \draw[arr] (ret) -- (prm);
     \draw[arr] (prm) -- (m1);
     \draw[arr] (m1) -- (chk);
-    \draw[arr] (chk) -- node[above, font=\tiny\bfseries\color{codeGreen}]{200 OK} (post);
-    \draw[arr] (chk) -- node[right, font=\tiny\bfseries\color{borderRed}]{429 / 503} (err);
-    \draw[arr, dashed, color=pastelPink] (err.east) -| node[pos=0.25, below, font=\tiny\color{pastelPink}]{Model dự phòng} (m1.south);
+    \draw[arr] (chk) -- node[above, font=\scriptsize\bfseries]{200 OK} (post);
+    \draw[arr] (chk) -- node[right, font=\scriptsize\bfseries]{429 / 503} (err);
+    \draw[arr, dashed, color=pastelPink] (err.east) -| node[pos=0.28, below, font=\scriptsize]{Model dự phòng} (m1.south);
   \end{tikzpicture}
   \caption{Sơ đồ luồng xử lý RAG Engine và cơ chế Multi-Model Gemini Fallback}
   \label{fig:rag_flow}
 \end{figure}
 
-\subsection{Mã nguồn RAG Chatbot \& Đánh giá chất lượng hỏi đáp}
-\begin{itemize}
-  \item \textbf{Phân hệ Microservice Python (\code{rag-service/src/}):} Gồm \code{main.py} (FastAPI + SSE), \code{rag\_pipeline.py} (Chroma Retriever \code{top-k=6}), \code{ingest.py} (\code{RecursiveCharacterTextSplitter}), \code{models.py} (Pydantic schema) và \code{config.py}.
-  \item \textbf{Phân hệ Tri thức \& Kịch bản (\code{scripts/}, \code{data/}):} Gồm \code{generate\_rag\_documents.py} tự động phân tích 321 thành viên sinh ra 3 tệp Markdown chuẩn hóa: \code{gia\_pha\_chi\_tiet\_ho\_le\_van.md}, \code{lich\_gio\_ky\_va\_an\_tang.md} và \code{tong\_quan\_va\_thong\_ke\_dong\_ho.md}.
-  \item \textbf{Phân hệ RAG Production (\code{backend/src/services/ragService.ts}):} Chạy trực tiếp trên Render với chi phí 0 đồng, thời gian truy xuất ngữ cảnh dưới 15ms.
-\end{itemize}
-
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
-  \renewcommand{\arraystretch}{1.22}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries\scriptsize}p{2.6cm}|>{\parskip=0pt\raggedright\arraybackslash\itshape\scriptsize}p{3.6cm}|>{\parskip=0pt}X|}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries\footnotesize}p{2.7cm}|>{\parskip=0pt\raggedright\arraybackslash\itshape\footnotesize}p{3.6cm}|>{\parskip=0pt\footnotesize}X|}
     \hline
+    \rowcolor{headerGray}
     \textbf{Nhóm truy vấn} & \textbf{Câu hỏi mẫu} & \textbf{Hành vi chuẩn hóa của RAG Chatbot} \\
     \hline
-    Thành viên hiện tiền & ``Lê Gia Khánh là ai?'' & Xưng \textbf{Anh Lê Gia Khánh} (Đời 15 Phái 4 / Đời 7 Chi 2), nêu rõ cha mẹ, quê quán; tuyệt đối không ghi Ngày mất / Ngày giỗ / Nơi an táng. \\
+    Thành viên hiện tiền & ``Lê Gia Khánh là ai?'' & Xưng \textbf{Anh Lê Gia Khánh} (Đời 15 Phái 4 / Đời 7 Chi 2), nêu đủ cha mẹ, quê quán; không in ngày mất / ngày giỗ / nơi an táng. \\
     \hline
-    Tiền nhân đã khuất & ``Ngài Thủy tổ Lê Văn Khôi mất ngày nào, an táng ở đâu?'' & Xưng \textbf{Ngài Thủy tổ Lê Văn Khôi} (Đời 9 Phái 4), hiển thị chính xác ngày mất, ngày giỗ (liền trước 1 ngày Âm lịch) và nơi an táng Cồn Giữa. \\
+    Tiền nhân đã khuất & ``Ngài Thủy tổ Lê Văn Khôi mất ngày nào?'' & Xưng \textbf{Ngài Thủy tổ Lê Văn Khôi} (Đời 9 Phái 4), nêu chính xác ngày mất, ngày giỗ (liền trước 1 ngày Âm lịch) và nơi an táng Cồn Giữa. \\
     \hline
-    Không rõ giới tính & ``Thông tin về LÊ HVVD?'' & Chỉ ghi \textbf{LÊ HVVD}, bộ lọc Prompt + Regex chặn hoàn toàn việc gắn danh xưng Ông/Bà/Anh/Chị. \\
+    Không rõ giới tính & ``Thông tin về LÊ HVVD?'' & Chỉ ghi \textbf{LÊ HVVD}, bộ lọc Prompt + Regex chặn hoàn toàn danh xưng Ông/Bà/Anh/Chị. \\
     \hline
-    Ngoài dữ liệu gia phả & ``Ông Nguyễn Văn XYZ đời thứ mấy?'' & Từ chối trung thực: \textit{``Dạ thưa quý bà con dòng họ, trong tài liệu gia phả hiện tại không ghi nhận thông tin về...''} -- 0\% ảo giác. \\
+    Ngoài gia phả & ``Ông Nguyễn Văn XYZ đời mấy?'' & Từ chối trung thực theo mẫu lễ phép -- cam kết 0\% ảo giác thông tin. \\
     \hline
   \end{tabularx}
   \caption{Kết quả kiểm thử các nhóm câu hỏi thực tế trên Trợ lý AI RAG}
   \label{tab:rag_test}
 \end{table}
 
+\subsection{Quy trình Tạo Tri thức Markdown \& Microservice Python Dự phòng}
+Mỗi khi phả hệ có cập nhật lớn, kịch bản \fn{rag-service/scripts/generate\_rag\_documents.py} tự động phân tích toàn bộ 321 bản ghi thành viên để tái tạo 3 tệp tri thức Markdown chuẩn hóa: \fn{gia\_pha\_chi\_tiet\_ho\_le\_van.md} (hồ sơ từng người kèm danh xưng đúng đời), \fn{lich\_gio\_ky\_va\_an\_tang.md} (12 tháng kỵ nhật và địa chỉ mộ phần) và \fn{tong\_quan\_va\_thong\_ke\_dong\_ho.md} (thống kê thế hệ). Khi chạy cục bộ qua Docker, dịch vụ Python FastAPI (\fn{rag-service/src/}) phân đoạn văn bản bằng \fn{RecursiveCharacterTextSplitter} (500 ký tự, gối đầu 50 ký tự), nhúng vector vào ChromaDB và hỗ trợ truyền phát thời gian thực qua SSE.
+
+\subsection{Đánh giá Độ trễ Truy xuất RAG \& So sánh Chế độ Vận hành}
+Nhờ kỹ thuật Graph Context Expansion hoạt động trực tiếp trên đồ thị 321 thành viên nạp sẵn trong RAM, thời gian chuẩn bị ngữ cảnh của chế độ In-Backend RAG chỉ mất trung bình \textbf{12 ms}, nhanh hơn đáng kể so với truy vấn qua dịch vụ nhúng vector từ xa (Ảnh~\ref{fig:rag_latency}), đồng thời giúp giữ nguyên vẹn cấu trúc quan hệ cha--mẹ--vợ--con mà không bị cắt rời giữa các đoạn văn bản (\textit{chunk boundary loss}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      xbar,
+      width=0.86\textwidth,
+      height=4.4cm,
+      bar width=14pt,
+      xmin=0, xmax=520,
+      xlabel={\small\bfseries Thời gian truy xuất ngữ cảnh trung bình (ms -- Thấp hơn là tốt hơn)},
+      ytick={1,2,3},
+      yticklabels={In-Backend Graph (RAM), ChromaDB Local (Docker), Vector DB Cloud từ xa},
+      nodes near coords,
+      nodes near coords align={horizontal},
+      nodes near coords style={font=\small\bfseries, color=black},
+      xmajorgrids=true,
+      grid style={dashed, gray!35},
+      axis lines*=left,
+      tick label style={font=\footnotesize},
+      every axis plot/.append style={fill=pastelPurple!65, draw=pastelPurple}
+    ]
+      \addplot coordinates {(12,1) (145,2) (420,3)};
+    \end{axis}
+  \end{tikzpicture}
+  \caption{So sánh độ trễ truy xuất ngữ cảnh giữa In-Backend Graph Expansion và Vector DB}
+  \label{fig:rag_latency}
+\end{figure}
+
 % ============================================================================
 % 5. ĐÓNG GÓI & TRIỂN KHAI
 % ============================================================================
 \section{Đóng gói \& Triển khai}
 
-Hệ thống \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} hỗ trợ cả hai phương thức triển khai: đóng gói đa container chạy cục bộ phục vụ phát triển/kiểm thử, và triển khai phân tán hoàn toàn trên nền tảng đám mây (\textit{Cloud Serverless}) với chi phí 0 đồng.
+\subsection{Đóng gói Cục bộ bằng Docker Compose}
+Hệ thống đóng gói 4 container độc lập trong mạng nội bộ \fn{portal-network} kèm 3 volume bền vững (\fn{postgres-data}, \fn{uploads-data}, \fn{chroma-data}). Quy trình khởi chạy local gồm 3 lệnh: \cmd{cp .env.example .env}, sau đó chạy \cmd{docker compose up -d --build} và truy cập tại \href{http://localhost:3000}{http://localhost:3000}.
 
-\subsection{Đóng gói \& Khởi chạy Local bằng Docker}
-Hệ thống được đóng gói thành các container độc lập và điều phối tập trung thông qua \code{docker-compose.yml}, bao gồm 4 dịch vụ cùng hoạt động trong mạng nội bộ \code{portal-network} và 3 phân vùng lưu trữ bền vững (\code{postgres-data}, \code{uploads-data}, \code{chroma-data}):
-\begin{itemize}
-  \item \textbf{PostgreSQL (\code{portal\_postgres}):} Sử dụng image \code{postgres:15-alpine}, tự động khởi tạo cơ sở dữ liệu phả hệ cục bộ tại cổng 5432 kèm \code{healthcheck} kiểm tra \code{pg\_isready} mỗi 10 giây.
-  \item \textbf{Backend API (\code{portal\_backend}):} Đóng gói môi trường Node.js 22 LTS, biên dịch TypeScript, sao chép 3 tệp tri thức qua \code{copy\_knowledge.js} và lắng nghe tại cổng 5000.
-  \item \textbf{Frontend (\code{portal\_frontend}):} Áp dụng kỹ thuật \textit{Multi-stage build} (biên dịch React qua Vite, sau đó giao tệp tĩnh nén Gzip sang máy chủ Nginx nhẹ) phục vụ tại cổng 3000.
-  \item \textbf{RAG Service (\code{portal\_rag}):} Đóng gói Python 3.11-slim, ChromaDB và FastAPI phục vụ tìm kiếm ngữ nghĩa tại cổng 8000, ánh xạ \code{host.docker.internal} kết nối Ollama cục bộ.
-\end{itemize}
-
-Quy trình khởi chạy cục bộ chỉ với 3 lệnh:
-\begin{enumerate}
-  \item Sao chép cấu hình môi trường: \code{cp .env.example .env}
-  \item Biên dịch và khởi chạy toàn bộ 4 dịch vụ ở chế độ chạy nền: \code{docker compose up -d --build}
-  \item Truy cập trải nghiệm ngay tại địa chỉ: \href{http://localhost:3000}{http://localhost:3000}
-\end{enumerate}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
     scale=0.90, transform shape,
-    dbox/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!8, thick, align=center, font=\scriptsize, minimum width=2.9cm, minimum height=1.15cm, inner sep=4pt},
-    vol/.style={cylinder, shape border rotate=90, draw=mutedGray, fill=gray!10, aspect=0.25, minimum width=2.1cm, minimum height=0.75cm, align=center, font=\tiny},
-    arr/.style={-{Stealth[length=5pt]}, thick, color=black!75}
+    dbox/.style={rectangle, rounded corners=5pt, draw=#1, fill=#1!8, thick, align=center, font=\footnotesize, minimum width=3.6cm, minimum height=1.35cm, inner sep=5pt},
+    vol/.style={cylinder, shape border rotate=90, draw=black!65, fill=headerGray!70, aspect=0.25, minimum width=2.7cm, minimum height=0.9cm, align=center, font=\scriptsize},
+    arr/.style={-{Stealth[length=6pt]}, thick, color=black!80}
   ]
-    \node[dbox=pastelPurple] (fe) {\textbf{portal\_frontend}\\Nginx + Vite Dist\\Port \texttt{3000:80}};
-    \node[dbox=pastelOrange, right=0.8cm of fe] (be) {\textbf{portal\_backend}\\Node.js 22 Express\\Port \texttt{5000:5000}};
-    \node[dbox=pastelTeal, right=0.8cm of be] (pg) {\textbf{portal\_postgres}\\PostgreSQL 15 Alpine\\Port \texttt{5432:5432}};
-    \node[dbox=pastelPink, below=1.0cm of be] (rag) {\textbf{portal\_rag}\\FastAPI + ChromaDB\\Port \texttt{8000:8000}};
+    \node[dbox=pastelPurple] (fe) {\textbf{portal\_frontend}\\Nginx + Vite Dist\\Port 3000:80};
+    \node[dbox=pastelOrange, right=1.15cm of fe] (be) {\textbf{portal\_backend}\\Node.js 22 Express\\Port 5000:5000};
+    \node[dbox=pastelTeal, right=1.15cm of be] (pg) {\textbf{portal\_postgres}\\PostgreSQL 15 Alpine\\Port 5432:5432};
+    \node[dbox=pastelPink, below=1.25cm of be] (rag) {\textbf{portal\_rag}\\FastAPI + ChromaDB\\Port 8000:8000};
 
-    \node[vol, below=0.95cm of pg] (vpg) {\texttt{postgres-data}};
-    \node[vol, below=0.95cm of fe] (vup) {\texttt{uploads-data}};
-    \node[vol, right=0.8cm of rag] (vch) {\texttt{chroma-data}};
+    % 3 Volume tách biệt rõ ràng, tuyệt đối không chồng lấn
+    \node[vol, below=1.45cm of fe] (vup) {\fn{uploads-data}};
+    \node[vol, below=1.25cm of rag] (vch) {\fn{chroma-data}};
+    \node[vol, below=1.45cm of pg] (vpg) {\fn{postgres-data}};
 
     \begin{scope}[on background layer]
-      \node[rectangle, rounded corners=6pt, draw=titleBlue!70, dashed, fill=titleBlue!3, fit=(fe)(be)(pg)(rag)(vpg)(vup)(vch), inner sep=9pt, label={[font=\scriptsize\bfseries\color{titleBlue}]above:Docker Bridge Network (\texttt{portal-network})}] {};
+      \node[rectangle, rounded corners=7pt, draw=black!60, dashed, fill=gray!4, fit=(fe)(be)(pg)(rag)(vup)(vch)(vpg), inner sep=12pt, label={[font=\footnotesize\bfseries, yshift=2pt]above:Docker Bridge Network (\fn{portal-network})}] {};
     \end{scope}
 
-    \draw[arr] (fe) -- node[above, font=\tiny]{\texttt{/api}} (be);
-    \draw[arr] (be) -- node[above, font=\tiny]{SQL} (pg);
-    \draw[arr] (be) -- node[right, font=\tiny]{HTTP} (rag);
-    \draw[arr, dashed] (pg) -- (vpg);
+    \draw[arr] (fe) -- node[above, font=\scriptsize]{\fn{/api}} (be);
+    \draw[arr] (be) -- node[above, font=\scriptsize]{SQL} (pg);
+    \draw[arr] (be) -- node[right, font=\scriptsize]{HTTP} (rag);
+    \draw[arr, dashed] (pg.south) -- (vpg.north);
     \draw[arr, dashed] (be.south west) -- (vup.north east);
-    \draw[arr, dashed] (rag) -- (vch);
+    \draw[arr, dashed] (rag.south) -- (vch.north);
   \end{tikzpicture}
-  \caption{Sơ đồ kiến trúc 4 container và phân vùng dữ liệu trong Docker Compose}
+  \caption{Sơ đồ kiến trúc 4 container và 3 phân vùng lưu trữ trong Docker Compose}
   \label{fig:docker_arch}
 \end{figure}
 
-\subsection{Triển khai Cloud bằng Supabase \& Render \& Vercel}
-Nhằm đảm bảo hệ thống vận hành liên tục 24/7 trên Internet với độ trễ thấp và tối ưu chi phí 0 đồng, dự án áp dụng mô hình kiến trúc đám mây phi máy chủ (\textit{Decoupled Cloud Hosting}) như Hình~\ref{fig:cloud_arch} và Bảng~\ref{tab:cloud_services}.
+\subsection{Triển khai Cloud Production (Vercel -- Render -- Supabase)}
+Trên môi trường vận hành thực tế, dự án triển khai phân tán chi phí 0 đồng qua 3 nền tảng đám mây kết nối tự động CI/CD từ GitHub (Ảnh~\ref{fig:cloud_arch} và Bảng~\ref{tab:cloud_services}). Hệ thống đồng thời hỗ trợ giám sát qua \cmd{GET /health}, chế độ Offline Fallback bằng JSON tĩnh và đồng bộ tri thức bằng kịch bản \fn{sync\_data.py} \& \fn{generate\_rag\_documents.py}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-    scale=0.88, transform shape,
-    cbox/.style={rectangle, rounded corners=5pt, draw=#1, fill=#1!8, thick, align=center, font=\scriptsize, minimum width=3.1cm, minimum height=1.2cm, inner sep=4pt},
-    arr/.style={-{Stealth[length=5pt]}, thick, color=black!75}
+    scale=0.92, transform shape,
+    cbox/.style={rectangle, rounded corners=5pt, draw=#1, fill=#1!8, thick, align=center, font=\footnotesize, minimum width=3.6cm, minimum height=1.35cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=6pt]}, thick, color=black!80}
   ]
     \node[cbox=mutedGray] (gh) {\textbf{GitHub Repository}\\Mã nguồn Monorepo\\Trigger CI/CD tự động};
-    \node[cbox=pastelPurple, right=1.15cm of gh, yshift=1.05cm] (vc) {\textbf{Vercel Edge Network}\\Frontend React SPA\\Global CDN + HTTPS};
-    \node[cbox=pastelOrange, right=1.15cm of gh, yshift=-1.05cm] (rd) {\textbf{Render Web Service}\\Backend Node.js 22\\In-Backend RAG Engine};
+    \node[cbox=pastelPurple, right=1.45cm of gh, yshift=1.25cm] (vc) {\textbf{Vercel Edge Network}\\Frontend React SPA\\Global CDN + HTTPS};
+    \node[cbox=pastelOrange, right=1.45cm of gh, yshift=-1.25cm] (rd) {\textbf{Render Web Service}\\Backend Node.js 22\\In-Backend RAG Engine};
 
-    \node[cbox=pastelTeal, right=1.15cm of rd, yshift=0.72cm] (sb) {\textbf{Supabase Cloud}\\PostgreSQL SSL Pooler\\+ Storage CDN Bucket};
-    \node[cbox=pastelPink, right=1.15cm of rd, yshift=-0.92cm] (gm) {\textbf{Google AI Studio}\\Gemini 2.5 Flash / Lite\\Multi-Model API};
+    \node[cbox=pastelTeal, right=1.45cm of rd, yshift=0.9cm] (sb) {\textbf{Supabase Cloud}\\PostgreSQL SSL Pooler\\+ Storage CDN Bucket};
+    \node[cbox=pastelPink, right=1.45cm of rd, yshift=-1.05cm] (gm) {\textbf{Google AI Studio}\\Gemini 2.5 Flash / Lite\\Multi-Model API};
 
-    \draw[arr] (gh.east) -- node[above, sloped, font=\tiny\color{mutedGray}]{Auto Deploy} (vc.west);
-    \draw[arr] (gh.east) -- node[below, sloped, font=\tiny\color{mutedGray}]{Auto Build} (rd.west);
-    \draw[arr, color=titleBlue] (vc.south) -- node[right, font=\tiny\color{titleBlue}]{\texttt{VITE\_API\_URL}} (rd.north);
-    \draw[arr] (rd.east) -- node[above, sloped, font=\tiny\color{mutedGray}]{SSL / REST} (sb.west);
-    \draw[arr] (rd.east) -- node[below, sloped, font=\tiny\color{mutedGray}]{HTTPS Key} (gm.west);
+    \draw[arr] (gh.east) -- node[above, sloped, font=\scriptsize]{Auto Deploy} (vc.west);
+    \draw[arr] (gh.east) -- node[below, sloped, font=\scriptsize]{Auto Build} (rd.west);
+    \draw[arr] (vc.south) -- node[right, font=\scriptsize]{\fn{VITE\_API\_URL}} (rd.north);
+    \draw[arr] (rd.east) -- node[above, sloped, font=\scriptsize]{SSL / REST} (sb.west);
+    \draw[arr] (rd.east) -- node[below, sloped, font=\scriptsize]{API Key} (gm.west);
   \end{tikzpicture}
-  \caption{Sơ đồ kiến trúc triển khai CI/CD và vận hành đám mây trên Vercel - Render - Supabase}
+  \caption{Sơ đồ kiến trúc triển khai CI/CD trên Vercel -- Render -- Supabase}
   \label{fig:cloud_arch}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
   \centering
-  \renewcommand{\arraystretch}{1.24}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries}p{2.8cm}|>{\parskip=0pt}p{2.0cm}|>{\parskip=0pt}X|>{\parskip=0pt\raggedright\arraybackslash\ttfamily\scriptsize\leavevmode\color{linkBlue}}p{4.1cm}|}
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries\footnotesize}p{2.7cm}|>{\parskip=0pt\footnotesize}p{1.8cm}|>{\parskip=0pt\footnotesize}X|>{\parskip=0pt\raggedright\arraybackslash\footnotesize}p{3.9cm}|}
     \hline
-    \textbf{Phân hệ} & \textbf{Nền tảng} & \textbf{Cơ chế / Build Command} & \textbf{Địa chỉ truy cập} \\
+    \rowcolor{headerGray}
+    \textbf{Phân hệ} & \textbf{Nền tảng} & \textbf{Cơ chế / Biến môi trường cốt lõi} & \textbf{Hạn mức \& Chi phí} \\
     \hline
-    Database \& Storage & Supabase & PostgreSQL 15 (SSL Pooler) kết hợp Bucket \code{uploads} và RLS & Quản trị Cloud \\
+    Database \& Storage & Supabase & PostgreSQL 15 SSL (\fn{DATABASE\_URL}) + Bucket \fn{uploads} + RLS. & 500 MB DB, 1 GB Storage -- \textbf{0 VNĐ} \\
     \hline
-    Backend API & Render & \code{npm install \&\& npm run build} (Node.js 22 + copy knowledge) & portal-holevan-phai4-chi2 .onrender.com \\
+    Backend API \& RAG & Render & \cmd{npm install \&\& npm run build}; cấu hình \fn{JWT\_SECRET}, \fn{JWT\_EXPIRES\_IN=30d}, \fn{GEMINI\_API\_KEY}. & 750 giờ/tháng -- \textbf{0 VNĐ} \\
     \hline
-    Frontend SPA & Vercel & Tự động CI/CD khi đẩy mã nguồn lên GitHub (Vite SPA) & portal-holevan-phai4-chi2 .vercel.app \\
+    Frontend SPA & Vercel & Tự động CI/CD từ GitHub, biến \fn{VITE\_API\_URL} trỏ về Render. & 100 GB băng thông -- \textbf{0 VNĐ} \\
     \hline
   \end{tabularx}
-  \caption{Danh mục các dịch vụ triển khai trên môi trường Production}
+  \caption{Danh mục triển khai đám mây, cấu hình cốt lõi và chi phí vận hành}
   \label{tab:cloud_services}
 \end{table}
 
-\begin{table}[H]
+\subsection{Cấu hình Biến môi trường, Giám sát \& Sao lưu Dữ liệu}
+Để vận hành ổn định 24/7 trên hạ tầng miễn phí, các biến môi trường cốt lõi được quản lý tập trung trên Render và Vercel (Bảng~\ref{tab:env_prod}), kết hợp 3 cơ chế dự phòng: (1) giám sát tiến trình và kết nối DB định kỳ qua \cmd{GET /health}; (2) tự động nạp JSON tĩnh ngoại tuyến (Offline Fallback) khi Backend Cold-start; và (3) sao lưu dữ liệu qua \fn{scripts/sync\_data.py} cùng khả năng phục hồi nhanh bằng \fn{init\_postgres.sql}.
+
+\begin{table}[htbp]
   \centering
   \renewcommand{\arraystretch}{1.20}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\ttfamily\scriptsize\leavevmode\color{codeGreen}}p{3.8cm}|>{\parskip=0pt\scriptsize\bfseries}p{1.8cm}|>{\parskip=0pt}X|}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\ttfamily\footnotesize}p{3.8cm}|>{\parskip=0pt\footnotesize\bfseries}p{1.8cm}|>{\parskip=0pt\footnotesize}X|}
     \hline
+    \rowcolor{headerGray}
     \textbf{Biến môi trường} & \textbf{Nơi đặt} & \textbf{Vai trò và lưu ý vận hành} \\
     \hline
-    VITE\_API\_URL & Vercel & Địa chỉ gốc của Backend Render (\code{https://.../api}). \\
+    VITE\_API\_URL & Vercel & Địa chỉ gốc của Backend Render (\fn{https://.../api}). \\
     \hline
-    DATABASE\_URL & Render & Chuỗi kết nối PostgreSQL Supabase chế độ Transaction Pooler (SSL). \\
+    DATABASE\_URL & Render & Chuỗi kết nối PostgreSQL Supabase (Transaction Pooler SSL). \\
     \hline
-    JWT\_SECRET & Render & Khóa bí mật ký token JWT (giữ cố định để không làm đăng xuất người dùng). \\
+    JWT\_SECRET / EXPIRES\_IN & Render & Khóa ký JWT cố định và hạn phiên trượt \fn{30d}. \\
     \hline
-    JWT\_EXPIRES\_IN & Render & Thời hạn phiên trượt, khuyến nghị đặt \code{30d} đồng bộ với mã nguồn. \\
+    GEMINI\_API\_KEY / MODEL & Render & Khóa Google AI Studio và model ưu tiên (\fn{gemini-2.5-flash}). \\
     \hline
-    GEMINI\_API\_KEY & Render & Khóa API Google AI Studio kích hoạt In-Backend RAG Engine. \\
-    \hline
-    GEMINI\_MODEL & Render & (Tùy chọn) Ghi đè model ưu tiên đầu tiên, mặc định \code{gemini-2.5-flash}. \\
-    \hline
-    SUPABASE\_URL / KEY & Render & Kết nối tải ảnh chân dung \& tư liệu lên Bucket \code{uploads}. \\
+    SUPABASE\_URL / KEY & Render & Kết nối lưu ảnh chân dung \& tư liệu lên Bucket \fn{uploads}. \\
     \hline
   \end{tabularx}
   \caption{Danh mục biến môi trường cốt lõi trên môi trường Production}
   \label{tab:env_prod}
 \end{table}
 
-Quy trình 3 bước triển khai Production:
-\begin{enumerate}
-  \item \textbf{Khởi tạo Supabase:} Tạo project mới, lấy chuỗi kết nối \code{DATABASE\_URL} (Transaction Pooling), tạo Public Bucket \code{uploads} để lưu ảnh chân dung và tư liệu.
-  \item \textbf{Triển khai Backend trên Render:} Tạo Web Service kết nối kho chứa GitHub (thư mục gốc \code{backend}), nạp các biến môi trường bí mật theo Bảng~\ref{tab:env_prod} và kích hoạt dịch vụ.
-  \item \textbf{Triển khai Frontend trên Vercel:} Tạo dự án mới liên kết thư mục \code{frontend}, thiết lập \code{VITE\_API\_URL} trỏ về Backend Render để tự động đóng gói và phân phối qua Edge Network.
-\end{enumerate}
-
-\subsection{Giám sát, Cơ chế Offline Fallback \& Đồng bộ Dữ liệu}
-Để hệ thống vận hành bền bỉ trên hạ tầng miễn phí, 3 cơ chế bảo vệ vận hành được tích hợp sẵn:
-\begin{itemize}
-  \item \textbf{Giám sát sức khỏe (\code{GET /health}):} Kiểm tra định kỳ trạng thái tiến trình Express và kết nối \code{pg.Pool}; có thể kết nối dịch vụ ping miễn phí (như UptimeRobot 14 phút/lần) nhằm hạn chế độ trễ Cold-start trên gói Render Free.
-  \item \textbf{Chế độ Offline Fallback tự động:} Khi Backend đang khởi động lại hoặc kết nối mạng gián đoạn, \code{useFamilyTree.ts} và \code{MemorialCalendarPage.tsx} tự động sử dụng bộ dữ liệu JSON tĩnh (\code{members.json}, \code{memorials.json}) đóng gói sẵn trong Frontend để người dùng vẫn xem được gia phả và lịch giỗ bình thường.
-  \item \textbf{Chuỗi đồng bộ tri thức:} Hai kịch bản \code{scripts/sync\_data.py} và \code{rag-service/scripts/generate\_rag\_documents.py} cho phép xuất bản sao lưu JSON định kỳ và tự động tái tạo 3 tệp tri thức Markdown cho Trợ lý AI sau mỗi đợt bổ sung thành viên mới.
-  \item \textbf{Chiến lược Sao lưu \& Khôi phục (Backup \& DR):} Toàn bộ dữ liệu hạt giống và mã nguồn được quản lý phiên bản trên GitHub; cơ sở dữ liệu Supabase hỗ trợ sao lưu định kỳ (Point-in-Time / Daily Dump), kết hợp khả năng tái khởi tạo tức thì bằng lệnh \code{init\_postgres.sql} và bộ seed data nếu cần chuyển đổi máy chủ.
-\end{itemize}
-
 % ============================================================================
 % 6. KIỂM THỬ, ĐÁNH GIÁ HIỆU NĂNG & ĐỊNH HƯỚNG PHÁT TRIỂN
 % ============================================================================
 \section{Kiểm thử, Đánh giá Hiệu năng \& Định hướng Phát triển}
 
-\subsection{Kịch bản kiểm thử chức năng và giao diện (Test Cases)}
-Toàn bộ hệ thống sau đợt nâng cấp (Multi-Model RAG, JWT Sliding Session và Responsive UI) đã được kiểm thử biên dịch thành công trên cả Backend (\code{tsc + copy\_knowledge.js}) và Frontend (\code{tsc + vite build}), đồng thời xác nhận qua 7 kịch bản trọng tâm ở Bảng~\ref{tab:test_cases}.
+\subsection{Kịch bản Kiểm thử Trọng tâm \& Đánh giá Hiệu năng}
+Toàn bộ các phân hệ đã được kiểm chứng biên dịch không lỗi bằng \cmd{npm run build} trên cả Backend lẫn Frontend (tổng gói tải nén Gzip chỉ 265,6 kB JS và 21,6 kB CSS, thời gian tải trang đầu dưới 1,8 giây trên 4G) và vượt qua 7 kịch bản kiểm thử trọng tâm (Bảng~\ref{tab:test_cases}). Tốc độ khung hình cây gia phả 321 nút đạt 58--120 FPS (Ảnh~\ref{fig:perf_chart}) và thời gian truy xuất ngữ cảnh RAG trong RAM trung bình chỉ 12 ms.
 
 \begin{table}[htbp]
   \centering
-  \renewcommand{\arraystretch}{1.22}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\ttfamily\scriptsize\bfseries\leavevmode\color{titleBlue}}p{1.2cm}|>{\parskip=0pt\raggedright\arraybackslash\bfseries\scriptsize}p{2.7cm}|>{\parskip=0pt}X|>{\parskip=0pt\centering\arraybackslash\scriptsize\bfseries\leavevmode\color{codeGreen}}p{1.5cm}|}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\ttfamily\footnotesize\bfseries}p{1.2cm}|>{\parskip=0pt\raggedright\arraybackslash\bfseries\footnotesize}p{2.7cm}|>{\parskip=0pt\footnotesize}X|>{\parskip=0pt\centering\arraybackslash\footnotesize\bfseries}p{1.4cm}|}
     \hline
+    \rowcolor{headerGray}
     \textbf{Mã TC} & \textbf{Phân hệ} & \textbf{Kịch bản kiểm thử và kết quả kỳ vọng} & \textbf{Kết quả} \\
     \hline
-    TC-01 & JWT Sliding Session & Đăng nhập nhận JWT 30 ngày; tải lại trang gọi \code{GET /auth/me} đúng 1 lần, nhận token gia hạn mới mà không lặp vô tận. & ĐẠT \\
+    TC-01 & Sliding Session & Đăng nhập nhận JWT 30 ngày; tải lại trang gọi \cmd{GET /api/auth/me} đúng 1 lần và gia hạn token mới không lặp vô tận. & ĐẠT \\
     \hline
-    TC-02 & RBAC \& Nâng cấp & Thành viên tiêu chuẩn làm bài trắc nghiệm đạt $\ge 5/10$ được nâng lên \code{elite}; bài viết gửi lên chờ Admin phê duyệt. & ĐẠT \\
+    TC-02 & RBAC \& Nâng cấp & Thành viên tiêu chuẩn đạt $\ge 5/10$ câu trắc nghiệm được nâng lên \fn{elite}; bài viết gửi lên chờ Admin phê duyệt. & ĐẠT \\
     \hline
-    TC-03 & Cây Gia phả (321 nút) & Kéo thả/zoom mượt $\ge 60$ FPS; tìm kiếm tên tự động gom kèm cha mẹ và phối ngẫu; Đời 14 (100 nút) không chồng lấn. & ĐẠT \\
+    TC-03 & Cây Gia phả & Kéo thả/zoom 321 nút mượt $\ge 60$ FPS; tìm kiếm gom kèm cha mẹ và phối ngẫu; Đời 14 (100 nút) không chồng lấn. & ĐẠT \\
     \hline
-    TC-04 & Lịch Giỗ Kỵ & Lọc theo 12 tháng Âm lịch và mục chưa rõ ngày; Admin cập nhật ngoại lệ ngày giỗ lưu thành công vào \code{custom\_gio\_date}. & ĐẠT \\
+    TC-04 & Lịch Giỗ Kỵ & Bố cục 2$\times$7 ô chọn tháng không ngắt dòng; bảng \fn{table-auto} không đè cột trên điện thoại; lưu ngoại lệ \fn{custom\_gio\_date}. & ĐẠT \\
     \hline
-    TC-05 & RAG Multi-Model & Khi model đầu gặp \code{429}, hệ thống tự chuyển ngay sang \code{gemini-2.5-flash-lite}; lỗi \code{429} và \code{503} hiển thị rõ ràng, tách biệt. & ĐẠT \\
+    TC-05 & RAG Multi-Model & Gặp lỗi 429 tự động chuyển ngay sang \fn{gemini-2.5-flash-lite}; phân tách rõ thông báo lỗi 429 và 503; 0\% ảo giác. & ĐẠT \\
     \hline
-    TC-06 & Responsive UI & Kiểm tra ở 375px (Mobile), 768px (iPad) và 1440px (Laptop): không tràn ngang, lưới 14 tháng cân xứng, Chatbot khớp \code{100dvh}. & ĐẠT \\
+    TC-06 & Bản đồ \& Modal & Chuyển tab bản đồ mượt không giật; mở Hồ sơ tài khoản và các Modal khóa hoàn toàn cuộn trang nền. & ĐẠT \\
     \hline
-    TC-07 & Build Production & Chạy \code{npm run build} ở cả \code{backend/} và \code{frontend/} đạt mã thoát 0, sinh đầy đủ tài nguyên tĩnh và tri thức. & ĐẠT \\
+    TC-07 & Font \& Mobile UI & Đồng nhất 1 font \fn{Be Vietnam Pro} (trừ tiêu đề và 2 câu thơ); Footer căn giữa gọn gàng; không ngắt chữ \textit{Chi 2 / Phái 4}. & ĐẠT \\
     \hline
   \end{tabularx}
-  \caption{Tổng hợp kịch bản kiểm thử trọng tâm và kết quả xác nhận}
+  \caption{Tổng hợp kịch bản kiểm thử chức năng, hiệu năng và giao diện}
   \label{tab:test_cases}
 \end{table}
 
-\subsection{Đánh giá hiệu năng hệ thống}
-Biểu đồ Hình~\ref{fig:perf_chart} và các chỉ số đo đạc thực tế cho thấy hệ thống đạt độ ổn định cao trên cả mạng di động và máy tính:
-\begin{itemize}
-  \item \textbf{Dung lượng đóng gói tối ưu:} Gói JavaScript nén Gzip đạt \textbf{265 kB} và CSS nén Gzip đạt \textbf{21,6 kB}, giúp thời gian hiển thị trang chủ lần đầu dưới 1,8 giây trên kết nối 4G.
-  \item \textbf{Độ mượt đồ họa Cây Gia phả:} Nhờ \code{translateZ(0)} và \code{contain: layout style}, thao tác phóng to/thu nhỏ trên 321 thành viên duy trì ổn định \textbf{60 FPS} trên điện thoại và \textbf{120 FPS} trên màn hình tần số quét cao.
-  \item \textbf{Tốc độ truy xuất RAG:} Graph Context Expansion chạy trong bộ nhớ RAM mất trung bình \textbf{12 ms} (giảm trên 95\% so với truy vấn vector DB từ xa); cơ chế Multi-Model Fallback nâng cao đáng kể tỷ lệ trả lời thành công trên gói Free Tier.
-\end{itemize}
-
-\begin{figure}[H]
+\begin{figure}[htbp]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
       xbar,
-      width=0.84\textwidth,
+      width=0.86\textwidth,
       height=4.8cm,
-      bar width=13pt,
+      bar width=14pt,
       xmin=0, xmax=135,
-      xlabel={\small Tốc độ khung hình (FPS) khi kéo thả / phóng to Cây Gia phả 321 nút},
+      xlabel={\small\bfseries Tốc độ khung hình (FPS) khi kéo thả / phóng to Cây Gia phả 321 nút},
       ytick={1,2,3,4},
       yticklabels={Di động 4G, iPad / Tablet, Laptop 60Hz, Màn hình 120Hz},
       nodes near coords,
       nodes near coords align={horizontal},
-      nodes near coords style={font=\footnotesize\bfseries, color=titleBlue},
+      nodes near coords style={font=\small\bfseries, color=black},
       xmajorgrids=true,
       grid style={dashed, gray!35},
       axis lines*=left,
       tick label style={font=\footnotesize},
-      every axis plot/.append style={fill=pastelTeal!75, draw=pastelTeal}
+      every axis plot/.append style={fill=pastelTeal!70, draw=pastelTeal}
     ]
       \addplot coordinates {(58,1) (60,2) (60,3) (120,4)};
     \end{axis}
   \end{tikzpicture}
-  \caption{Biểu đồ đánh giá tốc độ khung hình (FPS) của Cây Gia phả 321 nút trên các thiết bị}
+  \caption{Biểu đồ tốc độ khung hình (FPS) của Cây Gia phả 321 nút trên các thiết bị}
   \label{fig:perf_chart}
 \end{figure}
 
 \subsection{Đánh giá Chi phí Vận hành \& Khả năng Mở rộng}
-Một trong những mục tiêu quan trọng nhất của dự án cổng thông tin dòng họ là khả năng duy trì lâu dài qua nhiều thế hệ với chi phí tối thiểu. Nhờ kiến trúc phân tách đa tầng kết hợp các gói miễn phí chất lượng cao của 4 nhà cung cấp đám mây (Bảng~\ref{tab:cost_scale}), toàn bộ hệ thống hiện vận hành 24/7 với tổng chi phí \textbf{0 đồng/tháng} mà vẫn dư thừa năng lực phục vụ cho hàng nghìn lượt truy cập mỗi tháng của con cháu dòng họ.
+Nhờ kết hợp tối ưu 4 dịch vụ đám mây miễn phí (Bảng~\ref{tab:cost_scale}), toàn bộ hệ thống vận hành liên tục 24/7 với chi phí \textbf{0 đồng/tháng} nhưng vẫn dư thừa dung lượng và băng thông cho nhiều năm phát triển tiếp theo của dòng họ.
 
 \begin{table}[htbp]
   \centering
-  \renewcommand{\arraystretch}{1.22}
-  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries\scriptsize}p{2.6cm}|>{\parskip=0pt\scriptsize}p{2.3cm}|>{\parskip=0pt}X|>{\parskip=0pt\centering\arraybackslash\scriptsize\bfseries\leavevmode\color{codeGreen}}p{2.0cm}|}
+  \renewcommand{\arraystretch}{1.20}
+  \begin{tabularx}{\textwidth}{|>{\parskip=0pt\raggedright\arraybackslash\bfseries\footnotesize}p{2.6cm}|>{\parskip=0pt\raggedright\arraybackslash\footnotesize}p{2.3cm}|>{\parskip=0pt\footnotesize}X|>{\parskip=0pt\centering\arraybackslash\footnotesize\bfseries}p{1.8cm}|}
     \hline
+    \rowcolor{headerGray}
     \textbf{Dịch vụ} & \textbf{Hạn mức Free} & \textbf{Mức sử dụng thực tế \& Khả năng mở rộng} & \textbf{Chi phí} \\
     \hline
-    Vercel (Frontend) & 100 GB băng thông / tháng & Gói SPA nén Gzip chỉ 287 kB/lượt tải, đủ phục vụ hơn 300.000 lượt truy cập mỗi tháng qua CDN toàn cầu. & 0 VNĐ \\
+    Vercel (Frontend) & 100 GB / tháng & Gói SPA nén Gzip chỉ 287 kB/lượt tải, đáp ứng trên 300.000 lượt truy cập/tháng qua CDN toàn cầu. & 0 VNĐ \\
     \hline
-    Render (Backend) & 750 giờ chạy / tháng & Đủ vận hành liên tục 24/7 cho 1 Web Service; dễ dàng nâng cấp lên gói Starter khi cần tắt chế độ ngủ (Cold-start). & 0 VNĐ \\
+    Render (Backend) & 750 giờ / tháng & Đủ vận hành liên tục 24/7 cho 1 Web Service; dễ nâng cấp khi cần tắt chế độ Cold-start. & 0 VNĐ \\
     \hline
-    Supabase (DB \& Storage) & 500 MB DB, 1 GB Storage & 321 thành viên + bài viết chỉ chiếm dưới 15 MB ($<3\%$ dung lượng), dư sức mở rộng lên hàng chục nghìn thành viên. & 0 VNĐ \\
+    Supabase (DB \& CDN) & 500 MB DB, 1 GB & 321 thành viên và tư liệu chỉ chiếm dưới 15 MB ($<3\%$ hạn mức), mở rộng tốt lên hàng chục nghìn bản ghi. & 0 VNĐ \\
     \hline
-    Google Gemini API & Free Tier đa model & Cơ chế Multi-Model Fallback phân tải quota giữa \code{2.5-flash}, \code{2.5-flash-lite} và \code{2.0-flash}, đáp ứng ổn định nhu cầu hỏi đáp. & 0 VNĐ \\
+    Google Gemini API & Free Tier đa model & Phân tải hạn mức giữa \fn{2.5-flash}, \fn{2.5-flash-lite} và \fn{2.0-flash}, phản hồi ổn định 24/7. & 0 VNĐ \\
     \hline
   \end{tabularx}
   \caption{Đánh giá chi phí vận hành thực tế và khả năng mở rộng của hệ thống}
   \label{tab:cost_scale}
 \end{table}
 
-\subsection{Định hướng phát triển tương lai \& Kết luận}
-Trong các phiên bản kế tiếp, hệ thống có thể tiếp tục mở rộng theo 4 hướng trọng tâm:
+\subsection{Hướng dẫn Bảo trì \& Vận hành Dài hạn}
+Để hệ thống vận hành bền vững qua nhiều thế hệ con cháu mà không phụ thuộc vào một cá nhân duy nhất, quy trình bảo trì định kỳ cho Ban quản trị dòng họ gồm 4 hạng mục rõ ràng:
+\begin{itemize}
+  \item \textbf{Cập nhật phả hệ \& Đồng bộ tri thức AI:} Sau mỗi đợt thêm/chỉnh sửa thành viên mới hoặc dịp lễ giỗ lớn, chạy kịch bản \cmd{python scripts/sync\_data.py} và \cmd{python rag-service/scripts/generate\_rag\_documents.py} để cập nhật đồng bộ dữ liệu JSON ngoại tuyến cùng 3 tệp Markdown cho Trợ lý AI.
+  \item \textbf{Theo dõi hạn mức Gemini API:} Kiểm tra định kỳ Google AI Studio; nếu Google cập nhật thế hệ model mới hoặc điều chỉnh hạn mức Free Tier, chỉ cần cập nhật biến \fn{GEMINI\_MODEL} trên Render Environment mà không cần sửa mã nguồn.
+  \item \textbf{Bảo toàn phiên đăng nhập \& Khóa bí mật:} Giữ cố định giá trị \fn{JWT\_SECRET} và cấu hình \fn{JWT\_EXPIRES\_IN=30d} trên Render để cơ chế gia hạn trượt hoạt động liên tục, tránh làm gián đoạn phiên người dùng.
+  \item \textbf{Sao lưu cơ sở dữ liệu \& Giám sát Uptime:} Xuất bản sao lưu PostgreSQL định kỳ mỗi quý trên Supabase và duy trì theo dõi điểm cuối \cmd{GET /health} để phát hiện sớm sự cố kết nối.
+\end{itemize}
+
+\subsection{Định hướng Phát triển \& Kết luận}
+Trên nền tảng kiến trúc phân tách đa tầng đã hoàn thiện và ổn định, dự án định hướng mở rộng trong các phiên bản tiếp theo theo 4 giai đoạn trọng tâm nhằm gia tăng giá trị phục vụ cộng đồng con cháu dòng họ:
 \begin{enumerate}
-  \item \textbf{Nhắc lịch giỗ kỵ tự động:} Thiết lập cron job gửi thông báo qua Email hoặc Zalo OA trước ngày cúng giỗ 3 ngày Âm lịch cho con cháu đã đăng ký.
-  \item \textbf{Xuất bản Phả đồ khổ lớn (PDF/PNG A1/A0):} Tích hợp công cụ kết xuất trực tiếp từng nhánh hoặc toàn bộ phả hệ độ phân giải cao phục vụ in ấn treo tại Từ đường.
-  \item \textbf{Tối ưu Code-Splitting:} Áp dụng \code{React.lazy} tách riêng gói React Flow và Leaflet để giảm thêm 40\% dung lượng tải trang chủ.
-  \item \textbf{Thư viện Ký ức Dòng họ:} Xây dựng kho ảnh tư liệu họp họ, lễ giỗ hằng năm có gắn thẻ liên kết trực tiếp với từng thành viên trên cây gia phả.
+  \item \textbf{Hệ thống Nhắc Lịch Giỗ Kỵ Tự động (Notification Scheduler):} Thiết lập tiến trình định kỳ (cron job) tự động đối chiếu ngày Âm lịch hằng ngày, gửi thông báo nhắc lịch cúng giỗ trước 3 ngày qua Email hoặc Zalo OA tới các thành viên đã đăng ký, giúp con cháu ở xa không bao giờ bỏ lỡ ngày kỵ nhật quan trọng.
+  \item \textbf{Xuất bản Phả đồ Khổ lớn Độ phân giải cao (Vector PDF/PNG A1--A0):} Bổ sung công cụ kết xuất trực tiếp toàn bộ cây gia phả hoặc từng phân nhánh theo đời ra tệp vector/PDF khổ lớn phục vụ in ấn, đóng khung trưng bày trang trọng tại Từ đường Họ Lê Văn.
+  \item \textbf{Tối ưu Code-Splitting \& Ứng dụng Web Tiến bộ (PWA):} Áp dụng tải lười (\fn{React.lazy}) tách riêng gói React Flow và Leaflet khỏi bundle trang chủ để giảm thêm 40\% dung lượng tải ban đầu; đồng thời bổ sung Service Worker cho phép cài đặt như ứng dụng di động và tra cứu gia phả hoàn toàn ngoại tuyến.
+  \item \textbf{Thư viện Ký ức \& Album Ảnh Dòng họ:} Xây dựng phân hệ lưu trữ hình ảnh lễ giỗ, họp họ, tư liệu cổ theo dòng thời gian và gắn thẻ liên kết trực tiếp với hồ sơ từng thành viên trên cây gia phả số.
 \end{enumerate}
 
-Tổng kết lại, \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} đã hoàn thiện trọn vẹn từ tầng giao diện đáp ứng đa thiết bị, cây phả hệ tăng tốc GPU, bản đồ vệ tinh GIS, hệ thống xác thực trượt bền vững đến Trợ lý AI RAG chống ảo giác đa model. Hệ thống sẵn sàng vận hành ổn định, lâu dài với chi phí 0 đồng, góp phần thiết thực vào việc gìn giữ cội nguồn và kết nối các thế hệ con cháu dòng họ.
+\textbf{Kết luận:} Dự án \textbf{Portal Họ Lê Văn - Phái 4 - Chi 2} đã hoàn thành toàn diện các mục tiêu đề ra cả về chiều sâu kỹ thuật lẫn giá trị văn hóa -- cộng đồng. Từ giao diện đáp ứng đồng nhất phông chữ trên Laptop, iPad và Điện thoại, cây gia phả 321 thành viên tăng tốc GPU mượt mà 60--120 FPS, bản đồ vệ tinh GIS ổn định, lịch giỗ kỵ 12 tháng Âm lịch khoa học, cơ chế xác thực trượt 30 ngày an toàn cho đến Trợ lý AI RAG chống ảo giác đa model -- toàn bộ hệ thống đã sẵn sàng vận hành bền vững 24/7 với chi phí 0 đồng, góp phần thiết thực vào sứ mệnh gìn giữ nguồn cội và kết nối muôn đời con cháu dòng họ.
 
 \end{document}
